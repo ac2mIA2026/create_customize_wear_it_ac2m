@@ -114,9 +114,14 @@ function autoMock(p,ci,view){
     im.onload=()=>{MOCKS[base]=url;
       if(state.p===p&&$('#pv').classList.contains('open'))renderStage();
       // la carte de la collection affiche aussi la photo si elle montre ce coloris
-      if(view!=='back'){const shot=document.querySelector(`[data-shot="${p.sku}"]`);if(shot&&+shot.dataset.ci===ci)swapCard(shot,p,ci)}};
+      if(view!=='back'){
+        if(p._photoCi==null)p._photoCi=ci;
+        const shot=document.querySelector(`[data-shot="${p.sku}"]`);
+        // la carte montre la vraie photo : soit pour son coloris, soit en basculant sur le premier coloris photographié
+        if(shot&&(+shot.dataset.ci===ci||(!shot.dataset.user&&!shot.querySelector('img.photo'))))swapCard(shot,p,ci);
+      }};
     im.onerror=()=>tryExt(list.slice(1));im.src=url};
-  tryExt(['webp','png']);
+  tryExt(['webp']);
   return null;
 }
 // Photos vitrine de la collection, détectées automatiquement :
@@ -415,7 +420,7 @@ function threadIntro(){
 function openProduct(sku,opts={}){
   if(!defaultArt){artReady.then(()=>openProduct(sku,opts));return}
   const p=DATA.products.find(x=>x.sku===sku); if(!p)return;
-  state.p=p; state.color=opts.color||0; state.marks={}; state.view='front'; state.pl='face'; state.qty={}; state.showAll=false;
+  state.p=p; state.color=opts.color!=null?opts.color:(p._photoCi!=null?p._photoCi:0); state.marks={}; state.view='front'; state.pl='face'; state.qty={}; state.showAll=false;
   state.marks.face=newMark('face',p);
   if(opts.tech){const list=techList('face');const t=list.find(x=>x[0]===opts.tech&&x[2]!=='XL')||list.find(x=>x[0]===opts.tech);if(t){state.marks.face.tech=t;if(!ESSENTIAL.includes(t[0]))state.showAll=true}}
   state.justApplied='face';
@@ -680,10 +685,10 @@ function bind(){
   $('#filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;renderFilters(b.dataset.k);renderGrid(b.dataset.k)});
   $('#grid').addEventListener('click',e=>{
     const d=e.target.closest('.dot');
-    if(d){const p=DATA.products.find(x=>x.sku===d.dataset.sku);const shot=document.querySelector(`[data-shot="${d.dataset.sku}"]`);swapCard(shot,p,+d.dataset.i);return}
+    if(d){const p=DATA.products.find(x=>x.sku===d.dataset.sku);const shot=document.querySelector(`[data-shot="${d.dataset.sku}"]`);shot.dataset.user=1;swapCard(shot,p,+d.dataset.i);return}
     const c=e.target.closest('.card'); if(c){const shot=c.querySelector('.shot');openProduct(c.dataset.sku,{color:+(shot.dataset.ci||0)})}
   });
-  $('#grid').addEventListener('mouseover',e=>{const d=e.target.closest('.dot');if(!d)return;const p=DATA.products.find(x=>x.sku===d.dataset.sku);const shot=document.querySelector(`[data-shot="${d.dataset.sku}"]`);if(shot.dataset.hi===d.dataset.i)return;shot.dataset.hi=d.dataset.i;swapCard(shot,p,+d.dataset.i)});
+  $('#grid').addEventListener('mouseover',e=>{const d=e.target.closest('.dot');if(!d)return;const p=DATA.products.find(x=>x.sku===d.dataset.sku);const shot=document.querySelector(`[data-shot="${d.dataset.sku}"]`);if(shot.dataset.hi===d.dataset.i)return;shot.dataset.hi=d.dataset.i;shot.dataset.user=1;swapCard(shot,p,+d.dataset.i)});
   $('#gauge')&&$('#gauge').addEventListener('click',e=>{const b=e.target.closest('[data-sku]');if(b)openProduct(b.dataset.sku)});
   $('#heroConfig').addEventListener('click',()=>openProduct('ASW001',{color:2}));
   $('#navConfig').addEventListener('click',()=>openProduct('ASW001',{color:2}));
@@ -872,7 +877,49 @@ function lightTile(el,px,py){
   el.querySelectorAll('.lt').forEach(l=>{l.setAttribute('azimuth',az.toFixed(1));l.setAttribute('elevation',el2.toFixed(1))});
 }
 
+/* ---------- logo 3D du hero ---------- */
+function initLogo(){
+  const box=$('#logo3d'), tilt=$('#logoTilt'), stage=$('#logoStage'); if(!box)return;
+  const N=reduce?0:14, src='assets/logo-wearit.png';
+  let h='';
+  for(let i=N;i>=1;i--){const b=(0.28+0.4*(1-i/N)).toFixed(2);h+=`<img class="layer" src="${src}" alt="" style="--b:${b};transform:translateZ(${-i*2.2}px)">`}
+  h+=`<img class="face" src="${src}" alt="Create Customize Wear IT by ac2m">`;
+  box.innerHTML=h;
+  if(reduce)return;
+  const hero=document.querySelector('.hero');
+  let tx=0,ty=0,cx=0,cy=0,raf=0,active=false;
+  const loop=()=>{cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;
+    tilt.style.setProperty('--ry',(cx*22).toFixed(2)+'deg');tilt.style.setProperty('--rx',(-cy*18).toFixed(2)+'deg');
+    // ombre portée à l'opposé de la « lumière » (le curseur)
+    stage.style.setProperty('--lx',(-cx*26).toFixed(1));stage.style.setProperty('--ly',(10-cy*22).toFixed(1));
+    if(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001||active)raf=requestAnimationFrame(loop);else raf=0};
+  hero.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch')return;
+    const r=stage.getBoundingClientRect();tx=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width*.8)));ty=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/(r.height*.8)));
+    const hr=hero.getBoundingClientRect();hero.style.setProperty('--hx',(e.clientX-hr.left)+'px');hero.style.setProperty('--hy',(e.clientY-hr.top)+'px');
+    active=true;tilt.classList.add('live');if(!raf)raf=requestAnimationFrame(loop)});
+  hero.addEventListener('pointerleave',()=>{tx=0;ty=0;active=false;tilt.classList.remove('live');if(!raf)raf=requestAnimationFrame(loop)});
+  tilt.addEventListener('pointerenter',()=>stage.style.setProperty('--glow','.7'));
+  tilt.addEventListener('pointerleave',()=>stage.style.setProperty('--glow','.35'));
+  tilt.addEventListener('click',e=>{
+    const f=tilt.querySelector('.logo3d');
+    f.animate([{transform:'scale(1)'},{transform:'scale(.9) translateZ(-30px)'},{transform:'scale(1.08) translateZ(40px)'},{transform:'scale(1)'}],{duration:900,easing:'cubic-bezier(.2,.9,.25,1)'});
+    f.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(360deg)'}],{duration:1100,easing:'cubic-bezier(.6,0,.2,1)',composite:'add'});
+    burst(e.clientX,e.clientY,{n:26,spread:180});
+  });
+}
+/* ---------- curseur suiveur ---------- */
+function initCursor(){
+  if(reduce||!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  const ring=document.createElement('div'),dot=document.createElement('div');ring.className='cursor-ring';dot.className='cursor-dot';document.body.append(ring,dot);
+  let x=-100,y=-100,rx=-100,ry=-100;
+  document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;dot.style.transform=`translate(${x}px,${y}px)`;ring.classList.add('on');dot.classList.add('on');
+    ring.classList.toggle('big',!!e.target.closest('a,button,label,[data-tilt],input,select,summary'))},{passive:true});
+  document.addEventListener('pointerleave',()=>{ring.classList.remove('on');dot.classList.remove('on')});
+  (function loop(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)})();
+}
+
 /* ---------- démarrage ---------- */
-renderFilters(); renderGrid(); renderGauge(); renderTiles(); initLoupe(); threadIntro(); bind(); initMotion(); observeReveal();
+renderFilters(); renderGrid(); renderGauge(); renderTiles(); setTimeout(()=>DATA.products.forEach(p=>p.colors.forEach((c,ci)=>autoMock(p,ci,'front'))),400); if($('#loupe'))initLoupe(); initLogo(); initCursor(); threadIntro(); bind(); initMotion(); observeReveal();
 artReady.then(()=>{const h=location.hash; if(h.startsWith('#produit-'))openProduct(h.slice(9))});
 })();
