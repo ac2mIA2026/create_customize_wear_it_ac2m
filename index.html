@@ -149,16 +149,17 @@
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L18 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><ellipse cx="19.2" cy="4.8" rx="2.4" ry="1.1" transform="rotate(-45 19.2 4.8)" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 14c3-1 5 1 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/></svg>+ de 40 techniques de marquage</li>
         </ul>
       </div>
-      <div class="loupe-card reveal" style="--d:.2s" id="loupe" aria-label="Gros plan interactif sur la maille">
-        <div class="loupe-hint" id="loupeHint">Passez sur le tissu pour voir la maille</div>
-        <svg id="loupeSvg" viewBox="0 0 600 612" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-        <div class="loupe-ring" id="loupeRing"></div>
-        <div class="loupe-tag" id="loupeTag"></div>
-        <div class="fabric-tabs" role="group" aria-label="Choisir une maille">
-          <button type="button" data-fab="jersey" aria-pressed="true">Jersey<small>140 à 180 g/m²</small></button>
-          <button type="button" data-fab="fleece" aria-pressed="false">Molleton gratté<small>300 à 340 g/m²</small></button>
-          <button type="button" data-fab="terry" aria-pressed="false">Bouclette<small>300 g/m²</small></button>
-        </div>
+      <div class="logo-stage reveal" style="--d:.15s" id="logoStage">
+        <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+        <svg class="orbit" viewBox="0 0 500 500" aria-hidden="true">
+          <defs><path id="orbitPath" d="M250,250 m-208,0 a208,208 0 1,1 416,0 a208,208 0 1,1 -416,0"/></defs>
+          <circle class="stitch" cx="250" cy="250" r="232"/>
+          <text><textPath href="#orbitPath" textLength="1300" lengthAdjust="spacing">CREATE ✦ CUSTOMIZE ✦ WEAR IT ✦ BY AC2M ✦ TEXTILE MADE IN EUROPE ✦</textPath></text>
+        </svg>
+        <button class="logo-tilt" id="logoTilt" type="button" aria-label="Create Customize Wear IT by ac2m">
+          <span class="logo-float"><span class="logo3d" id="logo3d"></span></span>
+        </button>
+        <div class="floor" aria-hidden="true"></div>
       </div>
     </div>
   </div>
