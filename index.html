@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -75,6 +75,42 @@
     <feFlood flood-color="#000" flood-opacity=".38"/><feComposite in2="ob" operator="in" result="sh"/>
     <feMerge><feMergeNode in="sh"/><feMergeNode in="lit"/><feMergeNode in="s2"/></feMerge>
   </filter>
+  <!-- broderie réaliste : fils satinés en relief -->
+  <filter id="fThread" x="-12%" y="-12%" width="124%" height="134%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.12 1.5" numOctaves="2" seed="3" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="1.5 0 0 0 -.25  1.5 0 0 0 -.25  1.5 0 0 0 -.25  0 0 0 0 1" result="ng"/>
+    <feComposite in="SourceGraphic" in2="ng" operator="arithmetic" k1=".5" k2=".72" result="thr0"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="puff"/>
+    <feDiffuseLighting in="puff" surfaceScale="2.6" diffuseConstant="1.18" lighting-color="#fff" result="pd"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting>
+    <feComposite in="thr0" in2="pd" operator="arithmetic" k1="1.12" result="thr"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation=".9" result="ba"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="na"/>
+    <feComposite in="na" in2="ba" operator="arithmetic" k2=".22" k3="1" result="h"/>
+    <feSpecularLighting in="h" surfaceScale="2.6" specularConstant=".5" specularExponent="20" lighting-color="#fff" result="s"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+    <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+    <feComposite in="thr" in2="s2" operator="arithmetic" k2="1" k3=".7" result="tex"/>
+    <feComposite in="tex" in2="SourceAlpha" operator="in" result="tex2"/>
+    <feOffset in="SourceAlpha" dx=".4" dy="1.1" result="o"/><feGaussianBlur in="o" stdDeviation=".8" result="ob"/>
+    <feFlood flood-color="#000" flood-opacity=".45"/><feComposite in2="ob" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="tex2"/></feMerge>
+  </filter>
+  <filter id="fThread3d" x="-15%" y="-15%" width="130%" height="145%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.12 1.5" numOctaves="2" seed="5" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="1.5 0 0 0 -.25  1.5 0 0 0 -.25  1.5 0 0 0 -.25  0 0 0 0 1" result="ng"/>
+    <feComposite in="SourceGraphic" in2="ng" operator="arithmetic" k1=".5" k2=".72" result="thr"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="ba"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="na"/>
+    <feComposite in="na" in2="ba" operator="arithmetic" k2=".18" k3="1" result="h"/>
+    <feDiffuseLighting in="h" surfaceScale="5" diffuseConstant="1.2" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting>
+    <feComposite in="thr" in2="d" operator="arithmetic" k1="1.1" result="lit"/>
+    <feSpecularLighting in="h" surfaceScale="5" specularConstant=".55" specularExponent="18" lighting-color="#fff" result="s"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+    <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+    <feComposite in="lit" in2="s2" operator="arithmetic" k2="1" k3=".7" result="tex"/>
+    <feComposite in="tex" in2="SourceAlpha" operator="in" result="tex2"/>
+    <feOffset in="SourceAlpha" dx="1" dy="2.6" result="o"/><feGaussianBlur in="o" stdDeviation="1.8" result="ob"/>
+    <feFlood flood-color="#000" flood-opacity=".55"/><feComposite in2="ob" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="tex2"/></feMerge>
+  </filter>
   <filter id="fEmb" x="-15%" y="-15%" width="130%" height="140%">
     <feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="b"/>
     <feSpecularLighting in="b" surfaceScale="3" specularConstant=".4" specularExponent="9" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="45"/></feSpecularLighting>
@@ -103,6 +139,9 @@
     <feOffset in="ring" dy="1" result="o"/><feColorMatrix in="o" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .4 0" result="sh"/>
     <feMerge><feMergeNode in="sh"/><feMergeNode in="ring"/><feMergeNode in="s2"/></feMerge>
   </filter>
+  <pattern id="pThreadFine" width="6" height="1.05" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+    <rect width="6" height=".42" y=".08" fill="#fff" fill-opacity=".16"/><rect width="6" height=".22" y=".74" fill="#000" fill-opacity=".28"/>
+  </pattern>
   <pattern id="pStitch" width="1.7" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
     <line x1=".4" y1="0" x2=".4" y2="6" stroke="#fff" stroke-opacity=".3" stroke-width=".55"/>
     <line x1="1.25" y1="0" x2="1.25" y2="6" stroke="#000" stroke-opacity=".2" stroke-width=".5"/>
@@ -223,7 +262,8 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="sr" tabindex="-1" aria-hidden="true">
-<script src="js/data.js?v=5"></script>
-<script src="js/app.js?v=5"></script>
+<script src="js/data.js?v=7"></script>
+<script src="js/broderie.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
 </body>
 </html>

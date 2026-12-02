@@ -455,6 +455,87 @@ function artBox(m,z){
   m.ox=Math.max(-mx,Math.min(mx,m.ox)); m.oy=Math.max(-my,Math.min(my,m.oy));
   return {x:m.ox-w/2,y:m.oy-h/2,w,h,zw,zh,wmm:w/S,hmm:h/S};
 }
+/* ---------- broderie réaliste (js/broderie.js) ---------- */
+const EMB_KINDS=['emb','embq','emb3d','outline','patch'];
+function quantizeData(d,k){
+  const out=new ImageData(new Uint8ClampedArray(d.data),d.width,d.height), p=out.data, pts=[];
+  for(let i=0;i<p.length;i+=4*Math.max(1,Math.floor(p.length/4/12000))) if(p[i+3]>100) pts.push([p[i],p[i+1],p[i+2]]);
+  if(!pts.length) return out;
+  let cents=[]; for(let j=0;j<k;j++) cents.push(pts[Math.floor((j+.5)*pts.length/k)].slice());
+  for(let it=0;it<8;it++){
+    const acc=cents.map(()=>[0,0,0,0]);
+    for(const q of pts){let bi=0,bd=1e9;for(let j=0;j<k;j++){const c=cents[j];const dd=(q[0]-c[0])**2+(q[1]-c[1])**2+(q[2]-c[2])**2;if(dd<bd){bd=dd;bi=j}}const a=acc[bi];a[0]+=q[0];a[1]+=q[1];a[2]+=q[2];a[3]++}
+    cents=cents.map((c,j)=>acc[j][3]?[acc[j][0]/acc[j][3],acc[j][1]/acc[j][3],acc[j][2]/acc[j][3]]:c);
+  }
+  for(let i=0;i<p.length;i+=4){ if(!p[i+3])continue; let bi=0,bd=1e9; for(let j=0;j<k;j++){const c=cents[j];const dd=(p[i]-c[0])**2+(p[i+1]-c[1])**2+(p[i+2]-c[2])**2;if(dd<bd){bd=dd;bi=j}} p[i]=cents[bi][0];p[i+1]=cents[bi][1];p[i+2]=cents[bi][2] }
+  return out;
+}
+function monoData(d,hexc){const out=new ImageData(new Uint8ClampedArray(d.data),d.width,d.height),p=out.data,[r,g,b]=rgb(hexc);for(let i=0;i<p.length;i+=4){p[i]=r;p[i+1]=g;p[i+2]=b}return out}
+function rrectData(w,h,rx,color){
+  const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);const x=c.getContext('2d');
+  x.fillStyle=color;x.beginPath();x.roundRect?x.roundRect(0,0,c.width,c.height,rx):x.rect(0,0,c.width,c.height);x.fill();
+  return x.getImageData(0,0,c.width,c.height);
+}
+const embJobs=[]; let embBusy=false;
+function embQueue(job){embJobs.push(job);if(!embBusy)embNext()}
+function embNext(){
+  const job=embJobs.shift(); if(!job){embBusy=false;return} embBusy=true;
+  setTimeout(()=>{
+    try{
+      const layers=job.make().map(L=>{const r=AC2M_Broderie.render(L.data,L.opt);return {r,L}});
+      Promise.all(layers.map(({r})=>new Promise(res=>r.canvas.toBlob(b=>res(URL.createObjectURL(b)),'image/png')))).then(urls=>{
+        job.store.done=layers.map(({r,L},i)=>({url:urls[i],pad:r.pad,iw:L.data.width,ih:L.data.height,rect:L.rect}));
+        job.store.pending=false; job.onDone(); embNext();
+      });
+    }catch(err){console.warn('Broderie : rendu impossible',err);job.store.pending=false;job.store.failed=true;embNext()}
+  },40);
+}
+// renvoie les calques brodés prêts, ou null pendant le calcul
+function embLayers(m,b){
+  if(!window.AC2M_Broderie) return null;
+  const A=artOf(m), f=m.tech[1], n=m.tech[5], kk=markKind(m);
+  const wb=Math.max(25,Math.min(300,Math.round(b.wmm/25)*25));
+  const colorKey=kk[0]==='mono'?kk[1]:n;
+  const g=garmentColor(), pc=lum(g)<.25?'#EEEFE7':'#3E4330';
+  const key=`emb:${f}:${colorKey}:${wb}`+(f==='patch'?':'+pc:'');
+  const st=A.cache[key]||(A.cache[key]={pending:false});
+  if(st.done) return st.done;
+  if(!st.pending&&!st.failed){
+    st.pending=true;
+    const puff=f==='emb3d'?2:(f==='patch'?1.1:1);
+    embQueue({store:st,onDone:()=>{if(state.p&&$('#pv').classList.contains('open')){renderStage();if(state.embAnim){const pl=state.embAnim;state.embAnim=null;requestAnimationFrame(()=>stitchIn(pl))}}},
+      make:()=>{
+        let data=A.data;
+        if(kk[0]==='mono') data=monoData(data,kk[1]); else if(n>0) data=quantizeData(data,n);
+        const logo={data,opt:{wmm:wb,puff,ring:f==='outline'?.9:0},rect:[0,0,1,1]};
+        if(f!=='patch') return [logo];
+        // écusson : fond brodé en tatami, bordure en satin, logo par-dessus
+        const p=Math.min(A.cw,A.ch)*.16, pw=A.cw+2*p, ph=A.ch+2*p, rx=Math.min(A.cw,A.ch)*.22+p;
+        const sc=Math.min(1,700/pw), base=rrectData(pw*sc,ph*sc,rx*sc,pc), rim=rrectData(pw*sc,ph*sc,rx*sc,shade(pc,lum(pc)>.5?-.22:.22));
+        const rect=[-p/A.cw,-p/A.ch,pw/A.cw,ph/A.ch], pmm=wb*pw/A.cw;
+        return [{data:base,opt:{wmm:pmm,puff:.6,satinMax:.5,res:1100},rect},{data:rim,opt:{wmm:pmm,puff:1.2,ring:2.2,res:1100},rect},logo];
+      }});
+  }
+  // pendant le calcul : on garde la dernière version prête, si elle existe
+  const prefix=`emb:${f}:${colorKey}:`;
+  for(const k in A.cache){ if(k.startsWith(prefix)&&A.cache[k].done) return A.cache[k].done }
+  return null;
+}
+function embSVG(layers,b){
+  return layers.map(l=>{
+    const X=b.x+l.rect[0]*b.w, Y=b.y+l.rect[1]*b.h, Wd=l.rect[2]*b.w, Hd=l.rect[3]*b.h;
+    const px=l.pad*Wd/l.iw, py=l.pad*Hd/l.ih;
+    return `<image class="emb" href="${l.url}" x="${X-px}" y="${Y-py}" width="${Wd+2*px}" height="${Hd+2*py}" preserveAspectRatio="none"/>`;
+  }).join('');
+}
+function stitchIn(pl){
+  const g=document.querySelector(`#stageSvg [data-mark="${pl}"] .mk-in`); if(!g||reduce)return;
+  g.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:1100,easing:'cubic-bezier(.45,0,.2,1)'});
+  g.animate([{filter:'brightness(1.6)'},{filter:'brightness(1)'}],{duration:1400,easing:'ease-out'});
+  const r=g.getBoundingClientRect(); if(!r.width)return;
+  const n=document.createElement('span');n.className='needle';document.body.appendChild(n);
+  n.animate([{transform:`translate(${r.left}px,${r.top}px)`,opacity:1,height:r.height+'px'},{transform:`translate(${r.right}px,${r.top}px)`,opacity:1,height:r.height+'px',offset:.95},{transform:`translate(${r.right}px,${r.top}px)`,opacity:0,height:r.height+'px'}],{duration:1150,easing:'cubic-bezier(.45,0,.2,1)'}).onfinish=()=>{n.remove();burst(r.right,r.top+r.height/2,{n:18,spread:Math.min(150,r.height)})};
+}
 function markSVG(m,idx){
   const p=state.p, z=zoneGeom(p,m.pl,m.tech), b=artBox(m,z), f=m.tech[1];
   const href=artHref(m);
@@ -474,13 +555,9 @@ function markSVG(m,idx){
     if(f==='transfer') inner=`<g filter="url(#fSheen)">${img}</g>`;
     else if(f==='flex') inner=`<g filter="url(#fSatin)">${img}</g>`;
     else if(['t3d','dtg3d','emboss','embossT'].includes(f)) inner=`<g filter="url(#fRaised)">${img}</g>`;
-    else if(f==='emb'||f==='embq') inner=`<defs>${mask}</defs><g filter="url(#fEmb)">${img}</g>${over('url(#pStitch)')}`;
-    else if(f==='emb3d') inner=`<defs>${mask}</defs><g filter="url(#fEmb3d)">${img}</g>${over('url(#pStitchB)')}`;
-    else if(f==='outline') inner=`<g filter="url(#fOutline)">${img}</g>`;
-    else if(f==='patch'){
-      const pad=Math.min(b.w,b.h)*.16, g=garmentColor(), pc=lum(g)<.25?'#EEEFE7':'#3E4330';
-      const rx=Math.min(b.w,b.h)*.22+pad;
-      inner=`<defs>${mask}</defs><g filter="url(#fEmb)"><rect x="${b.x-pad}" y="${b.y-pad}" width="${b.w+pad*2}" height="${b.h+pad*2}" rx="${rx}" fill="${pc}"/></g><rect x="${b.x-pad}" y="${b.y-pad}" width="${b.w+pad*2}" height="${b.h+pad*2}" rx="${rx}" fill="url(#pStitchB)" opacity=".7"/><rect x="${b.x-pad+3}" y="${b.y-pad+3}" width="${b.w+pad*2-6}" height="${b.h+pad*2-6}" rx="${rx-3}" fill="none" stroke="${shade(pc,lum(pc)>.5?-.35:.35)}" stroke-width="1.6" stroke-dasharray="2.4 1.8"/><g filter="url(#fEmb)">${img}</g>${over('url(#pStitch)')}`;
+    else if(EMB_KINDS.includes(f)){
+      const layers=embLayers(m,b);
+      inner=layers?embSVG(layers,b):`<g class="emb-wait" opacity=".35" filter="url(#fThread)">${img}</g>`;
     }
     else if(f==='sequins') inner=`<defs>${mask}</defs><g filter="url(#fSheen)">${img}</g>${over('url(#pSequin)')}`;
     else if(f==='strass'){
@@ -539,15 +616,19 @@ function renderStage(instant){
     </g>
     <g pointer-events="none">${g.shading}</g>
     <g pointer-events="none">${g.det}</g>
-    ${above}
     ${zone}
+    ${above}
     ${CALAGE?calageMarks():''}
   </g>`;
   const pz=state.marks[state.pl];
   const lbl = pz ? `<b>${DATA.placements[state.pl].name}, ${pz.tech[0].toLowerCase()}${pz.tech[2]?' '+fmtTxt(pz.tech[2]):''}</b>Zone ${z.wmm} × ${z.hmm} mm${z.limited?' (réduite à la manche courte)':''}` : `<b>${DATA.placements[state.pl].name}</b>Choisissez une technique pour ajouter ce marquage`;
   $('#zoneLbl').innerHTML=lbl;
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
-  if(state.justApplied){const pl=state.justApplied;state.justApplied=null;requestAnimationFrame(()=>animateMark(pl))}
+  if(!CALAGE){const hint=$('#zoneHint'), wait=document.querySelector('#stageSvg .emb-wait');
+    hint.textContent=wait?'Préparation du rendu brodé…':'Faites glisser le visuel dans la zone quadrillée'; hint.classList.toggle('busy',!!wait)}
+  if(state.justApplied){const pl=state.justApplied;state.justApplied=null;const m=state.marks[pl];
+    if(m&&EMB_KINDS.includes(m.tech[1])){ if(document.querySelector(`#stageSvg [data-mark="${pl}"] .emb`)) requestAnimationFrame(()=>stitchIn(pl)); else state.embAnim=pl; }
+    else requestAnimationFrame(()=>animateMark(pl))}
 }
 /* caméra */
 const cam={vb:[0,0,600,720],raf:0};
@@ -567,7 +648,8 @@ function focusCamera(overview,instant){
   const z=zoneGeom(state.p,state.pl,tech);
   const rad=z.rot*Math.PI/180, zw=z.wmm*S, zh=z.hmm*S;
   const bw=Math.abs(zw*Math.cos(rad))+Math.abs(zh*Math.sin(rad)), bh=Math.abs(zw*Math.sin(rad))+Math.abs(zh*Math.cos(rad));
-  let h=Math.max(bh*1.9,bw*1.9/asp,300), w=h*asp;
+  const mk0=state.marks[state.pl], zf=(mk0&&EMB_KINDS.includes(mk0.tech[1]))?1.45:1.9;
+  let h=Math.max(bh*zf,bw*zf/asp,mk0&&zf<1.9?230:300), w=h*asp;
   if(h>720){h=720;w=h*asp}
   tweenVB([z.cx-w/2,z.cy-h/2-8,w,h],instant);
 }
