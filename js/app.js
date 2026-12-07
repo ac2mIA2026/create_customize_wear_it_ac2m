@@ -334,7 +334,6 @@ function ecoBlock(p){
     :`Cette pièce est taillée dans un coton issu de l’agriculture biologique, cultivé sans pesticides ni engrais de synthèse.`;
   const tags=[`${e.bio} % coton biologique`];
   if(e.rec)tags.push(`${e.rec} % fibres recyclées`);
-  if(p.pt)tags.push('Fabriqué au Portugal');
   return `<div class="eco"><div class="ic">${LEAF}</div><div><b>Des matières choisies pour durer</b><p>${txt}</p><div class="tags">${tags.map(t=>`<span>${t}</span>`).join('')}</div></div></div>`;
 }
 /* ---------- catalogue ---------- */
@@ -350,7 +349,7 @@ function renderGrid(cur='all'){
   $('#grid').innerHTML=list.map((p,pi)=>{const ci=cardColor(p,DATA.products.indexOf(p));return `
     <article class="reveal" style="--d:${(pi%4)*.08}s">
       <button class="card" type="button" data-burst data-sku="${p.sku}" aria-label="${esc(p.model+', '+p.sub)}">
-        <div class="shot" data-tilt data-shot="${p.sku}" data-ci="${ci}">${cardVisual(p,ci)}${p.pt?'<span class="pt">Fabriqué au Portugal</span>':''}<span class="gsm">${p.gsm} g/m²</span><span class="eco-pill">${LEAF}${ecoLabel(p)}</span></div>
+        <div class="shot" data-tilt data-shot="${p.sku}" data-ci="${ci}">${cardVisual(p,ci)}<span class="gsm">${p.gsm} g/m²</span><span class="eco-pill">${LEAF}${ecoLabel(p)}</span></div>
         <h3>${esc(p.model)}</h3>
         <p class="sub">${esc(p.sub)}</p>
       </button>
@@ -769,7 +768,7 @@ function renderPanel(){
   $('#panel').innerHTML=cal+`
     <h1 class="display" id="pvTitle">${esc(p.model)}</h1>
     <p class="sub">${esc(p.sub)}, réf. ${p.sku}</p>
-    <div class="facts-row"><span class="fact">${p.gsm} g/m²</span><span class="fact">${esc(p.comp)}</span><span class="fact">Tailles ${esc(p.sizes)}</span>${p.pt?'<span class="fact pt">Fabriqué au Portugal</span>':''}</div>
+    <div class="facts-row"><span class="fact">${p.gsm} g/m²</span><span class="fact">${esc(p.comp)}</span><span class="fact">Tailles ${esc(p.sizes)}</span></div>
     ${ecoBlock(p)}<details class="more"><summary>Détails de fabrication</summary><ul>${p.feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></details>
     <div class="block" style="margin-top:22px"><h2>Coloris<span class="aside">${esc(col[1])}, ${col[0]}</span></h2>
       <div class="swatches" role="group" aria-label="Coloris">${p.colors.map((c,i)=>`<button class="sw" type="button" data-ci="${i}" style="background:${c[2]}" title="${esc(c[1])}" aria-label="${esc(c[1])}" aria-pressed="${i===state.color}"></button>`).join('')}</div>
@@ -1044,9 +1043,8 @@ function initCursor(){
 
 /* ---------- bandeau éco : feuilles, titre magique, compteurs ---------- */
 function initBlimp(){
-  const b=document.getElementById('blimp'); if(!b) return; if(matchMedia('(prefers-reduced-motion: reduce)').matches){b.classList.remove('flying');return;}
+  const b=document.getElementById('blimp'); if(!b) return; if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const svg=b.querySelector('.blimp-svg'); let raf=0;
-  setTimeout(()=>b.classList.remove('flying'),2700);
   const hero=b.closest('.hero')||document;
   hero.addEventListener('pointermove',e=>{ if(raf) return; raf=requestAnimationFrame(()=>{raf=0;
     const r=b.getBoundingClientRect(), dx=(e.clientX-(r.left+r.width/2))/r.width, dy=(e.clientY-(r.top+r.height/2))/r.height;

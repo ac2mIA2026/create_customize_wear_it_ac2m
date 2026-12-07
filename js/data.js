@@ -3,7 +3,7 @@
   ---------------------------------
   products : un objet par modèle.
     sku, model, sub (sous-titre), type (hoodie | crew | capri | zip | tee | polo),
-    fabric (jersey | double | fleece | terry), gsm, comp, sizes ("S à 3XL"), pt (fabriqué au Portugal),
+    fabric (jersey | double | fleece | terry), gsm, comp, sizes ("S à 3XL"),
     feat (détails), colors : [code, nom, couleur hex].
 
   Champs optionnels pour vos vraies images (voir README) :
@@ -247,7 +247,7 @@ window.AC2M_DATA = {
       "gsm": 340,
       "comp": "40 % coton bio, 25 % coton recyclé, 35 % polyester recyclé",
       "sizes": "XS à 3XL",
-      "pt": true,
+      "pt": false,
       "feat": [
         "Capuche doublée deux panneaux, cordons plats assortis réglables",
         "Poche kangourou aux coins renforcés",
@@ -312,7 +312,7 @@ window.AC2M_DATA = {
       "gsm": 340,
       "comp": "40 % coton bio, 25 % coton recyclé, 35 % polyester recyclé",
       "sizes": "XS à XXL",
-      "pt": true,
+      "pt": false,
       "feat": [
         "Capuche doublée deux panneaux",
         "Poche kangourou aux coins renforcés",
@@ -585,7 +585,7 @@ window.AC2M_DATA = {
       "gsm": 340,
       "comp": "40 % coton bio, 25 % coton recyclé, 35 % polyester recyclé",
       "sizes": "XS à 3XL",
-      "pt": true,
+      "pt": false,
       "feat": [
         "Col, taille et poignets bord-côtes 2x2 indéformables",
         "Ruban chevron renforcé à l’intérieur du col",
@@ -719,7 +719,7 @@ window.AC2M_DATA = {
       "gsm": 340,
       "comp": "40 % coton bio, 25 % coton recyclé, 35 % polyester recyclé",
       "sizes": "XS à XXL",
-      "pt": true,
+      "pt": false,
       "feat": [
         "Coupe oversize",
         "Ruban renforcé à l’intérieur du col",
@@ -773,7 +773,7 @@ window.AC2M_DATA = {
       "gsm": 340,
       "comp": "40 % coton bio, 25 % coton recyclé, 35 % polyester recyclé",
       "sizes": "XS à 3XL",
-      "pt": true,
+      "pt": false,
       "feat": [
         "Col montant zippé",
         "Bord-côtes 1x1 indéformables à la taille et aux poignets",
@@ -822,7 +822,7 @@ window.AC2M_DATA = {
       "gsm": 140,
       "comp": "100 % coton bio",
       "sizes": "XS à 3XL",
-      "pt": true,
+      "pt": false,
       "feat": [
         "Col rond bord-côte 1x1 contre la déformation",
         "Double surpiqûre aux épaules et emmanchures",
@@ -1027,7 +1027,7 @@ window.AC2M_DATA = {
       "gsm": 180,
       "comp": "100 % coton bio",
       "sizes": "XS à 3XL",
-      "pt": true,
+      "pt": false,
       "feat": [
         "Col rond bord-côte 1x1 contre la déformation",
         "Double surpiqûre aux épaules et emmanchures",
@@ -1091,7 +1091,7 @@ window.AC2M_DATA = {
       "gsm": 240,
       "comp": "100 % coton bio",
       "sizes": "XS à XXL",
-      "pt": true,
+      "pt": false,
       "feat": [
         "Double jersey molletonné gratté",
         "Col rond bord-côte 1x1, double surpiqûre aux épaules, col et emmanchures",

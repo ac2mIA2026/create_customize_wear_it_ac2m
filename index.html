@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -200,10 +200,9 @@
 <main id="top">
   <div class="hero">
     <svg class="thread" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path id="threadPath" d="M-20 170 C 240 170 330 40 560 70 C 760 96 700 200 900 180 C 1040 166 1080 90 1200 80"/></svg>
-    <div class="wrap">
-      <div>
-        <a class="blimp flying" id="blimp" href="#collection" data-burst aria-label="Nouveau : ac2m lance sa marque textile. Voir la collection">
-          <span class="blimp-sky" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <div class="blimp-lane">
+      <span class="blimp-sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <a class="blimp" id="blimp" href="#collection" data-burst aria-label="Nouveau : ac2m lance sa marque textile. Voir la collection">
           <span class="blimp-fly" aria-hidden="true"><span class="blimp-bob">
             <span class="blimp-wind" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b><svg class="gust" viewBox="0 0 120 40"><path d="M2 28 C30 28 40 6 62 8 C80 10 80 30 64 30 C54 30 54 18 66 18 C80 18 96 24 118 22"/></svg></span>
             <svg class="blimp-svg" viewBox="0 0 660 290" role="img" aria-hidden="true">
@@ -229,7 +228,7 @@
                 <path d="M0 112 H660" stroke="#000" stroke-opacity=".08" stroke-width="1"/>
                 <g stroke="#000" stroke-opacity=".07" stroke-width="1.2" fill="none"><path d="M120 34 V194"/><path d="M220 30 V194"/><path d="M420 30 V194"/><path d="M515 40 V190"/></g>
                 <!-- marquage -->
-                <image href="assets/logo-ac2m-blanc.png?v=16" x="74" y="60" width="184" height="91"/>
+                <image href="assets/logo-ac2m-blanc.png?v=17" x="74" y="60" width="184" height="91"/>
                 <path d="M284 64 V146" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
                 <text x="306" y="86" class="bl-t1">LANCE SA MARQUE</text>
                 <text x="303" y="138" class="bl-t2">TEXTILE</text>
@@ -264,14 +263,11 @@
           </span></span>
           <span class="blimp-shadow" aria-hidden="true"></span>
         </a>
+    </div>
+    <div class="wrap">
+      <div>
         <h1 class="display hero-title"><span class="line"><span style="--d:.05s">Create,</span></span><span class="line"><span style="--d:.18s">customize,</span></span><span class="line"><span style="--d:.31s"><em>wear it.</em></span></span></h1>
         <p class="lead reveal" style="--d:.45s">Des sweats, t-shirts et polos en coton bio, personnalisés à vos couleurs. Choisissez une pièce, ajoutez votre logo, voyez le résultat.</p>
-        <div class="made-eu reveal" style="--d:.5s">
-          <span class="me-flag" aria-hidden="true"><svg viewBox="0 0 30 20"><rect width="12" height="20" fill="#046A38"/><rect x="12" width="18" height="20" fill="#DA291C"/><circle cx="12" cy="10" r="4.2" fill="#FFE900"/><circle cx="12" cy="10" r="2.6" fill="#DA291C" stroke="#fff" stroke-width=".9"/></svg></span>
-          <span class="me-pt">Fabriqué au Portugal</span>
-          <span class="me-sep" aria-hidden="true"></span>
-          <span class="me-eu"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="4" r="1.3"/><circle cx="16" cy="5.1" r="1.3"/><circle cx="18.9" cy="8" r="1.3"/><circle cx="20" cy="12" r="1.3"/><circle cx="18.9" cy="16" r="1.3"/><circle cx="16" cy="18.9" r="1.3"/><circle cx="12" cy="20" r="1.3"/><circle cx="8" cy="18.9" r="1.3"/><circle cx="5.1" cy="16" r="1.3"/><circle cx="4" cy="12" r="1.3"/><circle cx="5.1" cy="8" r="1.3"/><circle cx="8" cy="5.1" r="1.3"/></g></svg>Made in Europe</span>
-        </div>
         <div class="ctas reveal" style="--d:.6s">
           <a class="btn solid" href="#collection" data-burst>Voir la collection</a>
           <button class="btn" type="button" id="heroConfig" data-burst>Essayer la personnalisation</button>
@@ -286,7 +282,7 @@
         <svg class="orbit" viewBox="0 0 500 500" aria-hidden="true">
           <defs><path id="orbitPath" d="M250,250 m-208,0 a208,208 0 1,1 416,0 a208,208 0 1,1 -416,0"/></defs>
           <circle class="stitch" cx="250" cy="250" r="232"/>
-          <text><textPath href="#orbitPath" textLength="1300" lengthAdjust="spacing">CREATE ✦ CUSTOMIZE ✦ WEAR IT ✦ BY AC2M ✦ TEXTILE MADE IN EUROPE ✦</textPath></text>
+          <text><textPath href="#orbitPath" textLength="1300" lengthAdjust="spacing">CREATE ✦ CUSTOMIZE ✦ WEAR IT ✦ BY AC2M ✦ COTON BIOLOGIQUE ✦</textPath></text>
         </svg>
         <button class="logo-tilt" id="logoTilt" type="button" aria-label="Create Customize Wear IT by ac2m">
           <span class="logo-float"><span class="logo3d" id="logo3d"></span></span>
@@ -296,10 +292,10 @@
     </div>
   </div>
 
-  <div class="ticker" aria-label="Textile made in Europe, modèles fabriqués au Portugal, plus de 40 techniques de marquage">
+  <div class="ticker" aria-label="Coton biologique et fibres recyclées, plus de 40 techniques de marquage, broderie, impression et flocage">
     <div class="track" aria-hidden="true">
-      <span>Textile made in Europe</span><i></i><span>Fabriqué au Portugal</span><i></i><span>+ de 40 techniques de marquage</span><i></i><span>Coton bio et fibres recyclées</span><i></i>
-      <span>Textile made in Europe</span><i></i><span>Fabriqué au Portugal</span><i></i><span>+ de 40 techniques de marquage</span><i></i><span>Coton bio et fibres recyclées</span><i></i>
+      <span>Coton bio et fibres recyclées</span><i></i><span>+ de 40 techniques de marquage</span><i></i><span>Broderie, impression, flocage</span><i></i><span>Votre logo, à vos couleurs</span><i></i>
+      <span>Coton bio et fibres recyclées</span><i></i><span>+ de 40 techniques de marquage</span><i></i><span>Broderie, impression, flocage</span><i></i><span>Votre logo, à vos couleurs</span><i></i>
     </div>
   </div>
 
@@ -308,7 +304,7 @@
     <div class="eco-glow" aria-hidden="true"></div>
     <div class="wrap eco-inner">
       <h2 class="eco-title display" id="ecoTitle">Optez pour le style éco-responsable&nbsp;!</h2>
-      <p class="eco-sub reveal" style="--d:.15s">Coton biologique cultivé sans pesticides ni engrais de synthèse, fibres recyclées dans nos molletons et fabrication au Portugal.</p>
+      <p class="eco-sub reveal" style="--d:.15s">Coton biologique cultivé sans pesticides ni engrais de synthèse, et fibres recyclées dans nos molletons.</p>
       <div class="eco-cta reveal" style="--d:.5s"><a class="btn eco-btn" href="#collection" data-burst>Découvrir la collection</a></div>
     </div>
   </section>
@@ -365,8 +361,8 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="sr" tabindex="-1" aria-hidden="true">
-<script src="js/data.js?v=16"></script>
-<script src="js/broderie.js?v=16"></script>
-<script src="js/app.js?v=16"></script>
+<script src="js/data.js?v=17"></script>
+<script src="js/broderie.js?v=17"></script>
+<script src="js/app.js?v=17"></script>
 </body>
 </html>
