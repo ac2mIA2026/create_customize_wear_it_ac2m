@@ -391,3 +391,30 @@ input[type=range]{accent-color:var(--brand);flex:1;min-width:140px}
 .card:hover .shot .eco-pill{transform:scale(1.08);padding-right:14px}
 @keyframes ecoPulse{0%{box-shadow:0 0 0 0 rgba(190,214,120,.55)}70%{box-shadow:0 0 0 10px rgba(190,214,120,0)}100%{box-shadow:0 0 0 0 rgba(190,214,120,0)}}
 @media (prefers-reduced-motion: reduce){.eco-title .ch{opacity:1;transform:none;filter:none;animation:none!important}.card .shot .eco-pill,.eco-kicker svg{animation:none}}
+
+/* ---------- Bandeau ac2m + Made in Europe (v12) ---------- */
+.ac2m-chip{display:inline-flex;align-items:center;gap:14px;margin:0 0 26px;padding:8px 18px 8px 10px;border-radius:999px;background:#fff;border:1px solid rgba(104,112,75,.28);box-shadow:0 10px 30px -18px rgba(104,112,75,.6);text-decoration:none;color:inherit;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.ac2m-chip:hover{transform:translateY(-2px);border-color:rgba(104,112,75,.6);box-shadow:0 16px 34px -18px rgba(104,112,75,.75)}
+.ac2m-logo{display:block;height:40px;padding-right:14px;border-right:1px solid rgba(104,112,75,.3)}
+.ac2m-logo img{height:100%;width:auto;display:block}
+.ac2m-logo .lg-dark{display:none}
+.ac2m-txt{display:flex;flex-direction:column;line-height:1.2;font-size:14px;font-weight:600;color:#4E5638;text-align:left}
+.ac2m-txt b{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--brand,#E5097F);font-weight:800;margin-bottom:2px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ac2m-chip{background:rgba(255,255,255,.06);border-color:rgba(190,214,120,.3)}:root:not([data-theme="light"]) .ac2m-logo .lg-light{display:none}:root:not([data-theme="light"]) .ac2m-logo .lg-dark{display:block}:root:not([data-theme="light"]) .ac2m-txt{color:#DDE5C4}}
+:root[data-theme="dark"] .ac2m-chip{background:rgba(255,255,255,.06);border-color:rgba(190,214,120,.3)}
+:root[data-theme="dark"] .ac2m-logo .lg-light{display:none}:root[data-theme="dark"] .ac2m-logo .lg-dark{display:block}:root[data-theme="dark"] .ac2m-txt{color:#DDE5C4}
+
+.hero p.lead{margin-bottom:22px}
+.made-eu{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:12px;margin:0 0 30px;padding:11px 20px 11px 12px;border-radius:999px;background:linear-gradient(135deg,#1F2A16,#33402A);color:#fff;font-weight:700;font-size:15px;letter-spacing:.01em;box-shadow:0 14px 30px -16px rgba(31,42,22,.8)}
+.made-eu::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:meShine 4.5s ease-in-out 1.6s infinite}
+@keyframes meShine{0%{left:-40%}35%,100%{left:130%}}
+.me-flag{display:block;width:30px;height:20px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
+.me-flag svg{display:block;width:100%;height:100%}
+.me-sep{width:1px;height:18px;background:rgba(255,255,255,.3)}
+.me-eu{display:inline-flex;align-items:center;gap:7px;color:#FFD84D;text-transform:uppercase;letter-spacing:.1em;font-size:12.5px}
+.me-eu svg{flex-shrink:0;width:20px;height:20px;animation:meSpin 14s linear infinite}
+@keyframes meSpin{to{transform:rotate(360deg)}}
+.made-eu,.me-eu{white-space:nowrap}
+@media (max-width:520px){.made-eu{font-size:13px;gap:8px;padding:9px 14px 9px 9px}.me-flag{width:26px;height:17px}.me-eu{font-size:10.5px;letter-spacing:.05em;gap:5px}.me-eu svg{width:16px;height:16px}.ac2m-logo{height:34px}.ac2m-txt{font-size:13px}}
+@media (prefers-reduced-motion: reduce){.made-eu::after,.me-eu svg{animation:none}}
+:root[data-theme="dark"] .floor{background:radial-gradient(closest-side,rgba(229,9,127,.45),transparent)}
