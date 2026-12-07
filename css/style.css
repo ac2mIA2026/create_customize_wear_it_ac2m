@@ -357,3 +357,37 @@ input[type=range]{accent-color:var(--brand);flex:1;min-width:140px}
 @keyframes busy{from{opacity:.45}to{opacity:1}}
 
 @media (max-width:420px){.places{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ============ Bandeau éco-responsabilité ============ */
+.eco-band{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(120% 90% at 20% 0%,#2E3A1E 0%,#1B2214 55%,#121810 100%);color:#F3F6EA;padding:120px 0 110px}
+.eco-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.eco-glow{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(480px circle at var(--ex,50%) var(--ey,40%),rgba(190,214,120,.22),transparent 60%);transition:background .25s}
+.eco-inner{position:relative;z-index:1;text-align:center}
+.eco-kicker{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(190,214,120,.12);border:1px solid rgba(190,214,120,.35);color:#D6E6A0;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.eco-kicker svg{width:18px;height:18px;color:#BED678;animation:sway 3.2s ease-in-out infinite;transform-origin:20% 90%}
+@keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
+.eco-title{font-size:clamp(34px,7.2vw,112px);line-height:1.02;margin:0 auto 26px;max-width:14ch;cursor:default;font-weight:600;letter-spacing:-.02em}
+.eco-title .w{display:inline-block;white-space:nowrap}
+.eco-title .ch{display:inline-block;background:linear-gradient(100deg,#F3F6EA 0%,#F3F6EA 35%,#BED678 45%,#FF7DBE 52%,#F3F6EA 62%,#F3F6EA 100%);background-size:400% 100%;background-position:calc(100% - var(--i)*1.2%) 0;-webkit-background-clip:text;background-clip:text;color:transparent;
+  opacity:0;transform:translateY(.6em) rotate(6deg);filter:blur(8px);transition:opacity .7s cubic-bezier(.2,.8,.2,1) calc(var(--i)*28ms),transform .8s cubic-bezier(.2,.9,.2,1) calc(var(--i)*28ms),filter .7s ease calc(var(--i)*28ms)}
+.eco-title.in .ch{opacity:1;transform:none;filter:none;animation:ecoShine 6s linear calc(1.2s + var(--i)*28ms) infinite}
+@keyframes ecoShine{from{background-position:100% 0}to{background-position:-300% 0}}
+.eco-title.magic .ch{animation:ecoWave .9s cubic-bezier(.3,1.6,.4,1) calc(var(--i)*22ms) both,ecoShine 2.2s linear infinite}
+@keyframes ecoWave{0%{transform:none}35%{transform:translateY(-.22em) scale(1.08) rotate(-3deg)}70%{transform:translateY(.04em) scale(.98)}100%{transform:none}}
+.eco-sub{max-width:52ch;margin:0 auto 44px;font-size:19px;color:rgba(243,246,234,.78)}
+.eco-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0 auto 48px;max-width:1100px}
+.eco-stat{position:relative;border-radius:24px;padding:28px 20px 24px;background:rgba(255,255,255,.04);border:1px solid rgba(190,214,120,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .45s cubic-bezier(.2,.8,.2,1),background .45s,border-color .45s,box-shadow .45s}
+.eco-stat:hover{transform:translateY(-8px);background:rgba(190,214,120,.1);border-color:rgba(190,214,120,.55);box-shadow:0 26px 50px -26px rgba(190,214,120,.55)}
+.eco-num{font-family:var(--display);font-weight:600;font-size:clamp(52px,6vw,80px);line-height:1;color:#BED678;display:flex;justify-content:center;align-items:flex-start;gap:2px}
+.eco-num span{font-size:.45em;margin-top:.15em}
+.eco-stat p{margin:12px 0 0;font-size:14px;color:rgba(243,246,234,.75)}
+.eco-btn{background:#BED678;border-color:#BED678;color:#1B2214;font-weight:700}
+.eco-btn::before{background:#F3F6EA}
+.eco-btn:hover{color:#1B2214;box-shadow:0 14px 34px -12px rgba(190,214,120,.8)}
+@media (max-width:900px){.eco-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.eco-band{padding:90px 0 80px}}
+/* pastille éco des cartes : plus visible */
+.card .shot .eco-pill{background:#1B2214;color:#D6E6A0;box-shadow:0 0 0 0 rgba(190,214,120,.6);animation:ecoPulse 2.8s ease-out infinite;transition:transform .35s cubic-bezier(.2,.8,.2,1),padding .35s}
+.card .shot .eco-pill svg.leaf{color:#BED678!important;animation:sway 3.2s ease-in-out infinite;transform-origin:20% 90%}
+.card:hover .shot .eco-pill{transform:scale(1.08);padding-right:14px}
+@keyframes ecoPulse{0%{box-shadow:0 0 0 0 rgba(190,214,120,.55)}70%{box-shadow:0 0 0 10px rgba(190,214,120,0)}100%{box-shadow:0 0 0 0 rgba(190,214,120,0)}}
+@media (prefers-reduced-motion: reduce){.eco-title .ch{opacity:1;transform:none;filter:none;animation:none!important}.card .shot .eco-pill,.eco-kicker svg{animation:none}}
