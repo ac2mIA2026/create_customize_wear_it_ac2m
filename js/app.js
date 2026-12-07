@@ -143,15 +143,37 @@ function garmentSVG(p,color,view='front'){
 }
 
 /* ---------- zones ---------- */
+// zones calées sur la vraie photo du coloris affiché (photoZones dans data.js), sinon zones du dessin
+let ZONES_BASE=false;
+function zonesOf(p){
+  if(!ZONES_BASE&&p.photoZones&&state.p===p){const code=p.colors[state.color][0];
+    if(p.photoZones[code]&&(mockupOf(p,state.color,'front')||mockupOf(p,state.color,'back'))) return p.photoZones[code]}
+  return p.zones||{};
+}
 function sleeveAxis(p,side){ // side 'md' (droite du porteur = gauche écran) | 'mg'
-  const long=isLong(p.type);
+  const long=isLong(p.type), Z=zonesOf(p);
   let a=long?[148,214]:[146,196], b=long?[100,548]:[106,314];
-  const ov=p.zones&&p.zones[side]; if(ov&&ov.a&&ov.b) return {a:ov.a,b:ov.b,len:Math.hypot(ov.b[0]-ov.a[0],ov.b[1]-ov.a[1])};
-  if(side==='mg'){const o=p.zones&&p.zones.md;if(o&&o.a&&o.b){a=o.a;b=o.b}a=[600-a[0],a[1]];b=[600-b[0],b[1]]}
+  const ov=Z[side]; if(ov&&ov.a&&ov.b) return {a:ov.a,b:ov.b,len:Math.hypot(ov.b[0]-ov.a[0],ov.b[1]-ov.a[1]),cuffHalf:ov.cuffHalf};
+  if(side==='mg'){const o=Z.md;if(o&&o.a&&o.b){a=o.a;b=o.b}a=[600-a[0],a[1]];b=[600-b[0],b[1]]}
   return {a,b,len:Math.hypot(b[0]-a[0],b[1]-a[1])};
 }
+const SLEEVE_SIDE={md:'md',mg:'mg',mbd:'md',mbg:'mg',pod:'md',pog:'mg'};
+const BACK_PL=['dos','dd','dg','dbas','cap'];
 function zoneGeom(p,pl,tech){
   const w=tech[3], h=tech[4];
+  if(pl==='mbd'||pl==='mbg'||pl==='pod'||pl==='pog'){
+    // bas de manche et poignet : à l'extrémité de la manche
+    const ax=sleeveAxis(p,SLEEVE_SIDE[pl]), dx=ax.b[0]-ax.a[0], dy=ax.b[1]-ax.a[1], L=ax.len;
+    const cuff=pl==='pod'||pl==='pog';
+    const ch=ax.cuffHalf||26, hh=Math.min(h,Math.floor((cuff?ch*1.8:L*.5)/S)), along=cuff?L+ch:L-8-hh*S/2;
+    return {cx:ax.a[0]+dx/L*along,cy:ax.a[1]+dy/L*along,rot:Math.atan2(-dx,dy)*180/Math.PI,wmm:w,hmm:hh,limited:hh<h,view:'front'};
+  }
+  if(pl==='ed'||pl==='eg'){
+    // épaule : à cheval sur la couture d'épaule
+    const r=pl==='ed', o=zonesOf(p)[pl], a=o&&o.a?o.a:(r?[232,144]:[368,144]), b=o&&o.b?o.b:(r?[152,176]:[448,176]);
+    const ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI, rot=r?ang-180:ang;
+    return {cx:(a[0]+b[0])/2,cy:(a[1]+b[1])/2+8,rot,wmm:w,hmm:h,limited:false,view:'front'};
+  }
   if(pl==='md'||pl==='mg'){
     const ax=sleeveAxis(p,pl), maxmm=Math.floor((ax.len-34)/S);
     const hh=Math.min(h,maxmm), limited=hh<h;
@@ -163,15 +185,21 @@ function zoneGeom(p,pl,tech){
   }
   const long=isLong(p.type);
   const hoodie=p.type==='hoodie';
-  const ov=(p.zones&&p.zones[pl])||{};
-  const top = ov.top!==undefined?ov.top:{pg:214,pd:214,face:hoodie?214:206,dos:hoodie?190:178}[pl];
-  const cx= ov.cx!==undefined?ov.cx:{pg:374,pd:226,face:300,dos:300}[pl];
+  const ov=zonesOf(p)[pl]||{};
+  const view=BACK_PL.includes(pl)?'back':'front', hem=long?590:620;
+  const top = ov.top!==undefined?ov.top:{pg:214,pd:214,face:hoodie?214:206,dos:hoodie?190:178,col:hoodie?206:190,dd:hoodie?190:178,dg:hoodie?190:178,cap:44}[pl];
+  const cx= ov.cx!==undefined?ov.cx:{pg:374,pd:226,face:300,dos:300,col:300,bas:300,dbas:300,dd:405,dg:195,cap:300}[pl];
+  if(ov.bottom!==undefined){const hh=Math.min(h,Math.floor((ov.bottom-(ov.minTop||170))/S));return {cx,cy:ov.bottom-hh*S/2,rot:0,wmm:w,hmm:hh,limited:hh<h,view}}
+  if(ov.top!==undefined){const hh=ov.maxH?Math.min(h,Math.floor(ov.maxH/S)):h;return {cx,cy:ov.top+hh*S/2,rot:0,wmm:w,hmm:hh,limited:hh<h,view}}
+  // bas devant / bas du dos : posés au-dessus de l'ourlet
+  if(pl==='bas'||pl==='dbas'){const hh=Math.min(h,Math.floor((hem-(hoodie?190:178))/S));return {cx,cy:hem-hh*S/2,rot:0,wmm:w,hmm:hh,limited:hh<h,view}}
+  if(pl==='dd'||pl==='dg'){const hh=Math.min(h,Math.floor((hem-top)/S));return {cx,cy:top+hh*S/2,rot:0,wmm:w,hmm:hh,limited:hh<h,view}}
+  if(pl==='cap'){const hh=Math.min(h,Math.floor(124/S));return {cx,cy:Math.max(top+hh*S/2,104),rot:0,wmm:w,hmm:hh,limited:hh<h,view}}
   let cy=top+h*S/2;
-  if(ov.top!==undefined) return {cx,cy,rot:0,wmm:w,hmm:h,limited:false,view:pl==='dos'?'back':'front'};
   if(pl==='pg'||pl==='pd') cy=Math.max(cy,top+36);
   // face des capuches : rester au-dessus de la poche
   if(pl==='face'&&hoodie){const bottom=432;if(cy+h*S/2>bottom)cy=Math.max(top+h*S/2-(cy+h*S/2-bottom),bottom-h*S/2)}
-  return {cx,cy,rot:0,wmm:w,hmm:h,limited:false,view:pl==='dos'?'back':'front'};
+  return {cx,cy,rot:0,wmm:w,hmm:h,limited:false,view};
 }
 
 /* ---------- visuels (logo) ---------- */
@@ -251,12 +279,15 @@ function artOf(m){return m.rot90?rotArt(m.art):m.art}
 /* ---------- techniques ---------- */
 const FAMS=[
   ['Impression',['print','dtg','dtg3d','hf']],
-  ['Transfert',['transfer','flex','t3d']],
+  ['Transfert',['transfer','flex','t3d','flock','glitter','holo']],
   ['Broderie',['emb','embq','emb3d','outline','patch','sequins']],
   ['Effets spéciaux',['emboss','embossT','strass','doming']]
 ];
-const ESSENTIAL=['Impression textile','Transfert numérique','Broderie','Flex'];
+const ESSENTIAL=['Impression textile','Transfert numérique','Broderie','Flex','Flocage velours'];
 const DESC={
+  flock:"Des fibres textiles floquées, posées à chaud : un toucher velours, mat et doux, en léger relief.",
+  glitter:"Un film pailleté : des milliers de paillettes fines qui scintillent à la lumière.",
+  holo:"Un film holographique : des reflets arc-en-ciel qui changent selon l’angle de vue.",
   print:"Encres déposées directement dans la fibre, en aplats nets. Idéal pour les grands visuels, jusqu’à 3 couleurs.",
   dtg:"Impression numérique directe sur le textile : toutes les couleurs, les dégradés et les photos passent.",
   dtg3d:"Impression directe avec un léger relief qui se sent au toucher.",
@@ -278,7 +309,9 @@ const DESC={
 const INKS=[['#FFFFFF','Blanc'],['#222222','Noir'],['#E5097F','Magenta Wear IT'],['#68704B','Kaki ac2m'],['#C9B27C','Or clair']];
 function colTxt(n){return n===0?'Toutes couleurs':(n===1?'1 couleur':`Jusqu’à ${n} couleurs`)}
 function fmtTxt(f){return f==='XL'?'XL':(f==='Std'?'Standard':'')}
-const PL_ORDER=['pd','face','pg','md','dos','mg'];
+const PL_GROUPS=[['Devant',['pd','face','pg','col','bas']],['Dos',['dg','dos','dd','dbas','cap']],['Manches',['md','mg','ed','eg','mbd','mbg','pod','pog']]];
+const PL_ORDER=PL_GROUPS.flatMap(g=>g[1]);
+function placesFor(p){const long=isLong(p.type);return PL_ORDER.filter(k=>{if(k==='cap')return p.type==='hoodie';if(['mbd','mbg','pod','pog'].includes(k))return long;return !!DATA.placements[k]})}
 
 /* ---------- état ---------- */
 const state={p:null,color:0,view:'front',pl:'face',showAll:false,marks:{},art:null,hoverTech:null,qty:{}};
@@ -439,10 +472,12 @@ function defaultTech(pl){const t=techList(pl);return t.find(x=>x[0]==='Broderie'
 function newMark(pl,p){
   const tech=defaultTech(pl);
   const g=garmentColor(p||state.p);
-  return {pl,tech,art:state.art||defaultArt,ox:0,oy:0,size:.72,rot90:pl==='md'||pl==='mg',ink:lum(g)<.3?'#FFFFFF':'#E5097F'};
+  return {pl,tech,art:state.art||defaultArt,ox:0,oy:0,size:.72,rot90:!!SLEEVE_SIDE[pl],ink:lum(g)<.3?'#FFFFFF':'#E5097F'};
 }
 function garmentColor(p){p=p||state.p;return p.colors[state.color][2]}
 function markKind(m){const f=m.tech[1],n=m.tech[5];
+  if(f==='holo') return ['mono','#C9CED6'];
+  if(['flock','glitter'].includes(f)) return ['mono',m.ink];
   if(['flex','sequins','outline'].includes(f)) return ['mono',m.ink];
   if(n>0) return ['post',n];
   return ['full',0];
@@ -559,6 +594,9 @@ function markSVG(m,idx){
       const layers=embLayers(m,b);
       inner=layers?embSVG(layers,b):`<g class="emb-wait" opacity=".35" filter="url(#fThread)">${img}</g>`;
     }
+    else if(f==='flock') inner=`<g filter="url(#fFlock)">${img}</g>`;
+    else if(f==='glitter') inner=`<defs>${mask}</defs><g filter="url(#fSheen)">${img}</g>${over('url(#pGlitter)')}`;
+    else if(f==='holo') inner=`<defs>${mask}</defs><g filter="url(#fSatin)">${img}</g>${over('url(#gHolo)',.72)}${over('url(#pGlitter)',.35)}`;
     else if(f==='sequins') inner=`<defs>${mask}</defs><g filter="url(#fSheen)">${img}</g>${over('url(#pSequin)')}`;
     else if(f==='strass'){
       inner=`<defs>${mask}<mask id="${mid}d" maskUnits="userSpaceOnUse" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" style="mask-type:alpha"><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="url(#pDots)"/></mask></defs><g filter="url(#fSheen)"><g mask="url(#${mid}d)">${img}</g></g><g mask="url(#${mid}d)">${over('url(#pStrassShine)')}</g>`;
@@ -685,11 +723,14 @@ function calageConfig(){
 }
 /* ---------- panneau ---------- */
 function placeIcon(pl){
-  const back=pl==='dos';
+  ZONES_BASE=true; try{ return placeIconInner(pl) } finally { ZONES_BASE=false }
+}
+function placeIconInner(pl){
+  const back=BACK_PL.includes(pl);
   const p=state.p; const g=garment(p,back?'back':'front','#d9dbd0');
   const t=defaultTech(pl), z=zoneGeom(p,pl,t);
   const w=z.wmm*S,h=z.hmm*S;
-  return `<svg viewBox="50 20 500 640" aria-hidden="true"><g opacity=".9">${g.back}${g.front}</g><g transform="translate(${z.cx} ${z.cy}) rotate(${z.rot})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="#68704B" fill-opacity=".85" rx="4"/></g></svg>`;
+  return `<svg viewBox="50 20 500 640" aria-hidden="true"><g opacity=".9">${g.back}${g.front}${back?g.det:''}</g><g transform="translate(${z.cx} ${z.cy}) rotate(${z.rot})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="#68704B" fill-opacity=".85" rx="4"/></g></svg>`;
 }
 function sizesOf(p){const all=['XS','S','M','L','XL','XXL','3XL'];const [a,b]=p.sizes.split(' à ');return all.slice(all.indexOf(a),all.indexOf(b)+1)}
 function renderPanel(){
@@ -708,7 +749,7 @@ function renderPanel(){
     artHTML=`<div class="block"><h2><span class="n">3</span>Votre visuel</h2>
       <div class="drop" id="drop" role="button" tabindex="0" aria-label="Importer votre logo"><div class="th"><img src="${m.art.src}" alt=""></div><div><b>${esc(m.art.name)}</b><small>Glissez un fichier ici ou cliquez pour importer un PNG, JPG, WEBP ou SVG</small></div></div>
       <div class="row"><label><input type="checkbox" id="rmw" ${m.art.removeWhite?'checked':''}> Retirer le fond blanc</label></div>
-      ${k==='mono'?`<div class="row"><span style="font-size:13.5px">Couleur du ${m.tech[1]==='flex'?'film':'fil'}</span><div class="inkc" role="group" aria-label="Couleur du marquage">${INKS.map(([h,n])=>`<button type="button" data-ink="${h}" style="background:${h}" title="${n}" aria-label="${n}" aria-pressed="${m.ink.toLowerCase()===h.toLowerCase()}"></button>`).join('')}</div></div>`:''}
+      ${k==='mono'&&m.tech[1]!=='holo'?`<div class="row"><span style="font-size:13.5px">Couleur du ${m.tech[1]==='flock'?'flocage':(['flex','glitter'].includes(m.tech[1])?'film':'fil')}</span><div class="inkc" role="group" aria-label="Couleur du marquage">${INKS.map(([h,n])=>`<button type="button" data-ink="${h}" style="background:${h}" title="${n}" aria-label="${n}" aria-pressed="${m.ink.toLowerCase()===h.toLowerCase()}"></button>`).join('')}</div></div>`:''}
       ${k==='post'?`<p class="note">Votre visuel est réduit à ${m.tech[5]} couleur${m.tech[5]>1?'s':''} maximum pour cette technique.</p>`:''}
       <div class="row"><label for="size">Taille</label><input type="range" id="size" min="0.15" max="1" step="0.01" value="${m.size}"><span class="mm" id="mmOut">${Math.round(b.wmm)} × ${Math.round(b.hmm)} mm</span></div>
       <div class="row"><button class="linkbtn" type="button" id="rot">${m.rot90?'Remettre à l’horizontale':'Pivoter d’un quart de tour'}</button><button class="linkbtn" type="button" id="center">Centrer dans la zone</button><button class="linkbtn" type="button" id="rmMark">Retirer ce marquage</button></div>
@@ -734,7 +775,7 @@ function renderPanel(){
       <div class="swatches" role="group" aria-label="Coloris">${p.colors.map((c,i)=>`<button class="sw" type="button" data-ci="${i}" style="background:${c[2]}" title="${esc(c[1])}" aria-label="${esc(c[1])}" aria-pressed="${i===state.color}"></button>`).join('')}</div>
       <p class="note">Teintes à l’écran indicatives.</p></div>
     <div class="block"><h2><span class="n">1</span>Emplacement<span class="aside">${marks.length} marquage${marks.length>1?'s':''}</span></h2>
-      <div class="places" role="group" aria-label="Emplacements">${PL_ORDER.map(k=>`<button class="place" type="button" data-pl="${k}" aria-pressed="${k===pl}">${state.marks[k]?'<span class="ok" title="Marquage ajouté"></span>':''}${placeIcon(k)}${DATA.placements[k].name}</button>`).join('')}</div>
+      ${PL_GROUPS.map(([gn,keys])=>{const ks=keys.filter(k=>placesFor(p).includes(k));return ks.length?`<div class="fam">${gn}</div><div class="places" role="group" aria-label="Emplacements ${gn.toLowerCase()}">${ks.map(k=>`<button class="place" type="button" data-pl="${k}" aria-pressed="${k===pl}">${state.marks[k]?'<span class="ok" title="Marquage ajouté"></span>':''}${placeIcon(k)}${DATA.placements[k].name}</button>`).join('')}</div>`:''}).join('')}
       ${isRef?'':'<p class="note">Emplacements et formats indicatifs, repris de la fiche du sweat Bondi. À confirmer pour ce modèle.</p>'}
     </div>
     <div class="block"><h2><span class="n">2</span>Technique<span class="aside toggle">Toutes (${techs.length})<button type="button" role="switch" id="allT" aria-checked="${state.showAll}" aria-label="Afficher toutes les techniques"></button></span></h2>
@@ -923,7 +964,7 @@ function initMotion(){
 const SIGNATURE=[
   {id:'flex',name:'Flex',tag:'Le plus demandé',desc:'Un film découpé au millimètre puis thermocollé : des lignes nettes et une finition satinée qui accroche la lumière.',bg:'#1E1A1D',tech:'Flex'},
   {id:'gauf',name:'Gaufrage',tag:'Ton sur ton',desc:'Votre logo pressé dans la matière, en relief, sans encre. Une signature discrète et très haut de gamme.',bg:'#D8CCBE',tech:'Embossage'},
-  {id:'velours',name:'Flocage velours',tag:'Toucher doux',desc:'Des fibres floquées, posées par transfert thermique : un léger relief, une texture veloutée et des couleurs mates très profondes.',bg:'#E9E5E7',tech:null}
+  {id:'velours',name:'Flocage velours',tag:'Toucher doux',desc:'Des fibres floquées, posées par transfert thermique : un léger relief, une texture veloutée et des couleurs mates très profondes.',bg:'#E9E5E7',tech:'Flocage velours'}
 ];
 function tileSVG(t){
   const id='t_'+t.id, L='assets/logo-wearit.png';

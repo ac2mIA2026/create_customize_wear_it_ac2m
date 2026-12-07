@@ -144,7 +144,99 @@ window.AC2M_DATA = {
           "Rose",
           "#e695aa"
         ]
-      ]
+      ],
+      "photoZones": {
+        "159": {
+          "face": {
+            "cx": 300,
+            "top": 215
+          },
+          "pg": {
+            "cx": 362,
+            "top": 225
+          },
+          "pd": {
+            "cx": 238,
+            "top": 225
+          },
+          "col": {
+            "cx": 300,
+            "top": 190,
+            "maxH": 110
+          },
+          "bas": {
+            "cx": 300,
+            "bottom": 555,
+            "minTop": 330
+          },
+          "dos": {
+            "cx": 300,
+            "top": 200
+          },
+          "dd": {
+            "cx": 385,
+            "top": 200,
+            "maxH": 280
+          },
+          "dg": {
+            "cx": 212,
+            "top": 200,
+            "maxH": 280
+          },
+          "dbas": {
+            "cx": 300,
+            "bottom": 485,
+            "minTop": 200
+          },
+          "cap": {
+            "cx": 287,
+            "top": 40,
+            "maxH": 135
+          },
+          "md": {
+            "a": [
+              158,
+              205
+            ],
+            "b": [
+              128,
+              640
+            ],
+            "cuffHalf": 25
+          },
+          "mg": {
+            "a": [
+              442,
+              205
+            ],
+            "b": [
+              468,
+              632
+            ],
+            "cuffHalf": 25
+          },
+          "ed": {
+            "a": [
+              235,
+              168
+            ],
+            "b": [
+              165,
+              192
+            ]
+          },
+          "eg": {
+            "a": [
+              365,
+              168
+            ],
+            "b": [
+              438,
+              192
+            ]
+          }
+        }
+      }
     },
     {
       "sku": "ASW007",
@@ -264,7 +356,99 @@ window.AC2M_DATA = {
           "Blanc cassé",
           "#f6f4e5"
         ]
-      ]
+      ],
+      "photoZones": {
+        "134": {
+          "face": {
+            "cx": 300,
+            "top": 225
+          },
+          "pg": {
+            "cx": 368,
+            "top": 235
+          },
+          "pd": {
+            "cx": 232,
+            "top": 235
+          },
+          "col": {
+            "cx": 300,
+            "top": 208,
+            "maxH": 110
+          },
+          "bas": {
+            "cx": 300,
+            "bottom": 560,
+            "minTop": 330
+          },
+          "dos": {
+            "cx": 300,
+            "top": 205
+          },
+          "dd": {
+            "cx": 395,
+            "top": 205,
+            "maxH": 305
+          },
+          "dg": {
+            "cx": 205,
+            "top": 205,
+            "maxH": 305
+          },
+          "dbas": {
+            "cx": 300,
+            "bottom": 515,
+            "minTop": 205
+          },
+          "cap": {
+            "cx": 290,
+            "top": 42,
+            "maxH": 135
+          },
+          "md": {
+            "a": [
+              152,
+              300
+            ],
+            "b": [
+              106,
+              620
+            ],
+            "cuffHalf": 19
+          },
+          "mg": {
+            "a": [
+              450,
+              300
+            ],
+            "b": [
+              497,
+              612
+            ],
+            "cuffHalf": 19
+          },
+          "ed": {
+            "a": [
+              232,
+              205
+            ],
+            "b": [
+              162,
+              268
+            ]
+          },
+          "eg": {
+            "a": [
+              368,
+              205
+            ],
+            "b": [
+              440,
+              268
+            ]
+          }
+        }
+      }
     },
     {
       "sku": "ASW003",
@@ -1507,6 +1691,33 @@ window.AC2M_DATA = {
           100,
           0,
           "Embossing with Transfer - Std"
+        ],
+        [
+          "Flocage velours",
+          "flock",
+          "XL",
+          240,
+          260,
+          1,
+          "Flock XL"
+        ],
+        [
+          "Holographique",
+          "holo",
+          "XL",
+          240,
+          260,
+          1,
+          "Aurora/Holographic - XL"
+        ],
+        [
+          "Pailleté",
+          "glitter",
+          "XL",
+          240,
+          260,
+          1,
+          "Glitter XL"
         ]
       ]
     },
@@ -1899,6 +2110,33 @@ window.AC2M_DATA = {
           100,
           0,
           "Embossing with Transfer - Std"
+        ],
+        [
+          "Flocage velours",
+          "flock",
+          "XL",
+          240,
+          400,
+          1,
+          "Flock XL"
+        ],
+        [
+          "Holographique",
+          "holo",
+          "XL",
+          240,
+          400,
+          1,
+          "Aurora/Holographic - XL"
+        ],
+        [
+          "Pailleté",
+          "glitter",
+          "XL",
+          240,
+          400,
+          1,
+          "Glitter XL"
         ]
       ]
     },
@@ -2021,6 +2259,33 @@ window.AC2M_DATA = {
           450,
           1,
           "Transfer Flex Special - XL"
+        ],
+        [
+          "Flocage velours",
+          "flock",
+          "XL",
+          60,
+          450,
+          1,
+          "Flock XL"
+        ],
+        [
+          "Holographique",
+          "holo",
+          "XL",
+          60,
+          450,
+          1,
+          "Aurora/Holographic - XL"
+        ],
+        [
+          "Pailleté",
+          "glitter",
+          "XL",
+          60,
+          450,
+          1,
+          "Glitter XL"
         ]
       ]
     },
@@ -2143,6 +2408,33 @@ window.AC2M_DATA = {
           450,
           1,
           "Transfer Flex Special - XL"
+        ],
+        [
+          "Flocage velours",
+          "flock",
+          "XL",
+          60,
+          450,
+          1,
+          "Flock XL"
+        ],
+        [
+          "Holographique",
+          "holo",
+          "XL",
+          60,
+          450,
+          1,
+          "Aurora/Holographic - XL"
+        ],
+        [
+          "Pailleté",
+          "glitter",
+          "XL",
+          60,
+          450,
+          1,
+          "Glitter XL"
         ]
       ]
     },
@@ -2254,6 +2546,1425 @@ window.AC2M_DATA = {
           "XL",
           95,
           60,
+          1,
+          "Transfer Flex Special - XL"
+        ]
+      ]
+    },
+    "bas": {
+      "name": "Bas devant",
+      "techs": [
+        [
+          "Transfert numérique",
+          "transfer",
+          "XL",
+          200,
+          120,
+          0,
+          "Digital Transfer - XL"
+        ],
+        [
+          "Flex",
+          "flex",
+          "XL",
+          200,
+          120,
+          1,
+          "Transfer Flex - XL"
+        ],
+        [
+          "Doming textile",
+          "doming",
+          "XL",
+          140,
+          90,
+          0,
+          "Textile Doming - XL"
+        ],
+        [
+          "Flex spécial",
+          "flex",
+          "XL",
+          200,
+          120,
+          1,
+          "Transfer Flex Special - XL"
+        ]
+      ]
+    },
+    "col": {
+      "name": "Sous le col",
+      "techs": [
+        [
+          "Transfert numérique",
+          "transfer",
+          "Std",
+          150,
+          100,
+          0,
+          "Digital Transfer - Std"
+        ],
+        [
+          "Broderie",
+          "emb",
+          "Std",
+          150,
+          100,
+          4,
+          "Embroidery - Std"
+        ],
+        [
+          "Transfert numérique",
+          "transfer",
+          "XL",
+          300,
+          140,
+          0,
+          "Digital Transfer - XL"
+        ],
+        [
+          "Flex",
+          "flex",
+          "Std",
+          150,
+          100,
+          1,
+          "Transfer Flex - Std"
+        ],
+        [
+          "Flex spécial",
+          "flex",
+          "Std",
+          150,
+          100,
+          1,
+          "Transfer Flex Special - Std"
+        ],
+        [
+          "Transfert 3D",
+          "t3d",
+          "Std",
+          140,
+          90,
+          2,
+          "3D Transfer - Std"
+        ],
+        [
+          "Flex",
+          "flex",
+          "XL",
+          300,
+          140,
+          1,
+          "Transfer Flex - XL"
+        ],
+        [
+          "Transfert 3D",
+          "t3d",
+          "XL",
+          300,
+          140,
+          2,
+          "3D Transfer - XL"
+        ],
+        [
+          "Broderie",
+          "emb",
+          "XL",
+          300,
+          140,
+          4,
+          "Embroidery - XL"
+        ],
+        [
+          "Impression haute fréquence",
+          "hf",
+          "XL",
+          150,
+          100,
+          0,
+          "High Frequency Print - XL"
+        ],
+        [
+          "Doming textile",
+          "doming",
+          "XL",
+          150,
+          100,
+          0,
+          "Textile Doming - XL"
+        ],
+        [
+          "Flex spécial",
+          "flex",
+          "XL",
+          300,
+          140,
+          1,
+          "Transfer Flex Special - XL"
+        ]
+      ]
+    },
+    "dd": {
+      "name": "Dos côté droit",
+      "techs": [
+        [
+          "Impression textile",
+          "print",
+          "",
+          100,
+          300,
+          3,
+          "Textile Print"
+        ],
+        [
+          "Transfert numérique",
+          "transfer",
+          "Std",
+          100,
+          150,
+          0,
+          "Digital Transfer - Std"
+        ],
+        [
+          "Transfert numérique",
+          "transfer",
+          "XL",
+          100,
+          400,
+          0,
+          "Digital Transfer - XL"
+        ],
+        [
+          "Flex",
+          "flex",
+          "Std",
+          100,
+          150,
+          1,
+          "Transfer Flex - Std"
+        ],
+        [
+          "Flex spécial",
+          "flex",
+          "Std",
+          100,
+          150,
+          1,
+          "Transfer Flex Special - Std"
+        ],
+        [
+          "Transfert 3D",
+          "t3d",
+          "Std",
+          95,
+          140,
+          2,
+          "3D Transfer - Std"
+        ],
+        [
+          "Impression directe (DTG)",
+          "dtg",
+          "Std",
+          100,
+          145,
+          0,
+          "DTG- Std"
+        ],
+        [
+          "Impression directe 3D",
+          "dtg3d",
+          "Std",
+          100,
+          145,
+          0,
+          "DTG 3D - Std"
+        ],
+        [
+          "Flex",
+          "flex",
+          "XL",
+          100,
+          400,
+          1,
+          "Transfer Flex - XL"
+        ],
+        [
+          "Transfert 3D",
+          "t3d",
+          "XL",
+          100,
+          400,
+          2,
+          "3D Transfer - XL"
+        ],
+        [
+          "Écusson brodé",
+          "patch",
+          "XL",
+          120,
+          100,
+          4,
+          "Patch Embroidery - XL"
+        ],
+        [
+          "Impression directe (DTG)",
+          "dtg",
+          "XL",
+          100,
+          400,
+          0,
+          "DTG - XL"
+        ],
+        [
+          "Impression directe 3D",
+          "dtg3d",
+          "XL",
+          100,
+          400,
+          0,
+          "DTG 3D - XL"
+        ],
+        [
+          "Flex spécial",
+          "flex",
+          "XL",
+          100,
+          400,
+          1,
+          "Transfer Flex Special - XL"
+        ]
+      ]
+    },
+    "dg": {
+      "name": "Dos côté gauche",
+      "techs": [
+        [
+          "Impression textile",
+          "print",
+          "",
+          100,
+          300,
+          3,
+          "Textile Print"
+        ],
+        [
+          "Transfert numérique",
+          "transfer",
+          "Std",
+          100,
+          150,
+          0,
+          "Digital Transfer - Std"
+        ],
+        [
+          "Transfert numérique",
+          "transfer",
+          "XL",
+          100,
+          400,
+          0,
+          "Digital Transfer - XL"
+        ],
+        [
+          "Flex",
+          "flex",
+          "Std",
+          100,
+          150,
+          1,
+          "Transfer Flex - Std"
+        ],
+        [
+          "Flex spécial",
+          "flex",
+          "Std",
+          100,
+          150,
+          1,
+          "Transfer Flex Special - Std"
+        ],
+        [
+          "Transfert 3D",
+          "t3d",
+          "Std",
+          95,
+          140,
+          2,
+          "3D Transfer - Std"
+        ],
+        [
+          "Impression directe (DTG)",
+          "dtg",
+          "Std",
+          100,
+          145,
+          0,
+          "DTG- Std"
+        ],
+        [
+          "Impression directe 3D",
+          "dtg3d",
+          "Std",
+          100,
+          145,
+          0,
+          "DTG 3D - Std"
+        ],
+        [
+          "Flex",
+          "flex",
+          "XL",
+          100,
+          400,
+          1,
+          "Transfer Flex - XL"
+        ],
+        [
+          "Transfert 3D",
+          "t3d",
+          "XL",
+          100,
+          400,
+          2,
+          "3D Transfer - XL"
+        ],
+        [
+          "Écusson brodé",
+          "patch",
+          "XL",
+          120,
+          100,
+          4,
+          "Patch Embroidery - XL"
+        ],
+        [
+          "Impression directe (DTG)",
+          "dtg",
+          "XL",
+          100,
+          400,
+          0,
+          "DTG - XL"
+        ],
+        [
+          "Impression directe 3D",
+          "dtg3d",
+          "XL",
+          100,
+          400,
+          0,
+          "DTG 3D - XL"
+        ],
+        [
+          "Flex spécial",
+          "flex",
+          "XL",
+          100,
+          400,
+          1,
+          "Transfer Flex Special - XL"
+        ]
+      ]
+    },
+    "dbas": {
+      "name": "Bas du dos",
+      "techs": [
+        [
+          "Impression textile",
+          "print",
+          "",
+          300,
+          300,
+          3,
+          "Textile Print"
+        ],
+        [
+          "Transfert numérique",
+          "transfer",
+          "Std",
+          210,
+          150,
+          0,
+          "Digital Transfer - Std"
+        ],
+        [
+          "Broderie",
+          "emb",
+          "Std",
+          200,
+          120,
+          4,
+          "Embroidery - Std"
+        ],
+        [
+          "Transfert numérique",
+          "transfer",
+          "XL",
+          300,
+          400,
+          0,
+          "Digital Transfer - XL"
+        ],
+        [
+          "Flex",
+          "flex",
+          "Std",
+          150,
+          100,
+          1,
+          "Transfer Flex - Std"
+        ],
+        [
+          "Flex spécial",
+          "flex",
+          "Std",
+          150,
+          100,
+          1,
+          "Transfer Flex Special - Std"
+        ],
+        [
+          "Broderie 3D",
+          "emb3d",
+          "Std",
+          120,
+          100,
+          2,
+          "Embroidery 3D -Std"
+        ],
+        [
+          "Broderie point relief",
+          "emb3d",
+          "Std",
+          100,
+          100,
+          4,
+          "Embroidery - Raised Stitch - Std"
+        ],
+        [
+          "Broderie point spécial",
+          "emb",
+          "Std",
+          100,
+          100,
+          4,
+          "Embroidery - Special Stitch - Std"
+        ],
+        [
+          "Broderie fil coupé",
+          "emb",
+          "Std",
+          100,
+          100,
+          4,
+          "Embroidery - Cut Thread - Std"
+        ],
+        [
+          "Broderie sequins",
+          "sequins",
+          "Std",
+          100,
+          100,
+          1,
+          "Embroidery - Sequins - Std"
+        ],
+        [
+          "Écusson brodé",
+          "patch",
+          "Std",
+          120,
+          100,
+          4,
+          "Patch Embroidery - Std"
+        ],
+        [
+          "Broderie quadri",
+          "embq",
+          "Std",
+          200,
+          120,
+          0,
+          "Full Colour Embroidery - Std"
+        ],
+        [
+          "Broderie contour",
+          "outline",
+          "Std",
+          120,
+          100,
+          1,
+          "Embroidery - Outline - Std"
+        ],
+        [
+          "Broderie découpe laser",
+          "emb",
+          "Std",
+          100,
+          100,
+          4,
+          "Embroidery - Laser Cut - Std"
+        ],
+        [
+          "Impression directe (DTG)",
+          "dtg",
+          "Std",
+          145,
+          100,
+          0,
+          "DTG- Std"
+        ],
+        [
+          "Impression directe 3D",
+          "dtg3d",
+          "Std",
+          145,
+          100,
+          0,
+          "DTG 3D - Std"
+        ],
+        [
+          "Embossage",
+          "emboss",
+          "Std",
+          150,
+          100,
+          0,
+          "Embossing - Std"
+        ],
+        [
+          "Strass",
+          "strass",
+          "Std",
+          150,
+          100,
+          2,
+          "Strass - Std"
+        ],
+        [
+          "Doming textile",
+          "doming",
+          "Std",
+          140,
+          90,
+          0,
+          "Textile Doming - Std"
+        ],
+        [
+          "Impression haute fréquence",
+          "hf",
+          "Std",
+          150,
+          100,
+          0,
+          "High Frequency Print - Std"
+        ],
+        [
+          "Flex",
+          "flex",
+          "XL",
+          240,
+          400,
+          1,
+          "Transfer Flex - XL"
+        ],
+        [
+          "Broderie quadri",
+          "embq",
+          "XL",
+          250,
+          250,
+          0,
+          "Full Colour Embroidery - XL"
+        ],
+        [
+          "Broderie contour",
+          "outline",
+          "XL",
+          160,
+          150,
+          1,
+          "Embroidery - Outline - XL"
+        ],
+        [
+          "Broderie découpe laser",
+          "emb",
+          "XL",
+          250,
+          250,
+          4,
+          "Embroidery - Laser Cut - XL"
+        ],
+        [
+          "Broderie",
+          "emb",
+          "XL",
+          250,
+          250,
+          4,
+          "Embroidery - XL"
+        ],
+        [
+          "Broderie 3D",
+          "emb3d",
+          "XL",
+          160,
+          150,
+          2,
+          "3D Embroidery - XL"
+        ],
+        [
+          "Broderie point relief",
+          "emb3d",
+          "XL",
+          250,
+          250,
+          4,
+          "Embroidery - Raised Stitch - XL"
+        ],
+        [
+          "Broderie point spécial",
+          "emb",
+          "XL",
+          250,
+          250,
+          4,
+          "Embroidery - Special Stitch - XL"
+        ],
+        [
+          "Broderie fil coupé",
+          "emb",
+          "XL",
+          250,
+          250,
+          4,
+          "Embroidery - Cut Thread - XL"
+        ],
+        [
+          "Broderie sequins",
+          "sequins",
+          "XL",
+          250,
+          250,
+          1,
+          "Embroidery - Sequins - XL"
+        ],
+        [
+          "Écusson brodé",
+          "patch",
+          "XL",
+          250,
+          250,
+          4,
+          "Patch Embroidery - XL"
+        ],
+        [
+          "Impression directe (DTG)",
+          "dtg",
+          "XL",
+          300,
+          420,
+          0,
+          "DTG - XL"
+        ],
+        [
+          "Impression directe 3D",
+          "dtg3d",
+          "XL",
+          300,
+          420,
+          0,
+          "DTG 3D - XL"
+        ],
+        [
+          "Embossage avec transfert",
+          "embossT",
+          "XL",
+          200,
+          150,
+          0,
+          "Embossing with Transfer - XL"
+        ],
+        [
+          "Embossage",
+          "emboss",
+          "XL",
+          200,
+          150,
+          0,
+          "Embossing - XL"
+        ],
+        [
+          "Impression haute fréquence",
+          "hf",
+          "XL",
+          200,
+          150,
+          0,
+          "High Frequency Print - XL"
+        ],
+        [
+          "Strass",
+          "strass",
+          "XL",
+          200,
+          300,
+          2,
+          "Strass - XL"
+        ],
+        [
+          "Doming textile",
+          "doming",
+          "XL",
+          200,
+          150,
+          0,
+          "Textile Doming - XL"
+        ],
+        [
+          "Flex spécial",
+          "flex",
+          "XL",
+          240,
+          400,
+          1,
+          "Transfer Flex Special - XL"
+        ],
+        [
+          "Embossage avec transfert",
+          "embossT",
+          "Std",
+          150,
+          100,
+          0,
+          "Embossing with Transfer - Std"
+        ]
+      ]
+    },
+    "ed": {
+      "name": "Épaule droite",
+      "techs": [
+        [
+          "Impression textile",
+          "print",
+          "",
+          150,
+          150,
+          3,
+          "Textile Print"
+        ],
+        [
+          "Transfert numérique",
+          "transfer",
+          "Std",
+          150,
+          100,
+          0,
+          "Digital Transfer - Std"
+        ],
+        [
+          "Broderie",
+          "emb",
+          "Std",
+          60,
+          60,
+          4,
+          "Embroidery - Std"
+        ],
+        [
+          "Transfert numérique",
+          "transfer",
+          "XL",
+          150,
+          150,
+          0,
+          "Digital Transfer - XL"
+        ],
+        [
+          "Flex",
+          "flex",
+          "Std",
+          150,
+          100,
+          1,
+          "Transfer Flex - Std"
+        ],
+        [
+          "Flex spécial",
+          "flex",
+          "Std",
+          150,
+          100,
+          1,
+          "Transfer Flex Special - Std"
+        ],
+        [
+          "Transfert 3D",
+          "t3d",
+          "Std",
+          140,
+          90,
+          2,
+          "3D Transfer - Std"
+        ],
+        [
+          "Écusson brodé",
+          "patch",
+          "Std",
+          60,
+          60,
+          4,
+          "Patch Embroidery - Std"
+        ],
+        [
+          "Impression directe (DTG)",
+          "dtg",
+          "Std",
+          145,
+          100,
+          0,
+          "DTG- Std"
+        ],
+        [
+          "Impression directe 3D",
+          "dtg3d",
+          "Std",
+          145,
+          100,
+          0,
+          "DTG 3D - Std"
+        ],
+        [
+          "Doming textile",
+          "doming",
+          "Std",
+          150,
+          100,
+          0,
+          "Textile Doming - Std"
+        ],
+        [
+          "Flex",
+          "flex",
+          "XL",
+          150,
+          150,
+          1,
+          "Transfer Flex - XL"
+        ],
+        [
+          "Transfert 3D",
+          "t3d",
+          "XL",
+          150,
+          150,
+          2,
+          "3D Transfer - XL"
+        ],
+        [
+          "Broderie",
+          "emb",
+          "XL",
+          150,
+          150,
+          4,
+          "Embroidery - XL"
+        ],
+        [
+          "Écusson brodé",
+          "patch",
+          "XL",
+          150,
+          150,
+          4,
+          "Patch Embroidery - XL"
+        ],
+        [
+          "Impression directe (DTG)",
+          "dtg",
+          "XL",
+          150,
+          150,
+          0,
+          "DTG - XL"
+        ],
+        [
+          "Impression directe 3D",
+          "dtg3d",
+          "XL",
+          150,
+          150,
+          0,
+          "DTG 3D - XL"
+        ],
+        [
+          "Doming textile",
+          "doming",
+          "XL",
+          200,
+          150,
+          0,
+          "Textile Doming - XL"
+        ],
+        [
+          "Flex spécial",
+          "flex",
+          "XL",
+          150,
+          150,
+          1,
+          "Transfer Flex Special - XL"
+        ]
+      ]
+    },
+    "eg": {
+      "name": "Épaule gauche",
+      "techs": [
+        [
+          "Impression textile",
+          "print",
+          "",
+          150,
+          150,
+          3,
+          "Textile Print"
+        ],
+        [
+          "Transfert numérique",
+          "transfer",
+          "Std",
+          150,
+          100,
+          0,
+          "Digital Transfer - Std"
+        ],
+        [
+          "Broderie",
+          "emb",
+          "Std",
+          60,
+          60,
+          4,
+          "Embroidery - Std"
+        ],
+        [
+          "Transfert numérique",
+          "transfer",
+          "XL",
+          150,
+          150,
+          0,
+          "Digital Transfer - XL"
+        ],
+        [
+          "Flex",
+          "flex",
+          "Std",
+          150,
+          100,
+          1,
+          "Transfer Flex - Std"
+        ],
+        [
+          "Flex spécial",
+          "flex",
+          "Std",
+          150,
+          100,
+          1,
+          "Transfer Flex Special - Std"
+        ],
+        [
+          "Transfert 3D",
+          "t3d",
+          "Std",
+          140,
+          90,
+          2,
+          "3D Transfer - Std"
+        ],
+        [
+          "Écusson brodé",
+          "patch",
+          "Std",
+          60,
+          60,
+          4,
+          "Patch Embroidery - Std"
+        ],
+        [
+          "Impression directe (DTG)",
+          "dtg",
+          "Std",
+          145,
+          100,
+          0,
+          "DTG- Std"
+        ],
+        [
+          "Impression directe 3D",
+          "dtg3d",
+          "Std",
+          145,
+          100,
+          0,
+          "DTG 3D - Std"
+        ],
+        [
+          "Doming textile",
+          "doming",
+          "Std",
+          150,
+          100,
+          0,
+          "Textile Doming - Std"
+        ],
+        [
+          "Flex",
+          "flex",
+          "XL",
+          150,
+          150,
+          1,
+          "Transfer Flex - XL"
+        ],
+        [
+          "Transfert 3D",
+          "t3d",
+          "XL",
+          150,
+          150,
+          2,
+          "3D Transfer - XL"
+        ],
+        [
+          "Broderie",
+          "emb",
+          "XL",
+          150,
+          150,
+          4,
+          "Embroidery - XL"
+        ],
+        [
+          "Écusson brodé",
+          "patch",
+          "XL",
+          150,
+          150,
+          4,
+          "Patch Embroidery - XL"
+        ],
+        [
+          "Impression directe (DTG)",
+          "dtg",
+          "XL",
+          150,
+          150,
+          0,
+          "DTG - XL"
+        ],
+        [
+          "Impression directe 3D",
+          "dtg3d",
+          "XL",
+          150,
+          150,
+          0,
+          "DTG 3D - XL"
+        ],
+        [
+          "Doming textile",
+          "doming",
+          "XL",
+          200,
+          150,
+          0,
+          "Textile Doming - XL"
+        ],
+        [
+          "Flex spécial",
+          "flex",
+          "XL",
+          150,
+          150,
+          1,
+          "Transfer Flex Special - XL"
+        ]
+      ]
+    },
+    "mbd": {
+      "name": "Bas de manche droite",
+      "techs": [
+        [
+          "Transfert numérique",
+          "transfer",
+          "XL",
+          60,
+          100,
+          0,
+          "Digital Transfer - XL"
+        ],
+        [
+          "Flex",
+          "flex",
+          "XL",
+          60,
+          100,
+          1,
+          "Transfer Flex - XL"
+        ],
+        [
+          "Transfert 3D",
+          "t3d",
+          "XL",
+          60,
+          100,
+          2,
+          "3D Transfer - XL"
+        ],
+        [
+          "Broderie",
+          "emb",
+          "XL",
+          35,
+          55,
+          4,
+          "Embroidery - XL"
+        ],
+        [
+          "Écusson brodé",
+          "patch",
+          "XL",
+          60,
+          60,
+          4,
+          "Patch Embroidery - XL"
+        ],
+        [
+          "Impression directe 3D",
+          "dtg3d",
+          "XL",
+          60,
+          100,
+          0,
+          "DTG 3D - XL"
+        ],
+        [
+          "Impression directe (DTG)",
+          "dtg",
+          "XL",
+          60,
+          100,
+          0,
+          "DTG XL"
+        ],
+        [
+          "Flex spécial",
+          "flex",
+          "XL",
+          60,
+          100,
+          1,
+          "Transfer Flex Special - XL"
+        ]
+      ]
+    },
+    "mbg": {
+      "name": "Bas de manche gauche",
+      "techs": [
+        [
+          "Transfert numérique",
+          "transfer",
+          "XL",
+          60,
+          100,
+          0,
+          "Digital Transfer - XL"
+        ],
+        [
+          "Flex",
+          "flex",
+          "XL",
+          60,
+          100,
+          1,
+          "Transfer Flex - XL"
+        ],
+        [
+          "Transfert 3D",
+          "t3d",
+          "XL",
+          60,
+          100,
+          2,
+          "3D Transfer - XL"
+        ],
+        [
+          "Broderie",
+          "emb",
+          "XL",
+          35,
+          55,
+          4,
+          "Embroidery - XL"
+        ],
+        [
+          "Écusson brodé",
+          "patch",
+          "XL",
+          60,
+          60,
+          4,
+          "Patch Embroidery - XL"
+        ],
+        [
+          "Impression directe 3D",
+          "dtg3d",
+          "XL",
+          60,
+          100,
+          0,
+          "DTG 3D - XL"
+        ],
+        [
+          "Impression directe (DTG)",
+          "dtg",
+          "XL",
+          60,
+          100,
+          0,
+          "DTG XL"
+        ],
+        [
+          "Flex spécial",
+          "flex",
+          "XL",
+          60,
+          100,
+          1,
+          "Transfer Flex Special - XL"
+        ]
+      ]
+    },
+    "pod": {
+      "name": "Poignet droit",
+      "techs": [
+        [
+          "Broderie",
+          "emb",
+          "XL",
+          35,
+          55,
+          4,
+          "Embroidery - XL"
+        ]
+      ]
+    },
+    "pog": {
+      "name": "Poignet gauche",
+      "techs": [
+        [
+          "Broderie",
+          "emb",
+          "XL",
+          35,
+          55,
+          4,
+          "Embroidery - XL"
+        ]
+      ]
+    },
+    "cap": {
+      "name": "Capuche",
+      "techs": [
+        [
+          "Transfert numérique",
+          "transfer",
+          "Std",
+          100,
+          150,
+          0,
+          "Digital Transfer - Std"
+        ],
+        [
+          "Broderie",
+          "emb",
+          "Std",
+          60,
+          100,
+          4,
+          "Embroidery - Std"
+        ],
+        [
+          "Transfert numérique",
+          "transfer",
+          "XL",
+          150,
+          200,
+          0,
+          "Digital Transfer - XL"
+        ],
+        [
+          "Flex",
+          "flex",
+          "Std",
+          100,
+          150,
+          1,
+          "Transfer Flex - Std"
+        ],
+        [
+          "Flex spécial",
+          "flex",
+          "Std",
+          100,
+          150,
+          1,
+          "Transfer Flex Special - Std"
+        ],
+        [
+          "Transfert 3D",
+          "t3d",
+          "Std",
+          95,
+          140,
+          2,
+          "3D Transfer - Std"
+        ],
+        [
+          "Flex",
+          "flex",
+          "XL",
+          150,
+          200,
+          1,
+          "Transfer Flex - XL"
+        ],
+        [
+          "Transfert 3D",
+          "t3d",
+          "XL",
+          150,
+          200,
+          2,
+          "3D Transfer - XL"
+        ],
+        [
+          "Broderie",
+          "emb",
+          "XL",
+          150,
+          150,
+          4,
+          "Embroidery - XL"
+        ],
+        [
+          "Flex spécial",
+          "flex",
+          "XL",
+          150,
+          200,
           1,
           "Transfer Flex Special - XL"
         ]
