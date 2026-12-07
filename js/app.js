@@ -1043,6 +1043,19 @@ function initCursor(){
 }
 
 /* ---------- bandeau éco : feuilles, titre magique, compteurs ---------- */
+function initBlimp(){
+  const b=document.getElementById('blimp'); if(!b) return; if(matchMedia('(prefers-reduced-motion: reduce)').matches){b.classList.remove('flying');return;}
+  const svg=b.querySelector('.blimp-svg'); let raf=0;
+  setTimeout(()=>b.classList.remove('flying'),2700);
+  const hero=b.closest('.hero')||document;
+  hero.addEventListener('pointermove',e=>{ if(raf) return; raf=requestAnimationFrame(()=>{raf=0;
+    const r=b.getBoundingClientRect(), dx=(e.clientX-(r.left+r.width/2))/r.width, dy=(e.clientY-(r.top+r.height/2))/r.height;
+    const k=Math.max(-1,Math.min(1,dx)), l=Math.max(-1,Math.min(1,dy));
+    svg.style.setProperty('--tx',(k*14).toFixed(1)+'px'); svg.style.setProperty('--ty',(l*8).toFixed(1)+'px'); svg.style.setProperty('--tr',(-k*2.2).toFixed(2)+'deg');
+  })});
+  hero.addEventListener('pointerleave',()=>{['--tx','--ty','--tr'].forEach(v=>svg.style.removeProperty(v))});
+}
+
 function initEco(){
   const band=$('#eco'); if(!band) return;
   const title=$('#ecoTitle');
@@ -1101,6 +1114,6 @@ function initEco(){
 }
 
 /* ---------- démarrage ---------- */
-renderFilters(); renderGrid(); renderGauge(); renderTiles(); initEco(); setTimeout(()=>DATA.products.forEach(p=>p.colors.forEach((c,ci)=>autoMock(p,ci,'front'))),400); if($('#loupe'))initLoupe(); initLogo(); initCursor(); threadIntro(); bind(); initMotion(); observeReveal();
+renderFilters(); renderGrid(); renderGauge(); renderTiles(); initEco(); initBlimp(); setTimeout(()=>DATA.products.forEach(p=>p.colors.forEach((c,ci)=>autoMock(p,ci,'front'))),400); if($('#loupe'))initLoupe(); initLogo(); initCursor(); threadIntro(); bind(); initMotion(); observeReveal();
 artReady.then(()=>{const h=location.hash; if(h.startsWith('#produit-'))openProduct(h.slice(9))});
 })();

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=16">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -202,9 +202,67 @@
     <svg class="thread" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path id="threadPath" d="M-20 170 C 240 170 330 40 560 70 C 760 96 700 200 900 180 C 1040 166 1080 90 1200 80"/></svg>
     <div class="wrap">
       <div>
-        <a class="ac2m-chip reveal" href="#eco" aria-label="ac2m lance son département textile">
-          <span class="ac2m-logo"><img class="lg-light" src="assets/logo-ac2m.png" alt="ac2m" width="640" height="227"><img class="lg-dark" src="assets/logo-ac2m-blanc.png" alt="" width="576" height="215"></span>
-          <span class="ac2m-txt"><b>Nouveau</b>ac2m lance son département textile</span>
+        <a class="blimp flying" id="blimp" href="#collection" data-burst aria-label="Nouveau : ac2m lance sa marque textile. Voir la collection">
+          <span class="blimp-sky" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="blimp-fly" aria-hidden="true"><span class="blimp-bob">
+            <span class="blimp-wind" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b><svg class="gust" viewBox="0 0 120 40"><path d="M2 28 C30 28 40 6 62 8 C80 10 80 30 64 30 C54 30 54 18 66 18 C80 18 96 24 118 22"/></svg></span>
+            <svg class="blimp-svg" viewBox="0 0 660 290" role="img" aria-hidden="true">
+              <defs>
+                <path id="bBody" d="M26 112 C26 62 150 30 318 30 C488 30 590 72 612 112 C590 152 488 194 318 194 C150 194 26 162 26 112 Z"/>
+                <clipPath id="bClip"><use href="#bBody"/></clipPath>
+                <linearGradient id="bFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7F8A59"/><stop offset=".45" stop-color="#5E6743"/><stop offset="1" stop-color="#262B1B"/></linearGradient>
+                <linearGradient id="bShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
+                <linearGradient id="bEnds" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".12" stop-color="#000" stop-opacity="0"/><stop offset=".86" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
+                <linearGradient id="bSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                <linearGradient id="bFin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C8759"/><stop offset="1" stop-color="#3B4229"/></linearGradient>
+                <radialGradient id="bSpec" cx=".3" cy=".22" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+              </defs>
+              <!-- empennage arrière -->
+              <path class="fin" d="M548 78 L606 30 L640 30 L622 92 Z" fill="url(#bFin)"/>
+              <path class="fin" d="M548 146 L606 194 L640 194 L622 132 Z" fill="url(#bFin)"/>
+              <path d="M606 30 L640 30 L636 44 L601 44 Z M606 194 L640 194 L636 180 L601 180 Z" fill="#E5097F"/>
+              <!-- enveloppe -->
+              <use href="#bBody" fill="url(#bFill)"/>
+              <g clip-path="url(#bClip)">
+                <rect x="0" y="164" width="660" height="40" fill="#DADCC9"/>
+                <rect x="0" y="156" width="660" height="7" fill="#E5097F"/>
+                <path d="M0 112 H660" stroke="#000" stroke-opacity=".08" stroke-width="1"/>
+                <g stroke="#000" stroke-opacity=".07" stroke-width="1.2" fill="none"><path d="M120 34 V194"/><path d="M220 30 V194"/><path d="M420 30 V194"/><path d="M515 40 V190"/></g>
+                <!-- marquage -->
+                <image href="assets/logo-ac2m-blanc.png?v=16" x="74" y="60" width="184" height="91"/>
+                <path d="M284 64 V146" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+                <text x="306" y="86" class="bl-t1">LANCE SA MARQUE</text>
+                <text x="303" y="138" class="bl-t2">TEXTILE</text>
+                <rect width="660" height="230" fill="url(#bShade)"/>
+                <rect width="660" height="230" fill="url(#bEnds)"/>
+                <ellipse cx="220" cy="62" rx="210" ry="40" fill="url(#bSpec)"/>
+                <rect class="bl-sheen" x="-160" y="0" width="120" height="230" fill="url(#bSheen)"/>
+              </g>
+              <use href="#bBody" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1.5"/>
+              <!-- aileron latéral -->
+              <path d="M560 106 L634 100 L634 124 L560 118 Z" fill="#2F3522"/>
+              <path d="M622 100 L634 100 L634 124 L622 123 Z" fill="#E5097F"/>
+              <!-- nacelle -->
+              <path d="M262 190 Q264 214 290 216 H350 Q374 214 376 190 Z" fill="#ECEDE2"/>
+              <path d="M262 190 Q264 214 290 216 H350 Q374 214 376 190 Z" fill="none" stroke="#000" stroke-opacity=".25"/>
+              <g fill="#2A3020"><rect x="280" y="196" width="14" height="9" rx="2"/><rect x="300" y="196" width="14" height="9" rx="2"/><rect x="320" y="196" width="14" height="9" rx="2"/><rect x="340" y="196" width="14" height="9" rx="2"/></g>
+              <rect x="268" y="207" width="102" height="3" fill="#E5097F" opacity=".9"/>
+              <!-- hélices -->
+              <g transform="translate(246 200)"><path d="M0 0 H16" stroke="#555" stroke-width="3"/><ellipse class="prop" cx="-2" cy="0" rx="3" ry="16" fill="#9AA0A6" opacity=".55"/><circle r="3.5" fill="#333"/></g>
+              <g transform="translate(392 200)"><path d="M0 0 H-16" stroke="#555" stroke-width="3"/><ellipse class="prop" cx="2" cy="0" rx="3" ry="16" fill="#9AA0A6" opacity=".55"/><circle r="3.5" fill="#333"/></g>
+              <!-- feux -->
+              <circle class="bl-light r" cx="628" cy="34" r="3.5" fill="#FF3B5C"/>
+              <circle class="bl-light g" cx="32" cy="112" r="3" fill="#7CFFB2"/>
+              <!-- panneau suspendu -->
+              <g class="bl-sign">
+                <path d="M300 216 L296 238 M340 216 L344 238" stroke="#C8CCB8" stroke-width="1.6"/>
+                <rect x="262" y="236" width="116" height="34" rx="17" fill="#E5097F"/>
+                <rect x="262" y="236" width="116" height="34" rx="17" fill="url(#bShade)"/>
+                <text x="320" y="258" class="bl-new">NOUVEAU</text>
+              </g>
+            </svg>
+          </span></span>
+          <span class="blimp-shadow" aria-hidden="true"></span>
         </a>
         <h1 class="display hero-title"><span class="line"><span style="--d:.05s">Create,</span></span><span class="line"><span style="--d:.18s">customize,</span></span><span class="line"><span style="--d:.31s"><em>wear it.</em></span></span></h1>
         <p class="lead reveal" style="--d:.45s">Des sweats, t-shirts et polos en coton bio, personnalisés à vos couleurs. Choisissez une pièce, ajoutez votre logo, voyez le résultat.</p>
@@ -307,8 +365,8 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="sr" tabindex="-1" aria-hidden="true">
-<script src="js/data.js?v=13"></script>
-<script src="js/broderie.js?v=13"></script>
-<script src="js/app.js?v=13"></script>
+<script src="js/data.js?v=16"></script>
+<script src="js/broderie.js?v=16"></script>
+<script src="js/app.js?v=16"></script>
 </body>
 </html>
