@@ -159,7 +159,7 @@ function sleeveAxis(p,side){ // side 'md' (droite du porteur = gauche écran) | 
   return {a,b,len:Math.hypot(b[0]-a[0],b[1]-a[1])};
 }
 const SLEEVE_SIDE={md:'md',mg:'mg',mbd:'md',mbg:'mg',pod:'md',pog:'mg'};
-const BACK_PL=['dos','dd','dg','dbas','cap'];
+const BACK_PL=['dos','dd','dg','dbas','cap','nuq'];
 function zoneGeom(p,pl,tech){
   const w=tech[3], h=tech[4];
   if(pl==='mbd'||pl==='mbg'||pl==='pod'||pl==='pog'){
@@ -188,13 +188,14 @@ function zoneGeom(p,pl,tech){
   const hoodie=p.type==='hoodie';
   const ov=zonesOf(p)[pl]||{};
   const view=BACK_PL.includes(pl)?'back':'front', hem=long?590:620;
-  const top = ov.top!==undefined?ov.top:{pg:214,pd:214,face:hoodie?214:206,dos:hoodie?190:178,col:hoodie?206:190,dd:hoodie?190:178,dg:hoodie?190:178,cap:44}[pl];
-  const cx= ov.cx!==undefined?ov.cx:{pg:374,pd:226,face:300,dos:300,col:300,bas:300,dbas:300,dd:405,dg:195,cap:268}[pl];
+  const top = ov.top!==undefined?ov.top:{pg:214,pd:214,face:hoodie?214:206,dos:hoodie?190:178,col:hoodie?206:190,dd:hoodie?190:178,dg:hoodie?190:178,cap:44,nuq:hoodie?168:150}[pl];
+  const cx= ov.cx!==undefined?ov.cx:{pg:374,pd:226,face:300,dos:300,col:300,bas:300,dbas:300,dd:405,dg:195,cap:268,nuq:300}[pl];
   if(ov.bottom!==undefined){const hh=Math.min(h,Math.floor((ov.bottom-(ov.minTop||170))/S));return {cx,cy:ov.bottom-hh*S/2,rot:0,wmm:w,hmm:hh,limited:hh<h,view}}
   if(ov.top!==undefined){const hh=ov.maxH?Math.min(h,Math.floor(ov.maxH/S)):h;return {cx,cy:ov.top+hh*S/2,rot:0,wmm:w,hmm:hh,limited:hh<h,view}}
   // bas devant / bas du dos : posés au-dessus de l'ourlet
   if(pl==='bas'||pl==='dbas'){const hh=Math.min(h,Math.floor((hem-(hoodie?190:178))/S));return {cx,cy:hem-hh*S/2,rot:0,wmm:w,hmm:hh,limited:hh<h,view}}
   if(pl==='dd'||pl==='dg'){const hh=Math.min(h,Math.floor((hem-top)/S));return {cx,cy:top+hh*S/2,rot:0,wmm:w,hmm:hh,limited:hh<h,view}}
+  if(pl==='nuq'){const hh=Math.min(h,Math.floor(60/S));return {cx,cy:top+hh*S/2,rot:0,wmm:w,hmm:hh,limited:hh<h,view}}
   if(pl==='cap'){const hh=Math.min(h,Math.floor(124/S));return {cx,cy:Math.max(top+hh*S/2,104),rot:0,wmm:w,hmm:hh,limited:hh<h,view}}
   let cy=top+h*S/2;
   if(pl==='pg'||pl==='pd') cy=Math.max(cy,top+36);
@@ -314,9 +315,9 @@ const DESC={
 const INKS=[['#FFFFFF','Blanc'],['#222222','Noir'],['#E5097F','Magenta Wear IT'],['#68704B','Kaki ac2m'],['#C9B27C','Or clair']];
 function colTxt(n){return n===0?'Toutes couleurs':(n===1?'1 couleur':`Jusqu’à ${n} couleurs`)}
 function fmtTxt(f){return f==='XL'?'XL':(f==='Std'?'Standard':'')}
-const PL_GROUPS=[['Devant',['pd','face','pg','col','bas']],['Dos',['dg','dos','dd','dbas','cap']],['Manches',['md','mg','ed','eg','mbd','mbg','pod','pog']]];
+const PL_GROUPS=[['Devant',['pd','face','pg','col','bas']],['Dos',['dg','dos','dd','nuq','dbas','cap']],['Manches',['md','mg','ed','eg','mbd','mbg','pod','pog']]];
 const PL_ORDER=PL_GROUPS.flatMap(g=>g[1]);
-function placesFor(p){const long=isLong(p.type);return PL_ORDER.filter(k=>{if(k==='cap')return p.type==='hoodie';if(['mbd','mbg','pod','pog'].includes(k))return long;return !!DATA.placements[k]})}
+function placesFor(p){const long=isLong(p.type);if(p.placements)return PL_ORDER.filter(k=>p.placements[k]&&(k!=='cap'||p.type==='hoodie'));return PL_ORDER.filter(k=>{if(k==='nuq')return false;if(k==='cap')return p.type==='hoodie';if(['mbd','mbg','pod','pog'].includes(k))return long;return !!DATA.placements[k]})}
 
 /* ---------- état ---------- */
 const state={p:null,color:0,view:'front',pl:'face',showAll:false,marks:{},art:null,hoverTech:null,qty:{}};
@@ -753,7 +754,7 @@ function zoneOverlay(z,light,label){
   </g>`;
 }
 // cordons de capuche détourés, posés au-dessus du marquage (assets/maquettes/<réf>-<code>-cordons.png)
-const CORDS={'asw007-103':1,'asw007-134':1,'asw002-159':1};
+const CORDS={'asw007-103':1,'asw002-159':1};
 function renderStage(instant){
   const p=state.p, c=garmentColor(), view=state.view;
   const g=garment(p,view,c);
@@ -793,7 +794,7 @@ function renderStage(instant){
     ${CALAGE?calageMarks():''}
   </g>`;
   const pz=state.marks[state.pl];
-  const lbl = pz ? `<b>${DATA.placements[state.pl].name}, ${pz.tech[0].toLowerCase()}${pz.tech[2]?' '+fmtTxt(pz.tech[2]):''}</b>Zone ${z.wmm} × ${z.hmm} mm${z.limited?' (réduite à la manche courte)':''}` : `<b>${DATA.placements[state.pl].name}</b>Choisissez une technique pour ajouter ce marquage`;
+  const lbl = pz ? `<b>${DATA.placements[state.pl].name}, ${pz.tech[0].toLowerCase()}${pz.tech[2]?' '+fmtTxt(pz.tech[2]):''}</b>Zone ${z.wmm} × ${z.hmm} mm${z.limited?(SLEEVE_SIDE[state.pl]?' (réduite à la manche courte)':' (ajustée à la place disponible)'):''}` : `<b>${DATA.placements[state.pl].name}</b>Choisissez une technique pour ajouter ce marquage`;
   $('#zoneLbl').innerHTML=lbl;
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
   if(!CALAGE){const hint=$('#zoneHint'), wait=document.querySelector('#stageSvg .emb-wait');
@@ -938,12 +939,14 @@ function recapText(){
 }
 /* ---------- photos portées d'un produit (assets/porte/<réf>-<code>-1.jpg, -2, -3) ---------- */
 const GALLERY={
-  ASW007:{'103':{card:'assets/photos/asw007-103.jpg',inset:'assets/photos/asw007-103-b.jpg',list:[1,3,8,2,4,5,6,7]},'134':{card:'assets/porte/asw007-134-1.jpg',inset:'assets/porte/asw007-134-3.jpg',list:[1,2,3,4,5]}},
-  ASW005:{'149':{card:'assets/photos/asw005-149.jpg',inset:'assets/photos/asw005-149-b.jpg',list:[4,5,1,2,3]}}
+  ASW007:{'103':{card:'assets/photos/asw007-103.jpg',inset:'assets/photos/asw007-103-b.jpg',list:[2,1,3,8,4,5,6,7]}},
+  ASW010:{'103':{card:'assets/photos/asw010-103.jpg',inset:'assets/photos/asw010-103-b.jpg',list:[1,2,3,4]},'134':{card:'assets/photos/asw010-134.jpg',inset:'assets/photos/asw010-134-b.jpg',list:[1,2,3,4,5,6,7,8,9]},'143':{card:'assets/photos/asw010-143.jpg',inset:'assets/photos/asw010-143-b.jpg',list:[1,2,3,4]},'115':{card:'assets/photos/asw010-115.jpg',inset:'assets/photos/asw010-115-b.jpg',list:[1,2,3,4]},'111':{card:'assets/photos/asw010-111.jpg',inset:'assets/photos/asw010-111-b.jpg',list:[1,2,3,4]},'153':{card:'assets/photos/asw010-153.jpg',inset:'assets/photos/asw010-153-b.jpg',list:[1,2,3,4]},'116':{card:'assets/photos/asw010-116.jpg',inset:'assets/photos/asw010-116-b.jpg',list:[1,2,3,4]}},
+  ASW006:{'134':{card:'assets/photos/asw006-134.jpg',inset:'assets/photos/asw006-134-b.jpg',list:[1,2,3,4]},'103':{card:'assets/photos/asw006-103.jpg',inset:'assets/photos/asw006-103-b.jpg',list:[1,2,3,4]},'143':{card:'assets/photos/asw006-143.jpg',inset:'assets/photos/asw006-143-b.jpg',list:[1,2,3,4]},'149':{card:'assets/photos/asw006-149.jpg',inset:'assets/photos/asw006-149-b.jpg',list:[1,2,3]},'115':{card:'assets/photos/asw006-115.jpg',inset:'assets/photos/asw006-115-b.jpg',list:[1,2,3,4,5]},'111':{card:'assets/photos/asw006-111.jpg',inset:'assets/photos/asw006-111-b.jpg',list:[1,2,3,4]},'163':{card:'assets/photos/asw006-163.jpg',inset:'assets/photos/asw006-163-b.jpg',list:[1,2,3,4]},'153':{card:'assets/photos/asw006-153.jpg',inset:'assets/photos/asw006-153-b.jpg',list:[1,2,3,4]},'116':{card:'assets/photos/asw006-116.jpg',inset:'assets/photos/asw006-116-b.jpg',list:[1,2,3,4]}},
+  ASW005:{'149':{card:'assets/photos/asw005-149.jpg',inset:'assets/photos/asw005-149-b.jpg',list:[1,2,3,4,5]},'103':{card:'assets/photos/asw005-103.jpg',inset:'assets/photos/asw005-103-b.jpg',list:[1,2,3,4,5,6]},'134':{card:'assets/photos/asw005-134.jpg',inset:'assets/photos/asw005-134-b.jpg',list:[1,2,3,4,5]},'115':{card:'assets/photos/asw005-115.jpg',inset:'assets/photos/asw005-115-b.jpg',list:[1,2,3,4,5]},'163':{card:'assets/photos/asw005-163.jpg',inset:'assets/photos/asw005-163-b.jpg',list:[1,2,3,4,5]},'116':{card:'assets/photos/asw005-116.jpg',inset:'assets/photos/asw005-116-b.jpg',list:[1,2,3,4,5]}}
 };
-const MOCK_CI={ASW002:'159',ASW010:'134'};
+const MOCK_CI={ASW002:'159',ASW010:'134',ASW005:'149'};
 function galOf(p,ci){const g=GALLERY[p.sku];return g&&g[p.colors[ci][0]]||null}
-function galCi(p){const g=GALLERY[p.sku]||{};const code=Object.keys(g)[0]||MOCK_CI[p.sku];return code?p.colors.findIndex(c=>String(c[0])===String(code)):-1}
+function galCi(p){const g=GALLERY[p.sku]||{};const m=MOCK_CI[p.sku];const code=(m&&g[m])?m:(Object.keys(g)[0]||m);return code?p.colors.findIndex(c=>String(c[0])===String(code)):-1}
 function galImages(p,ci){
   const g=galOf(p,ci), code=p.colors[ci][0], col=p.colors[ci];
   if(g) return g.list.map(i=>({src:`assets/porte/${p.sku.toLowerCase()}-${code}-${i}.jpg`,alt:`${p.model}, ${col[1]}`}));
