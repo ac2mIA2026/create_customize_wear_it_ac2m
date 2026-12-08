@@ -115,7 +115,7 @@ function autoMock(p,ci,view){
       if(state.p===p&&$('#pv').classList.contains('open'))renderStage();
       // la carte de la collection affiche aussi la photo si elle montre ce coloris
       if(view!=='back'){
-        if(p._photoCi==null)p._photoCi=ci;
+        if(p._photoCi==null){p._photoCi=ci;p._photoCiMock=true}
         const shot=document.querySelector(`[data-shot="${p.sku}"]`);
         // la carte montre la vraie photo : soit pour son coloris, soit en basculant sur le premier coloris photographié
         if(shot&&(+shot.dataset.ci===ci||(!shot.dataset.user&&!shot.querySelector('img.photo'))))swapCard(shot,p,ci);
@@ -132,7 +132,7 @@ function autoPhoto(p,ci){
   if(url in PHOTOS) return PHOTOS[url];
   PHOTOS[url]=null;
   const im=new Image();
-  im.onload=()=>{PHOTOS[url]=url;const shot=document.querySelector(`[data-shot="${p.sku}"]`);if(shot&&+shot.dataset.ci===ci)swapCard(shot,p,ci)};
+  im.onload=()=>{PHOTOS[url]=url;if(p._photoCi==null||p._photoCiMock)p._photoCi=ci,p._photoCiMock=false;const shot=document.querySelector(`[data-shot="${p.sku}"]`);if(shot&&(+shot.dataset.ci===ci||(!shot.dataset.user&&!shot.querySelector('img.photo:not(.mock)'))))swapCard(shot,p,ci)};
   im.src=url;
   return null;
 }
@@ -449,13 +449,28 @@ function threadIntro(){
 }
 
 /* ---------- vue produit ---------- */
+/* ---------- cabine d'essayage : rideau plein écran à l'ouverture d'un produit ---------- */
+let cabBusy=false;
+function cabin(label,done){
+  if(cabBusy){done();return} cabBusy=true;
+  let c=document.getElementById('cabin');
+  if(!c){c=document.createElement('div');c.id='cabin';c.className='cabin';c.setAttribute('aria-hidden','true');
+    c.innerHTML='<div class="cab-rod"></div><div class="cab-cur l"><i></i></div><div class="cab-cur r"><i></i></div><div class="cab-glow"></div><div class="cab-tag"><img src="assets/logo-wearit.png" alt=""><span>Cabine d’essayage</span><b></b></div><div class="cab-floor"></div>';
+    document.body.appendChild(c)}
+  c.querySelector('.cab-tag b').textContent=label;
+  c.className='cabin on'; void c.offsetWidth; c.classList.add('closing');
+  setTimeout(()=>{const pv=$('#pv');pv.classList.add('instant');done();requestAnimationFrame(()=>requestAnimationFrame(()=>pv.classList.remove('instant')))},720);
+  setTimeout(()=>{c.classList.add('opening')},1050);
+  setTimeout(()=>{c.className='cabin';cabBusy=false},2350);
+}
+
 function openProduct(sku,opts={}){
   if(!defaultArt){artReady.then(()=>openProduct(sku,opts));return}
+  if(!opts._cab&&!reduce&&!$('#pv').classList.contains('open')){const pp=DATA.products.find(x=>x.sku===sku);if(pp){cabin(pp.model,()=>openProduct(sku,Object.assign({},opts,{_cab:true})));return}}
   const p=DATA.products.find(x=>x.sku===sku); if(!p)return;
   state.p=p; state.color=opts.color!=null?opts.color:(p._photoCi!=null?p._photoCi:0); state.marks={}; state.view='front'; state.pl='face'; state.qty={}; state.showAll=false;
-  state.marks.face=newMark('face',p);
-  if(opts.tech){const list=techList('face');const t=list.find(x=>x[0]===opts.tech&&x[2]!=='XL')||list.find(x=>x[0]===opts.tech);if(t){state.marks.face.tech=t;if(!ESSENTIAL.includes(t[0]))state.showAll=true}}
-  state.justApplied='face';
+  state.justApplied=null;
+  if(opts.tech){const list=techList('face');const t=list.find(x=>x[0]===opts.tech&&x[2]!=='XL')||list.find(x=>x[0]===opts.tech);if(t){state.marks.face=newMark('face',p);state.marks.face.tech=t;state.justApplied='face';if(!ESSENTIAL.includes(t[0]))state.showAll=true}}
   $('#pvCrumb').textContent=p.model;
   renderPanel(); renderStage(true); focusCamera(true);
   const pv=$('#pv'); pv.classList.add('open'); document.body.style.overflow='hidden';
@@ -769,6 +784,7 @@ function renderPanel(){
     <h1 class="display" id="pvTitle">${esc(p.model)}</h1>
     <p class="sub">${esc(p.sub)}, réf. ${p.sku}</p>
     <div class="facts-row"><span class="fact">${p.gsm} g/m²</span><span class="fact">${esc(p.comp)}</span><span class="fact">Tailles ${esc(p.sizes)}</span></div>
+    ${wornHTML(p)}
     ${ecoBlock(p)}<details class="more"><summary>Détails de fabrication</summary><ul>${p.feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></details>
     <div class="block" style="margin-top:22px"><h2>Coloris<span class="aside">${esc(col[1])}, ${col[0]}</span></h2>
       <div class="swatches" role="group" aria-label="Coloris">${p.colors.map((c,i)=>`<button class="sw" type="button" data-ci="${i}" style="background:${c[2]}" title="${esc(c[1])}" aria-label="${esc(c[1])}" aria-pressed="${i===state.color}"></button>`).join('')}</div>
@@ -800,6 +816,21 @@ function recapText(){
   const sizes=sizesOf(p); const q=sizes.filter(z=>+state.qty[z]).map(z=>`${z} : ${state.qty[z]}`).join(', ')||'à préciser';
   return [`Demande de devis Create Customize Wear IT by ac2m`,`Modèle : ${p.model}, ${p.sub} (réf. ${p.sku})`,`Coloris : ${col[1]} (${col[0]})`,`Quantités : ${q}`,`Marquages :`,...(marks.length?marks.map(m=>{const b=artBox(m,zoneGeom(p,m.pl,m.tech));const [k]=markKind(m);return `- ${DATA.placements[m.pl].name} : ${m.tech[0]}${m.tech[2]?' '+fmtTxt(m.tech[2]):''}, visuel « ${m.art.name} » environ ${Math.round(b.wmm)} × ${Math.round(b.hmm)} mm${k==='mono'?`, couleur ${(INKS.find(i=>i[0].toLowerCase()===m.ink.toLowerCase())||['',m.ink])[1]}`:''}`}):['- aucun'])].join('\n');
 }
+/* ---------- photos portées d'un produit (assets/porte/<réf>-<code>-1.jpg, -2, -3) ---------- */
+const WORN={ASW007:{'103':[4,5,1,2,3]},ASW005:{'149':[1,2,3]}};
+function wornHTML(p){
+  const w=WORN[p.sku]; if(!w) return '';
+  const items=[]; Object.entries(w).forEach(([code,list])=>{const ci=p.colors.findIndex(c=>String(c[0])===code);list.forEach(i=>items.push({src:`assets/porte/${p.sku.toLowerCase()}-${code}-${i}.jpg`,ci,col:ci>=0?p.colors[ci][1]:''}))});
+  return `<div class="worn"><div class="worn-h">Photos du modèle</div><div class="worn-strip">${items.map((it,i)=>`<button type="button" class="worn-th" data-worn="${i}" data-ci="${it.ci}" aria-label="Agrandir la photo ${i+1}, coloris ${esc(it.col)}"><img src="${it.src}" alt="${esc(p.model)}, coloris ${esc(it.col)}" loading="lazy"></button>`).join('')}</div></div>`;
+}
+function openWorn(src,alt){
+  let lb=document.getElementById('wornLb');
+  if(!lb){lb=document.createElement('div');lb.id='wornLb';lb.className='worn-lb';lb.innerHTML='<button type="button" class="worn-x" aria-label="Fermer">×</button><img alt="">';document.body.appendChild(lb);
+    lb.addEventListener('click',e=>{if(e.target.tagName!=='IMG')lb.classList.remove('open')});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')},true)}
+  const im=lb.querySelector('img');im.src=src;im.alt=alt;lb.classList.add('open');
+}
+
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)}
 
 function swapCard(shot,p,ci){shot.dataset.ci=ci;const old=shot.querySelector('svg,img.photo');const tmp=document.createElement('div');tmp.innerHTML=cardVisual(p,ci);old.replaceWith(tmp.firstElementChild)}
@@ -835,6 +866,7 @@ function bind(){
     if(t.closest('#center')){const m=state.marks[state.pl];m.ox=0;m.oy=0;renderStage();renderPanel();return}
     if(t.closest('#rmMark')){delete state.marks[state.pl];renderStage();renderPanel();return}
     const ed=t.closest('[data-edit]'); if(ed){selectPlacement(ed.dataset.edit);panel.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
+    const wt=t.closest('.worn-th'); if(wt){const im=wt.querySelector('img');const ci=+wt.dataset.ci;if(ci>=0&&ci!==state.color){state.color=ci;renderStage();renderPanel()}openWorn(im.src,im.alt);return}
     if(t.closest('#devisGo')){toDevis(recapText(),state.p);return}
     if(t.closest('#copy')){const cb=t.closest('#copy').getBoundingClientRect();burst(cb.left+cb.width/2,cb.top+cb.height/2,{n:18,spread:110});const txt=recapText();(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Récapitulatif copié')).catch(()=>{prompt('Copiez le récapitulatif :',txt)});return}
   });
@@ -1046,17 +1078,20 @@ function initCursor(){
 /* ---------- bandeau éco : feuilles, titre magique, compteurs ---------- */
 /* ---------- lancement : univers, offres, devis ---------- */
 const UNIVERS=[
-  {n:'01',name:'Signature',c:'#E5097F',desc:'Broderie, écussons, badges et applications textiles.',for:'Pour une finition élégante et durable.',t:['Broderie','Broderie contour','Broderie fil coupé','Broderie point spécial','Broderie quadri','Broderie découpe laser','Écusson brodé'],tryT:'Broderie',sel:'Signature : broderie, écussons'},
-  {n:'02',name:'Impression',c:'#7FB7FF',desc:'Sérigraphie, transfert, impression numérique et autres procédés adaptés.',for:'Pour les visuels complexes, les logos et les grandes créations graphiques.',t:['Impression textile','Impression directe (DTG)','Transfert numérique','Flex','Flex spécial'],tryT:'Transfert numérique',sel:'Impression'},
-  {n:'03',name:'Relief & matière',c:'#BED678',desc:'Effets en relief, toucher velours, matières et finitions en volume.',for:'Pour une dimension tactile et différenciante.',t:['Embossage','Embossage avec transfert','Impression haute fréquence','Doming textile','Flocage velours'],tryT:'Embossage',sel:'Relief et matière'},
-  {n:'04',name:'Création',c:'#FFC56B',desc:'Combinaisons de techniques, superpositions et effets spéciaux.',for:'Pour les marques qui veulent sortir des standards.',t:['Holographique','Pailleté','Strass','Broderie sequins','Techniques combinées'],tryT:'Holographique',sel:'Création : techniques combinées'}
+  {name:'Signature',img:'signature',c:'#E5097F',desc:'Broderie, écussons, badges et applications textiles.',for:'Pour une finition élégante et durable.',t:['Broderie','Broderie contour','Broderie fil coupé','Broderie point spécial','Broderie quadri','Broderie découpe laser','Écusson brodé'],tryT:'Broderie',sel:'Signature : broderie, écussons'},
+  {name:'Impression',img:'impression',c:'#7FB7FF',desc:'Sérigraphie, transfert, impression numérique et autres procédés adaptés.',for:'Pour les visuels complexes, les logos et les grandes créations graphiques.',t:['Impression textile','Impression directe (DTG)','Transfert numérique','Flex','Flex spécial'],tryT:'Transfert numérique',sel:'Impression'},
+  {name:'Relief & matière',img:'relief',c:'#BED678',desc:'Effets en relief, toucher velours, matières et finitions en volume.',for:'Pour une dimension tactile et différenciante.',t:['Embossage','Embossage avec transfert','Impression haute fréquence','Doming textile','Flocage velours'],tryT:'Embossage',sel:'Relief et matière'},
+  {name:'Création',img:'creation',c:'#FFC56B',desc:'Combinaisons de techniques, superpositions et effets spéciaux.',for:'Pour les marques qui veulent sortir des standards.',t:['Holographique','Pailleté','Strass','Broderie sequins','Techniques combinées'],tryT:'Holographique',sel:'Création : techniques combinées'}
 ];
 function renderUnivers(){
   const box=$('#univers'); if(!box)return;
-  box.innerHTML=UNIVERS.map((u,i)=>`<article class="uni reveal" style="--u:${u.c};--d:${i*.08}s">
-    <span class="u-num">${u.n}</span><h3>${u.name}</h3><p class="u-desc">${u.desc}</p><p class="u-for">${u.for}</p>
-    <ul>${u.t.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-    <div class="u-go"><button class="btn small" type="button" data-try="${u.tryT}" data-burst>Essayer</button><button class="u-link" type="button" data-univers="${u.sel}">Demander conseil</button></div></article>`).join('');
+  box.innerHTML=UNIVERS.map((u,i)=>`<article class="uni reveal" style="--u:${u.c};--d:${i*.08}s;--img:url(../assets/ambiance/${u.img}.jpg)" tabindex="0">
+    <div class="u-bg" aria-hidden="true"></div>
+    <h3 class="u-title"><span>${u.name}</span></h3>
+    <div class="u-side"><p class="u-desc">${u.desc} <b>${u.for}</b></p>
+    <p class="u-list">${u.t.map(x=>esc(x)).join('<i>·</i>')}</p>
+    <div class="u-go"><button class="btn small light" type="button" data-try="${u.tryT}" data-burst>Essayer</button><button class="u-link" type="button" data-univers="${u.sel}">Demander conseil</button></div></div></article>`).join('');
+  box.addEventListener('pointermove',e=>{const a=e.target.closest('.uni');if(!a)return;const r=a.getBoundingClientRect();a.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');a.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')});
   box.addEventListener('click',e=>{
     const b=e.target.closest('[data-try]'); if(b){setTimeout(()=>openProduct('ASW001',{color:2,tech:b.dataset.try}),220);return}
     const u=e.target.closest('[data-univers]'); if(u){const s=$('#fUnivers'); if(s)s.value=u.dataset.univers; goForm()}
@@ -1087,6 +1122,7 @@ function initProjet(){
   const c=CIBLES[(q.get('cible')||'').toLowerCase()];
   if(c){$('#heroKicker').textContent=c.k; const r=document.querySelector(`#fCible input[value="${c.v}"]`); if(r)r.checked=true; const o=$('#fOrigine'); if(o)o.value='Site, page '+q.get('cible')}
   if(q.get('merci')){const s=$('#projet');s.classList.add('sent');$('#merci').hidden=false;setTimeout(()=>s.scrollIntoView(),50)}
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-model]');if(!b)return;e.stopPropagation();const p=DATA.products.find(x=>x.sku===b.dataset.model);if(!p)return;const ci=Math.max(0,p.colors.findIndex(c=>String(c[0])===b.dataset.col));openProduct(p.sku,{color:ci})});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-offre]');if(!b)return;const s=$('#fOffre');if(s)s.value=b.dataset.offre;goForm()});
   const d=$('#fDate'); if(d){const t=new Date();t.setDate(t.getDate()+7);d.min=t.toISOString().slice(0,10)}
   const f=$('#devisForm');
@@ -1177,6 +1213,6 @@ function initEco(){
 }
 
 /* ---------- démarrage ---------- */
-renderFilters(); renderGrid(); renderGauge(); renderTiles(); renderUnivers(); initProjet(); initEco(); initBlimp(); setTimeout(()=>DATA.products.forEach(p=>p.colors.forEach((c,ci)=>autoMock(p,ci,'front'))),400); if($('#loupe'))initLoupe(); initLogo(); initCursor(); threadIntro(); bind(); initMotion(); observeReveal();
+renderFilters(); renderGrid(); renderGauge(); renderTiles(); renderUnivers(); initProjet(); initEco(); initBlimp(); setTimeout(()=>DATA.products.forEach(p=>p.colors.forEach((c,ci)=>{autoPhoto(p,ci);autoMock(p,ci,'front')})),400); if($('#loupe'))initLoupe(); initLogo(); initCursor(); threadIntro(); bind(); initMotion(); observeReveal();
 artReady.then(()=>{const h=location.hash; if(h.startsWith('#produit-'))openProduct(h.slice(9))});
 })();

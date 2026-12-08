@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=18">
+<link rel="stylesheet" href="css/style.css?v=23">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -241,7 +241,7 @@
                 <path d="M0 112 H660" stroke="#000" stroke-opacity=".08" stroke-width="1"/>
                 <g stroke="#000" stroke-opacity=".07" stroke-width="1.2" fill="none"><path d="M120 34 V194"/><path d="M220 30 V194"/><path d="M420 30 V194"/><path d="M515 40 V190"/></g>
                 <!-- marquage -->
-                <image href="assets/logo-ac2m-blanc.png?v=18" x="74" y="60" width="184" height="91"/>
+                <image href="assets/logo-ac2m-blanc.png?v=23" x="74" y="60" width="184" height="91"/>
                 <path d="M284 64 V146" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
                 <text x="306" y="86" class="bl-t1">LANCE SA MARQUE</text>
                 <text x="303" y="138" class="bl-t2">TEXTILE</text>
@@ -352,28 +352,41 @@
         <h2 class="display">Trois façons de signer votre textile</h2>
         <p>Une prestation adaptée à votre budget et à votre ambition, sans jamais banaliser votre marque. Tarifs sur devis.</p>
       </div>
-      <div class="offers">
-        <article class="offer reveal" data-tilt style="--d:0s">
-          <span class="o-num">01</span>
-          <h3>Essentiel</h3>
-          <p class="o-lead">Un textile qualitatif, une personnalisation maîtrisée, une identité visuelle claire.</p>
-          <p class="o-for">Pour les besoins courants des entreprises.</p>
-          <button class="btn small" type="button" data-offre="Essentiel" data-burst>Demander un devis</button>
+      <div class="o-acc" id="offers">
+        <article class="o-pan" style="--img:url(../assets/ambiance/offre-essentiel.jpg);--c1:#2B3020;--c2:#68704B" tabindex="0">
+          <div class="o-bg" aria-hidden="true"></div>
+          <div class="o-txt">
+            <h3>Essentiel</h3>
+            <div class="o-more">
+              <p class="o-lead">Un textile qualitatif, une personnalisation maîtrisée, une identité visuelle claire.</p>
+              <p class="o-for">Pour les besoins courants des entreprises.</p>
+              <button class="btn small light" type="button" data-offre="Essentiel" data-burst>Demander un devis</button>
+            </div>
+          </div>
         </article>
-        <article class="offer featured reveal" data-tilt style="--d:.1s">
-          <span class="o-badge">La plus choisie pour l’image</span>
-          <span class="o-num">02</span>
-          <h3>Signature</h3>
-          <p class="o-lead">Une sélection textile premium, une technique de marquage plus élaborée, des finitions personnalisées.</p>
-          <p class="o-for">Pour les entreprises qui veulent renforcer leur image.</p>
-          <button class="btn small solid" type="button" data-offre="Signature" data-burst>Demander un devis</button>
+        <article class="o-pan" style="--img:url(../assets/ambiance/offre-signature.jpg);--c1:#3A0D26;--c2:#E5097F" tabindex="0">
+          <div class="o-bg" aria-hidden="true"></div>
+          <button class="o-model" type="button" data-model="ASW007" data-col="103">Modèle porté : Tulum, noir</button>
+          <div class="o-txt">
+            <h3>Signature</h3>
+            <div class="o-more">
+              <p class="o-lead">Une sélection textile premium, une technique de marquage plus élaborée, des finitions personnalisées.</p>
+              <p class="o-for">Pour les entreprises qui veulent renforcer leur image.</p>
+              <button class="btn small solid" type="button" data-offre="Signature" data-burst>Demander un devis</button>
+            </div>
+          </div>
         </article>
-        <article class="offer reveal" data-tilt style="--d:.2s">
-          <span class="o-num">03</span>
-          <h3>Création</h3>
-          <p class="o-lead">Un accompagnement créatif, une combinaison de techniques et un développement textile sur mesure.</p>
-          <p class="o-for">Pour les marques, les campagnes événementielles et les projets qui sortent des standards.</p>
-          <button class="btn small" type="button" data-offre="Création" data-burst>Demander un devis</button>
+        <article class="o-pan" style="--img:url(../assets/ambiance/offre-creation.jpg);--c1:#2A2010;--c2:#E8A93A" tabindex="0">
+          <div class="o-bg" aria-hidden="true"></div>
+          <button class="o-model" type="button" data-model="ASW007" data-col="103">Modèle porté : Tulum, noir</button>
+          <div class="o-txt">
+            <h3>Création</h3>
+            <div class="o-more">
+              <p class="o-lead">Un accompagnement créatif, une combinaison de techniques et un développement textile sur mesure.</p>
+              <p class="o-for">Pour les marques, les campagnes événementielles et les projets qui sortent des standards.</p>
+              <button class="btn small light" type="button" data-offre="Création" data-burst>Demander un devis</button>
+            </div>
+          </div>
         </article>
       </div>
     </div>
@@ -502,8 +515,8 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="sr" tabindex="-1" aria-hidden="true">
-<script src="js/data.js?v=18"></script>
-<script src="js/broderie.js?v=18"></script>
-<script src="js/app.js?v=18"></script>
+<script src="js/data.js?v=23"></script>
+<script src="js/broderie.js?v=23"></script>
+<script src="js/app.js?v=23"></script>
 </body>
 </html>
