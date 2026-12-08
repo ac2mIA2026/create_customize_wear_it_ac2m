@@ -98,6 +98,7 @@ function garment(p, view, color, opt={}){
 function photoOf(p,ci){const code=p.colors[ci][0];return p.photos&&(p.photos[code]||p.photos.default)}
 function cardVisual(p,ci){
   const alt=esc(p.model+', '+p.colors[ci][1]);
+  const g=galOf(p,ci); if(g) return `<img class="photo" src="${g.card}" alt="${alt}" loading="lazy"><span class="inset"><img src="${g.inset}" alt="" loading="lazy"></span>`;
   const ph=photoOf(p,ci)||autoPhoto(p,ci); if(ph) return `<img class="photo" src="${esc(ph)}" alt="${alt}" loading="lazy">`;
   const mk=autoMock(p,ci,'front'); if(mk) return `<img class="photo mock" src="${esc(mk)}" alt="${alt}" loading="lazy">`;
   return garmentSVG(p,p.colors[ci][2]);
@@ -118,7 +119,7 @@ function autoMock(p,ci,view){
         if(p._photoCi==null){p._photoCi=ci;p._photoCiMock=true}
         const shot=document.querySelector(`[data-shot="${p.sku}"]`);
         // la carte montre la vraie photo : soit pour son coloris, soit en basculant sur le premier coloris photographié
-        if(shot&&(+shot.dataset.ci===ci||(!shot.dataset.user&&!shot.querySelector('img.photo'))))swapCard(shot,p,ci);
+        if(shot&&+shot.dataset.ci===ci&&!galOf(p,ci)&&!shot.querySelector('img.photo'))swapCard(shot,p,ci);
       }};
     im.onerror=()=>tryExt(list.slice(1));im.src=url};
   tryExt(['webp']);
@@ -132,7 +133,7 @@ function autoPhoto(p,ci){
   if(url in PHOTOS) return PHOTOS[url];
   PHOTOS[url]=null;
   const im=new Image();
-  im.onload=()=>{PHOTOS[url]=url;if(p._photoCi==null||p._photoCiMock)p._photoCi=ci,p._photoCiMock=false;const shot=document.querySelector(`[data-shot="${p.sku}"]`);if(shot&&(+shot.dataset.ci===ci||(!shot.dataset.user&&!shot.querySelector('img.photo:not(.mock)'))))swapCard(shot,p,ci)};
+  im.onload=()=>{PHOTOS[url]=url;if(p._photoCi==null||p._photoCiMock)p._photoCi=ci,p._photoCiMock=false;const shot=document.querySelector(`[data-shot="${p.sku}"]`);if(shot&&+shot.dataset.ci===ci&&!galOf(p,ci))swapCard(shot,p,ci)};
   im.src=url;
   return null;
 }
@@ -339,7 +340,7 @@ function ecoBlock(p){
 /* ---------- catalogue ---------- */
 const TYPES=[['all','Tout'],['hoodie','Capuches'],['crew','Cols ronds'],['zip','Col zippé'],['tee','T-shirts'],['polo','Polo']];
 const PREF=['Beige','Vert foncé','Marron clair','Bleu marine','Gris chiné','Taupe','Bleu pétrole','Vert armée','Blanc cassé','Terracotta','Gris clair','Bordeaux'];
-function cardColor(p,i){for(let k=0;k<PREF.length;k++){const n=PREF[(k+i*3)%PREF.length];const j=p.colors.findIndex(c=>c[1]===n);if(j>=0)return j}return 0}
+function cardColor(p,i){const gc=galCi(p);if(gc>=0)return gc;for(let k=0;k<PREF.length;k++){const n=PREF[(k+i*3)%PREF.length];const j=p.colors.findIndex(c=>c[1]===n);if(j>=0)return j}return 0}
 function typeOf(p){return p.type==='capri'?'crew':p.type}
 function renderFilters(cur='all'){
   $('#filters').innerHTML=TYPES.map(([k,l])=>{const n=k==='all'?DATA.products.length:DATA.products.filter(p=>typeOf(p)===k).length;return `<button class="chip" type="button" data-k="${k}" aria-pressed="${k===cur}">${l}<span>${n}</span></button>`}).join('');
@@ -464,6 +465,93 @@ function cabin(label,done){
   setTimeout(()=>{c.className='cabin';cabBusy=false},2350);
 }
 
+/* ---------- fiche produit (photos à gauche, infos à droite) puis atelier de personnalisation ---------- */
+function setBackLabel(){const pv=$('#pv'),b=$('#pvBack');if(!b)return;const lbl=(!pv.classList.contains('fiche-mode')&&!state.direct)?'Fiche produit':'Collection';b.lastChild.textContent=lbl}
+function renderFiche(){
+  const p=state.p, ci=state.color, col=p.colors[ci], imgs=galImages(p,ci), box=$('#fiche'); if(!box)return;
+  const media=(it,cls)=>it.svg?`<div class="f-svg ${cls||''}">${it.svg}</div>`:`<img class="${it.mock?'is-mock ':''}${cls||''}" src="${it.src}" alt="${esc(it.alt)}">`;
+  box.innerHTML=`<div class="f-gal">
+      <div class="f-main" id="fMain">${media(imgs[0],'on')}</div>
+      <div class="f-thumbs" role="group" aria-label="Photos du produit">${imgs.map((it,i)=>`<button type="button" class="f-th${i?'':' on'}" data-fi="${i}" aria-label="Photo ${i+1}">${media(it)}</button>`).join('')}</div>
+    </div>
+    <div class="f-info">
+      <p class="f-kick">${esc(p.sub)}</p>
+      <h1 class="display f-title">${esc(p.model)}</h1>
+      <p class="f-ref">Réf. ${p.sku} · ${p.gsm} g/m² · ${esc(p.comp)} · Tailles ${esc(p.sizes)}</p>
+      <div class="f-colors"><div class="f-colh">Coloris <b>${esc(col[1])}</b></div>
+        <div class="swatches">${p.colors.map((c,i)=>`<button type="button" class="sw f-sw" data-fci="${i}" style="background:${c[2]}" aria-pressed="${i===ci}" title="${esc(c[1])}" aria-label="${esc(c[1])}">${galOf(p,i)||MOCK_CI[p.sku]===String(c[0])?'<i class="ph" aria-hidden="true"></i>':''}</button>`).join('')}</div>
+        <p class="f-note">Les coloris marqués d’un point ont de vraies photos. Les autres sont dessinés, teintes indicatives.</p></div>
+      <button type="button" class="perso-cta" id="persoGo" data-burst>
+        <span class="pc-k">Notre outil de personnalisation&nbsp;!</span>
+        <span class="pc-t" aria-label="AC2MAKE">${[...'AC2MAKE'].map((ch,i)=>`<span class="pc-l${i>2?' mk':''}" style="--i:${i}" aria-hidden="true">${ch}</span>`).join('')}</span>
+        <span class="pc-s">Placez votre logo, choisissez la technique et voyez le rendu en direct.</span>
+        <span class="pc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <svg class="pc-thread" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 80 6 140 38 220 18 S 340 8 400 22"/></svg>
+      </button>
+      <p class="f-devis">Tarifs, quantités et délais sur devis. <button type="button" class="u-link" data-fdevis>Demander un devis pour ce modèle</button></p>
+      ${p.feat&&p.feat.length?`<details class="more f-more"><summary>Caractéristiques</summary><ul>${p.feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></details>`:''}
+    </div>`;
+}
+function ficheShow(i){
+  const imgs=galImages(state.p,state.color), it=imgs[i]; if(!it)return;
+  const m=$('#fMain'); const el=document.createElement('div'); el.innerHTML=it.svg?`<div class="f-svg">${it.svg}</div>`:`<img class="${it.mock?'is-mock':''}" src="${it.src}" alt="${esc(it.alt)}">`;
+  const n=el.firstElementChild; m.appendChild(n); requestAnimationFrame(()=>{n.classList.add('on');m.querySelectorAll('.on').forEach(o=>{if(o!==n){o.classList.remove('on');setTimeout(()=>o.remove(),600)}})});
+  document.querySelectorAll('.f-th').forEach(t=>t.classList.toggle('on',+t.dataset.fi===i));
+}
+/* ---------- visionneuse plein écran des photos produit ---------- */
+const VW={i:0,imgs:[],el:null};
+function vwMedia(it){return it.svg?`<div class="vw-svg">${it.svg}</div>`:`<img src="${it.src}" alt="${esc(it.alt)}" draggable="false">`}
+function openViewer(i){
+  VW.imgs=galImages(state.p,state.color); VW.i=i;
+  let el=VW.el;
+  if(!el){el=VW.el=document.createElement('div');el.className='vw';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Photos du produit');
+    el.innerHTML=`<div class="vw-bg"></div><div class="vw-top"><span class="vw-name"></span><span class="vw-count"></span><button type="button" class="vw-x" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+      <div class="vw-stage"></div>
+      <button type="button" class="vw-nav prev" aria-label="Photo précédente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="vw-nav next" aria-label="Photo suivante"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="vw-strip"></div>`;
+    document.body.appendChild(el);
+    el.addEventListener('click',e=>{
+      if(e.target.closest('.vw-x')||e.target.classList.contains('vw-bg')||e.target.classList.contains('vw-stage')){closeViewer();return}
+      if(e.target.closest('.prev')){vwGo(VW.i-1,-1);return} if(e.target.closest('.next')){vwGo(VW.i+1,1);return}
+      const t=e.target.closest('.vw-t'); if(t){const n=+t.dataset.i;vwGo(n,n>VW.i?1:-1)}
+    });
+    document.addEventListener('keydown',e=>{if(!el.classList.contains('open'))return;if(e.key==='Escape'){e.stopImmediatePropagation();closeViewer()}else if(e.key==='ArrowRight')vwGo(VW.i+1,1);else if(e.key==='ArrowLeft')vwGo(VW.i-1,-1)},true);
+    let sx=0,sy=0,dx=0,dy=0,drag=false;
+    const st=el.querySelector('.vw-stage');
+    st.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX;sy=e.clientY;dx=dy=0;st.setPointerCapture(e.pointerId)});
+    st.addEventListener('pointermove',e=>{if(!drag)return;dx=e.clientX-sx;dy=e.clientY-sy;const cur=st.querySelector('.vw-item.on');if(cur){cur.style.transition='none';cur.style.transform=Math.abs(dy)>Math.abs(dx)&&dy>0?`translateY(${dy}px) scale(${1-Math.min(dy,300)/1500})`:`translateX(${dx}px)`;el.style.setProperty('--vwo',Math.abs(dy)>Math.abs(dx)&&dy>0?String(1-Math.min(dy,300)/400):'1')}});
+    st.addEventListener('pointerup',()=>{if(!drag)return;drag=false;const cur=st.querySelector('.vw-item.on');if(cur){cur.style.transition='';cur.style.transform=''}el.style.setProperty('--vwo','1');
+      if(Math.abs(dy)>Math.abs(dx)&&dy>110)closeViewer();else if(dx<-60)vwGo(VW.i+1,1);else if(dx>60)vwGo(VW.i-1,-1);else if(Math.abs(dx)<6&&Math.abs(dy)<6){/* simple clic sur la photo : rien */}});
+  }
+  el.querySelector('.vw-name').textContent=`${state.p.model} · ${state.p.colors[state.color][1]}`;
+  el.querySelector('.vw-strip').innerHTML=VW.imgs.map((it,k)=>`<button type="button" class="vw-t" data-i="${k}" aria-label="Photo ${k+1}">${vwMedia(it)}</button>`).join('');
+  const stg=el.querySelector('.vw-stage'); stg.innerHTML=`<div class="vw-item on">${vwMedia(VW.imgs[i])}</div>`;
+  // zoom depuis la photo de la fiche
+  const from=document.querySelector('#fMain .on'); const r=from&&from.getBoundingClientRect();
+  el.classList.add('open'); document.documentElement.style.overflow='hidden';
+  if(r&&!reduce){const it=stg.firstElementChild, rr=it.getBoundingClientRect();
+    it.animate([{transform:`translate(${r.left+r.width/2-(rr.left+rr.width/2)}px,${r.top+r.height/2-(rr.top+rr.height/2)}px) scale(${Math.min(r.width/rr.width,r.height/rr.height)})`,opacity:.6},{transform:'none',opacity:1}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'})}
+  vwSync();
+}
+function vwSync(){const el=VW.el;el.querySelector('.vw-count').textContent=`${VW.i+1} / ${VW.imgs.length}`;el.querySelectorAll('.vw-t').forEach(t=>t.classList.toggle('on',+t.dataset.i===VW.i));const a=el.querySelector('.vw-t.on');a&&a.scrollIntoView({block:'nearest',inline:'center',behavior:reduce?'auto':'smooth'});el.classList.toggle('single',VW.imgs.length<2)}
+function vwGo(n,dir){
+  const L=VW.imgs.length; if(L<2)return; n=(n+L)%L; if(n===VW.i)return; VW.i=n;
+  const stg=VW.el.querySelector('.vw-stage'), old=stg.querySelector('.vw-item.on'), it=document.createElement('div');
+  it.className='vw-item'; it.innerHTML=vwMedia(VW.imgs[n]); it.style.setProperty('--dir',dir); stg.appendChild(it);
+  if(old){old.style.setProperty('--dir',dir);old.classList.remove('on');old.classList.add('out');setTimeout(()=>old.remove(),700)}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>it.classList.add('on')));
+  vwSync(); ficheShow(n);
+}
+function closeViewer(){const el=VW.el;if(!el)return;el.classList.add('closing');setTimeout(()=>{el.classList.remove('open','closing');document.documentElement.style.overflow=''},420)}
+
+function enterAtelier(){
+  const pv=$('#pv'); pv.classList.remove('fiche-mode'); pv.classList.add('atelier-in');
+  renderPanel(); renderStage(true); requestAnimationFrame(()=>focusCamera(true)); setBackLabel();
+  setTimeout(()=>pv.classList.remove('atelier-in'),1100);
+}
+function backToFiche(){const pv=$('#pv');pv.classList.add('fiche-mode');renderFiche();setBackLabel();$('#pvBody').scrollTop=0}
+
 function openProduct(sku,opts={}){
   if(!defaultArt){artReady.then(()=>openProduct(sku,opts));return}
   if(!opts._cab&&!reduce&&!$('#pv').classList.contains('open')){const pp=DATA.products.find(x=>x.sku===sku);if(pp){cabin(pp.model,()=>openProduct(sku,Object.assign({},opts,{_cab:true})));return}}
@@ -472,8 +560,11 @@ function openProduct(sku,opts={}){
   state.justApplied=null;
   if(opts.tech){const list=techList('face');const t=list.find(x=>x[0]===opts.tech&&x[2]!=='XL')||list.find(x=>x[0]===opts.tech);if(t){state.marks.face=newMark('face',p);state.marks.face.tech=t;state.justApplied='face';if(!ESSENTIAL.includes(t[0]))state.showAll=true}}
   $('#pvCrumb').textContent=p.model;
-  renderPanel(); renderStage(true); focusCamera(true);
-  const pv=$('#pv'); pv.classList.add('open'); document.body.style.overflow='hidden';
+  state.direct=!!(opts.tech||opts.atelier);
+  const pv=$('#pv'); pv.classList.toggle('fiche-mode',!state.direct);
+  renderPanel(); renderStage(true); if(state.direct)focusCamera(true); else renderFiche();
+  setBackLabel();
+  pv.classList.add('open'); document.body.style.overflow='hidden';
   if(location.hash!=='#produit-'+sku) history.pushState(null,'','#produit-'+sku);
   setTimeout(()=>pv.focus({preventScroll:true}),60);
 }
@@ -784,7 +875,6 @@ function renderPanel(){
     <h1 class="display" id="pvTitle">${esc(p.model)}</h1>
     <p class="sub">${esc(p.sub)}, réf. ${p.sku}</p>
     <div class="facts-row"><span class="fact">${p.gsm} g/m²</span><span class="fact">${esc(p.comp)}</span><span class="fact">Tailles ${esc(p.sizes)}</span></div>
-    ${wornHTML(p)}
     ${ecoBlock(p)}<details class="more"><summary>Détails de fabrication</summary><ul>${p.feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></details>
     <div class="block" style="margin-top:22px"><h2>Coloris<span class="aside">${esc(col[1])}, ${col[0]}</span></h2>
       <div class="swatches" role="group" aria-label="Coloris">${p.colors.map((c,i)=>`<button class="sw" type="button" data-ci="${i}" style="background:${c[2]}" title="${esc(c[1])}" aria-label="${esc(c[1])}" aria-pressed="${i===state.color}"></button>`).join('')}</div>
@@ -817,11 +907,18 @@ function recapText(){
   return [`Demande de devis Create Customize Wear IT by ac2m`,`Modèle : ${p.model}, ${p.sub} (réf. ${p.sku})`,`Coloris : ${col[1]} (${col[0]})`,`Quantités : ${q}`,`Marquages :`,...(marks.length?marks.map(m=>{const b=artBox(m,zoneGeom(p,m.pl,m.tech));const [k]=markKind(m);return `- ${DATA.placements[m.pl].name} : ${m.tech[0]}${m.tech[2]?' '+fmtTxt(m.tech[2]):''}, visuel « ${m.art.name} » environ ${Math.round(b.wmm)} × ${Math.round(b.hmm)} mm${k==='mono'?`, couleur ${(INKS.find(i=>i[0].toLowerCase()===m.ink.toLowerCase())||['',m.ink])[1]}`:''}`}):['- aucun'])].join('\n');
 }
 /* ---------- photos portées d'un produit (assets/porte/<réf>-<code>-1.jpg, -2, -3) ---------- */
-const WORN={ASW007:{'103':[4,5,1,2,3]},ASW005:{'149':[1,2,3]}};
-function wornHTML(p){
-  const w=WORN[p.sku]; if(!w) return '';
-  const items=[]; Object.entries(w).forEach(([code,list])=>{const ci=p.colors.findIndex(c=>String(c[0])===code);list.forEach(i=>items.push({src:`assets/porte/${p.sku.toLowerCase()}-${code}-${i}.jpg`,ci,col:ci>=0?p.colors[ci][1]:''}))});
-  return `<div class="worn"><div class="worn-h">Photos du modèle</div><div class="worn-strip">${items.map((it,i)=>`<button type="button" class="worn-th" data-worn="${i}" data-ci="${it.ci}" aria-label="Agrandir la photo ${i+1}, coloris ${esc(it.col)}"><img src="${it.src}" alt="${esc(p.model)}, coloris ${esc(it.col)}" loading="lazy"></button>`).join('')}</div></div>`;
+const GALLERY={
+  ASW007:{'103':{card:'assets/photos/asw007-103.jpg',inset:'assets/photos/asw007-103-b.jpg',list:[1,3,2,4,5,6,7]},'134':{card:'assets/porte/asw007-134-1.jpg',inset:'assets/porte/asw007-134-3.jpg',list:[1,2,3,4,5]}},
+  ASW005:{'149':{card:'assets/photos/asw005-149.jpg',inset:'assets/photos/asw005-149-b.jpg',list:[4,5,1,2,3]}}
+};
+const MOCK_CI={ASW002:'159',ASW010:'134'};
+function galOf(p,ci){const g=GALLERY[p.sku];return g&&g[p.colors[ci][0]]||null}
+function galCi(p){const g=GALLERY[p.sku]||{};const code=Object.keys(g)[0]||MOCK_CI[p.sku];return code?p.colors.findIndex(c=>String(c[0])===String(code)):-1}
+function galImages(p,ci){
+  const g=galOf(p,ci), code=p.colors[ci][0], col=p.colors[ci];
+  if(g) return g.list.map(i=>({src:`assets/porte/${p.sku.toLowerCase()}-${code}-${i}.jpg`,alt:`${p.model}, ${col[1]}`}));
+  const out=[];['front','back'].forEach(v=>{const mk=mockupOf(p,ci,v);out.push(mk?{src:mk,alt:`${p.model}, ${col[1]}, ${v==='front'?'face':'dos'}`,mock:true}:{svg:garmentSVG(p,col[2],v),alt:`${p.model}, ${col[1]}, ${v==='front'?'face':'dos'}`})});
+  return out;
 }
 function openWorn(src,alt){
   let lb=document.getElementById('wornLb');
@@ -839,14 +936,20 @@ function bind(){
   $('#filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;renderFilters(b.dataset.k);renderGrid(b.dataset.k)});
   $('#grid').addEventListener('click',e=>{
     const d=e.target.closest('.dot');
-    if(d){const p=DATA.products.find(x=>x.sku===d.dataset.sku);const shot=document.querySelector(`[data-shot="${d.dataset.sku}"]`);shot.dataset.user=1;swapCard(shot,p,+d.dataset.i);return}
+    if(d){openProduct(d.dataset.sku,{color:+d.dataset.i});return}
     const c=e.target.closest('.card'); if(c){const shot=c.querySelector('.shot');openProduct(c.dataset.sku,{color:+(shot.dataset.ci||0)})}
   });
-  $('#grid').addEventListener('mouseover',e=>{const d=e.target.closest('.dot');if(!d)return;const p=DATA.products.find(x=>x.sku===d.dataset.sku);const shot=document.querySelector(`[data-shot="${d.dataset.sku}"]`);if(shot.dataset.hi===d.dataset.i)return;shot.dataset.hi=d.dataset.i;shot.dataset.user=1;swapCard(shot,p,+d.dataset.i)});
   $('#gauge')&&$('#gauge').addEventListener('click',e=>{const b=e.target.closest('[data-sku]');if(b)openProduct(b.dataset.sku)});
-  $('#heroConfig').addEventListener('click',()=>openProduct('ASW001',{color:2}));
-  $('#navConfig').addEventListener('click',()=>openProduct('ASW001',{color:2}));
-  $('#pvBack').addEventListener('click',()=>closeProduct());
+  $('#heroConfig').addEventListener('click',()=>openProduct('ASW001',{color:2,atelier:true}));
+  $('#navConfig').addEventListener('click',()=>openProduct('ASW001',{color:2,atelier:true}));
+  $('#pvBack').addEventListener('click',()=>{const pv=$('#pv');if(!pv.classList.contains('fiche-mode')&&!state.direct)backToFiche();else closeProduct()});
+  $('#fiche')&&$('#fiche').addEventListener('click',e=>{
+    const th=e.target.closest('.f-th'); if(th){ficheShow(+th.dataset.fi);return}
+    if(e.target.closest('#fMain')){const on=document.querySelector('.f-th.on');openViewer(on?+on.dataset.fi:0);return}
+    const sw=e.target.closest('.f-sw'); if(sw){state.color=+sw.dataset.fci;renderFiche();return}
+    if(e.target.closest('#persoGo')){enterAtelier();return}
+    if(e.target.closest('[data-fdevis]')){toDevis(`Demande de devis Create Customize Wear IT by ac2m\nModèle : ${state.p.model}, ${state.p.sub} (réf. ${state.p.sku})\nColoris : ${state.p.colors[state.color][1]}`,state.p);return}
+  });
   $('#zoomOut').addEventListener('click',()=>focusCamera(true));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#pv').classList.contains('open'))closeProduct()});
   window.addEventListener('popstate',()=>{const h=location.hash;if(h.startsWith('#produit-'))openProduct(h.slice(9));else if($('#pv').classList.contains('open'))closeProduct(false)});
@@ -866,7 +969,6 @@ function bind(){
     if(t.closest('#center')){const m=state.marks[state.pl];m.ox=0;m.oy=0;renderStage();renderPanel();return}
     if(t.closest('#rmMark')){delete state.marks[state.pl];renderStage();renderPanel();return}
     const ed=t.closest('[data-edit]'); if(ed){selectPlacement(ed.dataset.edit);panel.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
-    const wt=t.closest('.worn-th'); if(wt){const im=wt.querySelector('img');const ci=+wt.dataset.ci;if(ci>=0&&ci!==state.color){state.color=ci;renderStage();renderPanel()}openWorn(im.src,im.alt);return}
     if(t.closest('#devisGo')){toDevis(recapText(),state.p);return}
     if(t.closest('#copy')){const cb=t.closest('#copy').getBoundingClientRect();burst(cb.left+cb.width/2,cb.top+cb.height/2,{n:18,spread:110});const txt=recapText();(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Récapitulatif copié')).catch(()=>{prompt('Copiez le récapitulatif :',txt)});return}
   });
