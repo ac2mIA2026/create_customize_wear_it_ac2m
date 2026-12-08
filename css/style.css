@@ -848,3 +848,25 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 @media (prefers-reduced-motion: reduce){.pc-l{transition:none}.perso-cta:hover .pc-l{transform:none}}
 .perso-cta .pc-t{letter-spacing:.015em;gap:.01em}.pc-l.mk{background:linear-gradient(180deg,#fff 30%,#FFC2E3 100%);-webkit-background-clip:text;background-clip:text}
 .perso-cta .pc-k,.perso-cta .pc-s{justify-self:center;text-align:center}.perso-cta .pc-t{justify-self:center;justify-content:center}.perso-cta .pc-s{max-width:40ch}
+/* dégradé non brodable */
+.grad-warn{margin-top:10px;padding:12px 14px;border-radius:14px;background:rgba(255,186,73,.1);border:1px solid rgba(255,186,73,.45);font-size:13px;line-height:1.5;color:var(--text)}
+.grad-warn b{display:block;color:#FFC56B;margin-bottom:3px;font-size:13.5px}
+.grad-warn i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;border:1.5px solid #fff;margin:0 2px}
+/* pop-up faisabilité */
+.feas{position:fixed;inset:0;z-index:150;display:grid;place-items:center;visibility:hidden;pointer-events:none}
+.feas.open{visibility:visible;pointer-events:auto}
+.feas-bg{position:absolute;inset:0;background:rgba(10,6,11,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .35s}
+.feas.open .feas-bg{opacity:1}
+.feas-box{position:relative;width:min(520px,92vw);padding:34px 34px 28px;border-radius:28px;text-align:center;color:var(--text);background:linear-gradient(160deg,#2A1430,#140A16);border:1px solid rgba(229,9,127,.45);box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 8px rgba(229,9,127,.06);opacity:0;transform:translateY(24px) scale(.96);transition:opacity .4s,transform .55s cubic-bezier(.2,.9,.25,1.15)}
+.feas.open .feas-box{opacity:1;transform:none}
+.feas-ic{width:64px;height:64px;margin:0 auto 10px;color:#FF7DBE}
+.feas-ic svg{width:100%;height:100%}
+.feas.open .feas-ic circle{animation:feasSpin 6s linear infinite;transform-origin:24px 24px}
+.feas.open .feas-ic path{stroke-dasharray:40;stroke-dashoffset:40;animation:feasTick .7s .25s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes feasSpin{to{transform:rotate(360deg)}}@keyframes feasTick{to{stroke-dashoffset:0}}
+.feas-k{margin:0;font-size:12px;font-weight:800;letter-spacing:.24em;color:#FF7DBE}
+.feas-box h2{font-size:clamp(30px,4vw,42px);margin:6px 0 14px}
+.feas-box p{margin:0 0 10px;color:var(--muted);font-size:15px}
+.feas-box p b{color:var(--text)}
+.feas-act{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.feas-act .btn{width:100%}

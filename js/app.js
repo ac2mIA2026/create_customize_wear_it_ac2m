@@ -246,6 +246,10 @@ function buildArt(art){
   let best=null; const cnt={};
   const dd=art.data.data; for(let i=0;i<dd.length;i+=16){ if(dd[i+3]<128)continue; const k=(dd[i]>>4)+','+(dd[i+1]>>4)+','+(dd[i+2]>>4); cnt[k]=(cnt[k]||0)+1; if(!best||cnt[k]>cnt[best])best=k }
   art.dominant = best? hex(best.split(',').map(v=>v*16+8)) : '#333333';
+  // dégradé : beaucoup de teintes intermédiaires, aucune poignée de couleurs ne domine
+  const tot=Object.values(cnt).reduce((s,v)=>s+v,0)||1, bins=Object.values(cnt).sort((a,b)=>b-a);
+  const sig=bins.filter(v=>v/tot>.004).length, top4=bins.slice(0,4).reduce((s,v)=>s+v,0)/tot;
+  art.gradient = sig>=14 && top4<.82;
 }
 function artVariant(art,kind,arg){
   const key=kind+':'+arg; if(art.cache[key])return art.cache[key];
@@ -545,6 +549,25 @@ function vwGo(n,dir){
 }
 function closeViewer(){const el=VW.el;if(!el)return;el.classList.add('closing');setTimeout(()=>{el.classList.remove('open','closing');document.documentElement.style.overflow=''},420)}
 
+/* ---------- validation finale : réserve de faisabilité ---------- */
+function feasible(next){
+  let el=document.getElementById('feas');
+  if(!el){el=document.createElement('div');el.id='feas';el.className='feas';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','feasT');
+    el.innerHTML=`<div class="feas-bg"></div><div class="feas-box">
+      <div class="feas-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="5 4"/><path d="M15 25l6 6 12-14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <p class="feas-k">AC2MAKE</p>
+      <h2 id="feasT" class="display">Votre création est prête&nbsp;!</h2>
+      <p>Ce rendu est une simulation. Avant toute production, nos équipes ac2m vérifient la <b>faisabilité de votre marquage</b> : technique, couleurs, dimensions et emplacement.</p>
+      <p>Vous recevez ensuite un <b>BAT</b> (bon à tirer) à valider. <b>Rien n’est lancé sans votre accord.</b></p>
+      <div class="feas-act"><button type="button" class="btn solid" data-feas="ok" data-burst>J’ai compris, continuer</button><button type="button" class="btn" data-feas="no">Revenir à ma création</button></div>
+    </div>`;
+    document.body.appendChild(el);
+    el.addEventListener('click',e=>{const b=e.target.closest('[data-feas]');if(!b&&!e.target.classList.contains('feas-bg'))return;const ok=b&&b.dataset.feas==='ok';el.classList.remove('open');const cb=el._next;el._next=null;if(ok&&cb)setTimeout(cb,260)});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el.classList.contains('open')){e.stopImmediatePropagation();el.classList.remove('open')}},true);
+  }
+  el._next=next; el.classList.add('open'); setTimeout(()=>el.querySelector('[data-feas="ok"]').focus(),80);
+}
+
 function enterAtelier(){
   const pv=$('#pv'); pv.classList.remove('fiche-mode'); pv.classList.add('atelier-in');
   renderPanel(); renderStage(true); requestAnimationFrame(()=>focusCamera(true)); setBackLabel();
@@ -581,6 +604,8 @@ function newMark(pl,p){
 }
 function garmentColor(p){p=p||state.p;return p.colors[state.color][2]}
 function markKind(m){const f=m.tech[1],n=m.tech[5];
+  // la broderie ne sait pas reproduire un dégradé : couleur dominante du logo
+  if(['emb','embq','emb3d','patch'].includes(f)&&m.art&&m.art.gradient) return ['mono',m.inkPicked?m.ink:m.art.dominant];
   if(f==='holo') return ['mono','#C9CED6'];
   if(['flock','glitter'].includes(f)) return ['mono',m.ink];
   if(['flex','sequins','outline'].includes(f)) return ['mono',m.ink];
@@ -890,6 +915,7 @@ function renderPanel(){
     <div class="block"><h2><span class="n">2</span>Technique<span class="aside toggle">Toutes (${techs.length})<button type="button" role="switch" id="allT" aria-checked="${state.showAll}" aria-label="Afficher toutes les techniques"></button></span></h2>
       <div id="techs" role="radiogroup" aria-label="Techniques de marquage">${techHTML}</div>
       ${m?`<div class="tdesc">${DESC[m.tech[1]]||''}</div>`:''}
+      ${m&&['emb','embq','emb3d','patch'].includes(m.tech[1])&&m.art&&m.art.gradient?`<div class="grad-warn"><b>Dégradé non brodable</b> Votre logo contient un dégradé, que la broderie ne peut pas reproduire fil à fil. Nous l’avons donc brodé en couleur unie : sa couleur dominante <i style="background:${m.art.dominant}"></i>, ou celle que vous choisissez dans « Couleur du fil ». Pour garder le dégradé, choisissez une impression ou un transfert numérique.</div>`:''}
     </div>
     ${artHTML}
     <div class="block" id="recap"><h2>Récapitulatif</h2>
@@ -899,7 +925,7 @@ function renderPanel(){
         <div class="sizes">${sizes.map(z=>`<label>${z}<input type="number" min="0" step="1" inputmode="numeric" data-q="${z}" value="${state.qty[z]||''}" placeholder="0"></label>`).join('')}</div>
         <div class="total"><span><b id="tot">${total}</b> pièce${total>1?'s':''}, coloris ${esc(col[1].toLowerCase())}</span><button class="btn solid small" type="button" id="copy">Copier le récapitulatif</button></div>
         <button class="btn solid devis-go" type="button" id="devisGo">Demander un devis pour ce modèle</button>
-        <p class="note">Tarifs, quantités et délais sur devis. Votre configuration est ajoutée automatiquement à votre demande.</p>
+        <p class="note">Rendu indicatif, sous réserve de validation technique par ac2m. Tarifs, quantités et délais sur devis.</p>
       </div>
     </div>`;
   const lbl=$('#pvRecapBtn'); lbl.textContent=`Récapitulatif (${marks.length})`;
@@ -908,7 +934,7 @@ function recapText(){
   const p=state.p, col=p.colors[state.color];
   const marks=Object.values(state.marks).sort((a,b)=>PL_ORDER.indexOf(a.pl)-PL_ORDER.indexOf(b.pl));
   const sizes=sizesOf(p); const q=sizes.filter(z=>+state.qty[z]).map(z=>`${z} : ${state.qty[z]}`).join(', ')||'à préciser';
-  return [`Demande de devis Create Customize Wear IT by ac2m`,`Modèle : ${p.model}, ${p.sub} (réf. ${p.sku})`,`Coloris : ${col[1]} (${col[0]})`,`Quantités : ${q}`,`Marquages :`,...(marks.length?marks.map(m=>{const b=artBox(m,zoneGeom(p,m.pl,m.tech));const [k]=markKind(m);return `- ${DATA.placements[m.pl].name} : ${m.tech[0]}${m.tech[2]?' '+fmtTxt(m.tech[2]):''}, visuel « ${m.art.name} » environ ${Math.round(b.wmm)} × ${Math.round(b.hmm)} mm${k==='mono'?`, couleur ${(INKS.find(i=>i[0].toLowerCase()===m.ink.toLowerCase())||['',m.ink])[1]}`:''}`}):['- aucun'])].join('\n');
+  return [`Demande de devis Create Customize Wear IT by ac2m`,`Modèle : ${p.model}, ${p.sub} (réf. ${p.sku})`,`Coloris : ${col[1]} (${col[0]})`,`Quantités : ${q}`,`Marquages :`,...(marks.length?marks.map(m=>{const b=artBox(m,zoneGeom(p,m.pl,m.tech));const [k]=markKind(m);const gr=['emb','embq','emb3d','patch'].includes(m.tech[1])&&m.art&&m.art.gradient;return `- ${DATA.placements[m.pl].name} : ${m.tech[0]}${gr?' (dégradé non brodable : brodé en couleur unie '+(m.inkPicked?((INKS.find(i=>i[0].toLowerCase()===m.ink.toLowerCase())||['',m.ink])[1]):m.art.dominant)+')':''}${m.tech[2]?' '+fmtTxt(m.tech[2]):''}, visuel « ${m.art.name} » environ ${Math.round(b.wmm)} × ${Math.round(b.hmm)} mm${k==='mono'&&!gr?`, couleur ${(INKS.find(i=>i[0].toLowerCase()===m.ink.toLowerCase())||['',m.ink])[1]}`:''}`}):['- aucun']),'','Rendu simulé avec AC2MAKE, sous réserve de validation technique par ac2m (BAT avant production).'].join('\n');
 }
 /* ---------- photos portées d'un produit (assets/porte/<réf>-<code>-1.jpg, -2, -3) ---------- */
 const GALLERY={
@@ -967,13 +993,14 @@ function bind(){
     const sw=t.closest('.sw'); if(sw){const r=sw.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,{n:8,spread:40,color:getComputedStyle(sw).backgroundColor});state.color=+sw.dataset.ci;renderStage();renderPanel();return}
     const pl=t.closest('.place'); if(pl){selectPlacement(pl.dataset.pl);return}
     if(t.closest('#allT')){state.showAll=!state.showAll;renderPanel();return}
-    const ink=t.closest('[data-ink]'); if(ink){state.marks[state.pl].ink=ink.dataset.ink;renderStage();renderPanel();return}
+    const ink=t.closest('[data-ink]'); if(ink){state.marks[state.pl].ink=ink.dataset.ink;state.marks[state.pl].inkPicked=true;renderStage();renderPanel();return}
     if(t.closest('#drop')){$('#file').click();return}
     if(t.closest('#rot')){const m=state.marks[state.pl];m.rot90=!m.rot90;m.ox=0;m.oy=0;renderStage();renderPanel();return}
     if(t.closest('#center')){const m=state.marks[state.pl];m.ox=0;m.oy=0;renderStage();renderPanel();return}
     if(t.closest('#rmMark')){delete state.marks[state.pl];renderStage();renderPanel();return}
     const ed=t.closest('[data-edit]'); if(ed){selectPlacement(ed.dataset.edit);panel.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
-    if(t.closest('#devisGo')){toDevis(recapText(),state.p);return}
+    if(t.closest('#devisGo')){feasible(()=>toDevis(recapText(),state.p));return}
+    if(t.closest('#copy')&&!t.closest('#copy').dataset.ok){const cbtn=t.closest('#copy');feasible(()=>{cbtn.dataset.ok=1;cbtn.click();delete cbtn.dataset.ok});return}
     if(t.closest('#copy')){const cb=t.closest('#copy').getBoundingClientRect();burst(cb.left+cb.width/2,cb.top+cb.height/2,{n:18,spread:110});const txt=recapText();(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Récapitulatif copié')).catch(()=>{prompt('Copiez le récapitulatif :',txt)});return}
   });
   panel.addEventListener('change',e=>{
