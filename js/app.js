@@ -788,7 +788,8 @@ function renderPanel(){
         <div style="font-size:13.5px;font-weight:600">Quantités par taille</div>
         <div class="sizes">${sizes.map(z=>`<label>${z}<input type="number" min="0" step="1" inputmode="numeric" data-q="${z}" value="${state.qty[z]||''}" placeholder="0"></label>`).join('')}</div>
         <div class="total"><span><b id="tot">${total}</b> pièce${total>1?'s':''}, coloris ${esc(col[1].toLowerCase())}</span><button class="btn solid small" type="button" id="copy">Copier le récapitulatif</button></div>
-        <p class="note">Tarifs sur devis selon quantités et marquages. Collez ce récapitulatif dans votre demande à votre conseiller ac2m.</p>
+        <button class="btn solid devis-go" type="button" id="devisGo">Demander un devis pour ce modèle</button>
+        <p class="note">Tarifs, quantités et délais sur devis. Votre configuration est ajoutée automatiquement à votre demande.</p>
       </div>
     </div>`;
   const lbl=$('#pvRecapBtn'); lbl.textContent=`Récapitulatif (${marks.length})`;
@@ -834,6 +835,7 @@ function bind(){
     if(t.closest('#center')){const m=state.marks[state.pl];m.ox=0;m.oy=0;renderStage();renderPanel();return}
     if(t.closest('#rmMark')){delete state.marks[state.pl];renderStage();renderPanel();return}
     const ed=t.closest('[data-edit]'); if(ed){selectPlacement(ed.dataset.edit);panel.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
+    if(t.closest('#devisGo')){toDevis(recapText(),state.p);return}
     if(t.closest('#copy')){const cb=t.closest('#copy').getBoundingClientRect();burst(cb.left+cb.width/2,cb.top+cb.height/2,{n:18,spread:110});const txt=recapText();(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Récapitulatif copié')).catch(()=>{prompt('Copiez le récapitulatif :',txt)});return}
   });
   panel.addEventListener('change',e=>{
@@ -1042,6 +1044,69 @@ function initCursor(){
 }
 
 /* ---------- bandeau éco : feuilles, titre magique, compteurs ---------- */
+/* ---------- lancement : univers, offres, devis ---------- */
+const UNIVERS=[
+  {n:'01',name:'Signature',c:'#E5097F',desc:'Broderie, écussons, badges et applications textiles.',for:'Pour une finition élégante et durable.',t:['Broderie','Broderie contour','Broderie fil coupé','Broderie point spécial','Broderie quadri','Broderie découpe laser','Écusson brodé'],tryT:'Broderie',sel:'Signature : broderie, écussons'},
+  {n:'02',name:'Impression',c:'#7FB7FF',desc:'Sérigraphie, transfert, impression numérique et autres procédés adaptés.',for:'Pour les visuels complexes, les logos et les grandes créations graphiques.',t:['Impression textile','Impression directe (DTG)','Transfert numérique','Flex','Flex spécial'],tryT:'Transfert numérique',sel:'Impression'},
+  {n:'03',name:'Relief & matière',c:'#BED678',desc:'Effets en relief, toucher velours, matières et finitions en volume.',for:'Pour une dimension tactile et différenciante.',t:['Embossage','Embossage avec transfert','Impression haute fréquence','Doming textile','Flocage velours'],tryT:'Embossage',sel:'Relief et matière'},
+  {n:'04',name:'Création',c:'#FFC56B',desc:'Combinaisons de techniques, superpositions et effets spéciaux.',for:'Pour les marques qui veulent sortir des standards.',t:['Holographique','Pailleté','Strass','Broderie sequins','Techniques combinées'],tryT:'Holographique',sel:'Création : techniques combinées'}
+];
+function renderUnivers(){
+  const box=$('#univers'); if(!box)return;
+  box.innerHTML=UNIVERS.map((u,i)=>`<article class="uni reveal" style="--u:${u.c};--d:${i*.08}s">
+    <span class="u-num">${u.n}</span><h3>${u.name}</h3><p class="u-desc">${u.desc}</p><p class="u-for">${u.for}</p>
+    <ul>${u.t.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <div class="u-go"><button class="btn small" type="button" data-try="${u.tryT}" data-burst>Essayer</button><button class="u-link" type="button" data-univers="${u.sel}">Demander conseil</button></div></article>`).join('');
+  box.addEventListener('click',e=>{
+    const b=e.target.closest('[data-try]'); if(b){setTimeout(()=>openProduct('ASW001',{color:2,tech:b.dataset.try}),220);return}
+    const u=e.target.closest('[data-univers]'); if(u){const s=$('#fUnivers'); if(s)s.value=u.dataset.univers; goForm()}
+  });
+  observeReveal();
+}
+function goForm(focusSel){
+  const f=$('#devisForm'); if(!f)return;
+  $('#projet').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  f.classList.remove('flash'); void f.offsetWidth; f.classList.add('flash');
+  if(focusSel) setTimeout(()=>{const el=$(focusSel); el&&el.focus({preventScroll:true})},700);
+}
+function toDevis(txt,p){
+  closeProduct();
+  const m=$('#fMsg'); if(m) m.value=txt+(m.value&&!m.value.startsWith('Demande de devis')?'\n\n'+m.value:'');
+  const o=$('#fOrigine'); if(o) o.value='Outil de personnalisation';
+  const map={hoodie:'Hoodie',crew:'Sweat col rond',capri:'Sweat col rond',zip:'Sweat col rond',tee:'T-shirt',polo:'Polo'};
+  const v=p&&map[p.cat||p.family||p.type]; if(v){const c=document.querySelector(`#fVet input[value="${v}"]`); if(c)c.checked=true}
+  setTimeout(()=>{goForm('[name="Nom"]');toast('Votre configuration est ajoutée à la demande')},120);
+}
+const CIBLES={
+  entreprises:{k:'Habillez votre entreprise à votre image.',v:'Entreprise'},
+  agences:{k:'Votre créativité mérite les meilleures finitions.',v:'Agence de communication'},
+  marques:{k:'Créez votre propre signature textile.',v:'Marque ou créateur'}
+};
+function initProjet(){
+  const q=new URLSearchParams(location.search);
+  const c=CIBLES[(q.get('cible')||'').toLowerCase()];
+  if(c){$('#heroKicker').textContent=c.k; const r=document.querySelector(`#fCible input[value="${c.v}"]`); if(r)r.checked=true; const o=$('#fOrigine'); if(o)o.value='Site, page '+q.get('cible')}
+  if(q.get('merci')){const s=$('#projet');s.classList.add('sent');$('#merci').hidden=false;setTimeout(()=>s.scrollIntoView(),50)}
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-offre]');if(!b)return;const s=$('#fOffre');if(s)s.value=b.dataset.offre;goForm()});
+  const d=$('#fDate'); if(d){const t=new Date();t.setDate(t.getDate()+7);d.min=t.toISOString().slice(0,10)}
+  const f=$('#devisForm');
+  if(f){
+    const file=$('#fFile');
+    file&&file.addEventListener('change',()=>{const x=file.files[0];if(x&&x.size>5*1024*1024){toast('Fichier trop lourd : 5 Mo maximum');file.value=''}});
+    f.addEventListener('submit',e=>{
+      if(!f.checkValidity()){e.preventDefault();f.reportValidity();return}
+      const b=$('#fSend'); b.textContent='Envoi en cours…'; b.disabled=true;
+    });
+  }
+  // CTA mobile : visible après le hero, caché sur le formulaire
+  const m=$('#mCta'), hero=document.querySelector('.hero'), pj=$('#projet');
+  if(m&&'IntersectionObserver' in window){
+    let pastHero=false,onForm=false; const upd=()=>m.classList.toggle('show',pastHero&&!onForm);
+    new IntersectionObserver(es=>{es.forEach(x=>{pastHero=!x.isIntersecting});upd()}).observe(hero);
+    new IntersectionObserver(es=>{es.forEach(x=>{onForm=x.isIntersecting});upd()},{threshold:.05}).observe(pj);
+  }
+}
+
 function initBlimp(){
   const b=document.getElementById('blimp'); if(!b) return; if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const svg=b.querySelector('.blimp-svg'); let raf=0;
@@ -1112,6 +1177,6 @@ function initEco(){
 }
 
 /* ---------- démarrage ---------- */
-renderFilters(); renderGrid(); renderGauge(); renderTiles(); initEco(); initBlimp(); setTimeout(()=>DATA.products.forEach(p=>p.colors.forEach((c,ci)=>autoMock(p,ci,'front'))),400); if($('#loupe'))initLoupe(); initLogo(); initCursor(); threadIntro(); bind(); initMotion(); observeReveal();
+renderFilters(); renderGrid(); renderGauge(); renderTiles(); renderUnivers(); initProjet(); initEco(); initBlimp(); setTimeout(()=>DATA.products.forEach(p=>p.colors.forEach((c,ci)=>autoMock(p,ci,'front'))),400); if($('#loupe'))initLoupe(); initLogo(); initCursor(); threadIntro(); bind(); initMotion(); observeReveal();
 artReady.then(()=>{const h=location.hash; if(h.startsWith('#produit-'))openProduct(h.slice(9))});
 })();

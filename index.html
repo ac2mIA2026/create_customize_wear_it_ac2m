@@ -3,14 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#19161A">
-<meta name="description" content="Create Customize Wear IT by ac2m : vêtements en coton bio et fibres recyclées, personnalisables avec votre logo.">
+<meta name="description" content="Create Customize Wear IT by ac2m : sweats, t-shirts, hoodies et polos en coton bio, personnalisés pour les professionnels avec plus de 40 techniques. Le textile devient votre signature.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Create Customize Wear IT by ac2m">
+<meta property="og:title" content="Create Customize Wear IT by ac2m, le textile devient votre signature">
+<meta property="og:description" content="Sweats, t-shirts, hoodies et polos en coton bio, personnalisés avec plus de 40 techniques. Simulez votre marquage et demandez votre devis.">
+<meta property="og:url" content="https://ac2mia2026.github.io/create_customize_wear_it_ac2m/">
+<meta property="og:image" content="https://ac2mia2026.github.io/create_customize_wear_it_ac2m/assets/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon-wearit.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Create Customize Wear IT by ac2m, la collection</title>
+<title>Create Customize Wear IT by ac2m, personnalisation textile pour les professionnels</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=17">
+<link rel="stylesheet" href="css/style.css?v=18">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -190,9 +200,12 @@
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Create Customize Wear IT by ac2m, accueil"><img src="assets/logo-wearit.png" alt="Create Customize Wear IT by ac2m" id="brandLogo"></a>
     <nav class="nav" aria-label="Navigation principale">
-      <a href="#collection">Collection</a>
       <a href="#techniques">Techniques</a>
-      <button class="btn small solid" id="navConfig" type="button" data-burst>Personnaliser</button>
+      <a href="#collection">Collection</a>
+      <a href="#offres">Offres</a>
+      <a href="#savoir-faire">Savoir-faire</a>
+      <button class="btn small nav-try" id="navConfig" type="button" data-burst>Personnaliser</button>
+      <a class="btn small solid" href="#projet" data-burst>Votre projet</a>
     </nav>
   </div>
 </header>
@@ -228,7 +241,7 @@
                 <path d="M0 112 H660" stroke="#000" stroke-opacity=".08" stroke-width="1"/>
                 <g stroke="#000" stroke-opacity=".07" stroke-width="1.2" fill="none"><path d="M120 34 V194"/><path d="M220 30 V194"/><path d="M420 30 V194"/><path d="M515 40 V190"/></g>
                 <!-- marquage -->
-                <image href="assets/logo-ac2m-blanc.png?v=17" x="74" y="60" width="184" height="91"/>
+                <image href="assets/logo-ac2m-blanc.png?v=18" x="74" y="60" width="184" height="91"/>
                 <path d="M284 64 V146" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
                 <text x="306" y="86" class="bl-t1">LANCE SA MARQUE</text>
                 <text x="303" y="138" class="bl-t2">TEXTILE</text>
@@ -266,15 +279,17 @@
     </div>
     <div class="wrap">
       <div>
+        <p class="hero-kicker reveal" id="heroKicker">Le textile devient votre signature.</p>
         <h1 class="display hero-title"><span class="line"><span style="--d:.05s">Create,</span></span><span class="line"><span style="--d:.18s">customize,</span></span><span class="line"><span style="--d:.31s"><em>wear it.</em></span></span></h1>
-        <p class="lead reveal" style="--d:.45s">Des sweats, t-shirts et polos en coton bio, personnalisés à vos couleurs. Choisissez une pièce, ajoutez votre logo, voyez le résultat.</p>
+        <p class="lead reveal" style="--d:.45s" id="heroLead">Sweats, t-shirts, hoodies et polos en coton bio, personnalisés pour les professionnels. 40 techniques de personnalisation, une infinité de possibilités.</p>
         <div class="ctas reveal" style="--d:.6s">
-          <a class="btn solid" href="#collection" data-burst>Voir la collection</a>
+          <a class="btn solid" href="#projet" data-burst>Parlons de votre projet</a>
           <button class="btn" type="button" id="heroConfig" data-burst>Essayer la personnalisation</button>
         </div>
         <ul class="proofs reveal" style="--d:.65s" aria-label="Nos engagements">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5C4.5 10.6 10.4 4.8 20 4c-.3 9.8-6.3 15.5-15.5 15.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.5 19.5 14 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Coton biologique</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L18 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><ellipse cx="19.2" cy="4.8" rx="2.4" ry="1.1" transform="rotate(-45 19.2 4.8)" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 14c3-1 5 1 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/></svg>+ de 40 techniques de marquage</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Votre rendu visible avant commande</li>
         </ul>
       </div>
       <div class="logo-stage reveal" style="--d:.15s" id="logoStage">
@@ -292,10 +307,10 @@
     </div>
   </div>
 
-  <div class="ticker" aria-label="Coton biologique et fibres recyclées, plus de 40 techniques de marquage, broderie, impression et flocage">
+  <div class="ticker" aria-label="Le textile devient votre signature, 40 techniques de personnalisation, coton bio et fibres recyclées">
     <div class="track" aria-hidden="true">
-      <span>Coton bio et fibres recyclées</span><i></i><span>+ de 40 techniques de marquage</span><i></i><span>Broderie, impression, flocage</span><i></i><span>Votre logo, à vos couleurs</span><i></i>
-      <span>Coton bio et fibres recyclées</span><i></i><span>+ de 40 techniques de marquage</span><i></i><span>Broderie, impression, flocage</span><i></i><span>Votre logo, à vos couleurs</span><i></i>
+      <span>Le textile devient votre signature</span><i></i><span>40 techniques de personnalisation</span><i></i><span>Coton bio et fibres recyclées</span><i></i><span>Broderie, impression, relief, création</span><i></i>
+      <span>Le textile devient votre signature</span><i></i><span>40 techniques de personnalisation</span><i></i><span>Coton bio et fibres recyclées</span><i></i><span>Broderie, impression, relief, création</span><i></i>
     </div>
   </div>
 
@@ -312,9 +327,11 @@
   <section id="techniques">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2 class="display">Nos finitions signature</h2>
-        <p>Plus de 40 techniques de marquage, et trois coups de cœur. Survolez-les : la lumière suit votre souris.</p>
+        <h2 class="display">Nos 40 techniques</h2>
+        <p>Vous n’avez pas besoin de connaître les procédés : choisissez d’abord l’effet que vous voulez donner à votre marque. Nous vous conseillons ensuite la technique la plus juste.</p>
       </div>
+      <div class="univers" id="univers"></div>
+      <div class="sub-head reveal"><h3 class="display">Nos coups de cœur</h3><p>Survolez-les : la lumière suit votre souris.</p></div>
       <div class="tiles" id="tiles"></div>
     </div>
   </section>
@@ -328,16 +345,140 @@
       <div class="grid" id="grid"></div>
     </div>
   </section>
+
+  <section id="offres" class="offres">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="display">Trois façons de signer votre textile</h2>
+        <p>Une prestation adaptée à votre budget et à votre ambition, sans jamais banaliser votre marque. Tarifs sur devis.</p>
+      </div>
+      <div class="offers">
+        <article class="offer reveal" data-tilt style="--d:0s">
+          <span class="o-num">01</span>
+          <h3>Essentiel</h3>
+          <p class="o-lead">Un textile qualitatif, une personnalisation maîtrisée, une identité visuelle claire.</p>
+          <p class="o-for">Pour les besoins courants des entreprises.</p>
+          <button class="btn small" type="button" data-offre="Essentiel" data-burst>Demander un devis</button>
+        </article>
+        <article class="offer featured reveal" data-tilt style="--d:.1s">
+          <span class="o-badge">La plus choisie pour l’image</span>
+          <span class="o-num">02</span>
+          <h3>Signature</h3>
+          <p class="o-lead">Une sélection textile premium, une technique de marquage plus élaborée, des finitions personnalisées.</p>
+          <p class="o-for">Pour les entreprises qui veulent renforcer leur image.</p>
+          <button class="btn small solid" type="button" data-offre="Signature" data-burst>Demander un devis</button>
+        </article>
+        <article class="offer reveal" data-tilt style="--d:.2s">
+          <span class="o-num">03</span>
+          <h3>Création</h3>
+          <p class="o-lead">Un accompagnement créatif, une combinaison de techniques et un développement textile sur mesure.</p>
+          <p class="o-for">Pour les marques, les campagnes événementielles et les projets qui sortent des standards.</p>
+          <button class="btn small" type="button" data-offre="Création" data-burst>Demander un devis</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="savoir-faire" class="sf">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="display">Le diagnostic textile de votre marque</h2>
+        <p>Nous ne nous contentons pas d’apposer un logo. Nous vous conseillons le meilleur textile, la meilleure technique et le meilleur rendu, avant le moindre engagement.</p>
+      </div>
+      <ol class="steps">
+        <li class="reveal" style="--d:0s"><span class="s-n">1</span><h3>Votre identité</h3><p>Vous nous présentez votre logo, vos couleurs et votre projet.</p></li>
+        <li class="reveal" style="--d:.08s"><span class="s-n">2</span><h3>Les bons textiles</h3><p>Nous sélectionnons les pièces adaptées à votre usage et à votre image.</p></li>
+        <li class="reveal" style="--d:.16s"><span class="s-n">3</span><h3>Les techniques</h3><p>Nous vous proposons deux ou trois techniques de personnalisation.</p></li>
+        <li class="reveal" style="--d:.24s"><span class="s-n">4</span><h3>Les simulations</h3><p>Vous voyez le rendu de votre marquage sur le vêtement.</p></li>
+        <li class="reveal" style="--d:.32s"><span class="s-n">5</span><h3>Votre devis</h3><p>Vous recevez une proposition détaillée, pièce par pièce.</p></li>
+      </ol>
+      <div class="backed reveal">
+        <img src="assets/logo-ac2m-blanc.png" alt="ac2m, objets et textiles publicitaires durables" width="600" height="296" loading="lazy">
+        <div>
+          <p class="b-kicker">Soutenu par ac2m</p>
+          <p>Derrière Create Customize Wear IT, il y a ac2m, spécialiste de la communication par l’objet et le textile, à Fléville-devant-Nancy. Une nouvelle marque, avec l’expérience et l’accompagnement d’une équipe qui connaît votre métier.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projet" class="projet">
+    <div class="wrap projet-in">
+      <div class="p-intro reveal">
+        <h2 class="display">Donnez du relief à votre marque.</h2>
+        <p class="p-sub">Parlons de votre projet textile. Quelques informations suffisent : nous revenons vers vous avec des conseils et un devis.</p>
+        <ul class="p-facts">
+          <li>Tarifs, quantités et délais sur devis</li>
+          <li>Simulation de votre marquage avant commande</li>
+          <li>Un interlocuteur pour tout votre projet</li>
+        </ul>
+        <p class="p-mail">Vous préférez écrire ? <a href="mailto:contact@ac2mpub.fr">contact@ac2mpub.fr</a></p>
+      </div>
+      <div class="p-thanks" id="merci" hidden>
+        <h3 class="display">Merci, votre demande est partie&nbsp;!</h3>
+        <p>Nous l’avons bien reçue et nous revenons vers vous rapidement.</p>
+        <a class="btn small" href="#collection">Revoir la collection</a>
+      </div>
+      <form class="p-form reveal" id="devisForm" action="https://formsubmit.co/contact@ac2mpub.fr" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_subject" value="Nouvelle demande de devis Create Customize Wear IT">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://ac2mia2026.github.io/create_customize_wear_it_ac2m/?merci=1#projet">
+        <input type="hidden" name="Origine" id="fOrigine" value="Site">
+        <input type="text" name="_honey" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <fieldset>
+          <legend>Vous êtes</legend>
+          <div class="seg-pick" id="fCible">
+            <label><input type="radio" name="Vous êtes" value="Entreprise" checked><span>Entreprise</span></label>
+            <label><input type="radio" name="Vous êtes" value="Agence de communication"><span>Agence</span></label>
+            <label><input type="radio" name="Vous êtes" value="Marque ou créateur"><span>Marque ou créateur</span></label>
+            <label><input type="radio" name="Vous êtes" value="Association ou club"><span>Association, club</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Vos vêtements</legend>
+          <div class="pick" id="fVet">
+            <label><input type="checkbox" name="Vêtements[]" value="T-shirt"><span>T-shirt</span></label>
+            <label><input type="checkbox" name="Vêtements[]" value="Sweat col rond"><span>Sweat col rond</span></label>
+            <label><input type="checkbox" name="Vêtements[]" value="Hoodie"><span>Hoodie</span></label>
+            <label><input type="checkbox" name="Vêtements[]" value="Polo"><span>Polo</span></label>
+            <label><input type="checkbox" name="Vêtements[]" value="Je ne sais pas encore"><span>Je ne sais pas encore</span></label>
+          </div>
+        </fieldset>
+        <div class="f-row">
+          <label class="f">Quantité totale estimée<select name="Quantité estimée"><option value="À définir">À définir</option><option>Moins de 50 pièces</option><option>50 à 100 pièces</option><option>100 à 250 pièces</option><option>250 à 500 pièces</option><option>Plus de 500 pièces</option></select></label>
+          <label class="f">Offre envisagée<select name="Offre" id="fOffre"><option value="Conseillez-moi">Conseillez-moi</option><option>Essentiel</option><option>Signature</option><option>Création</option></select></label>
+        </div>
+        <div class="f-row">
+          <label class="f">Personnalisation souhaitée<select name="Univers de personnalisation" id="fUnivers"><option value="Conseillez-moi">Conseillez-moi</option><option>Signature : broderie, écussons</option><option>Impression</option><option>Relief et matière</option><option>Création : techniques combinées</option></select></label>
+          <label class="f">Pour quand ?<input type="date" name="Date souhaitée" id="fDate"></label>
+        </div>
+        <label class="f file"><span>Votre logo ou fichier graphique <small>(facultatif, 5 Mo max.)</small></span><input type="file" name="attachment" id="fFile" accept="image/*,.pdf,.ai,.eps,.svg"></label>
+        <label class="f">Votre projet en quelques mots<textarea name="Message" id="fMsg" rows="5" placeholder="Usage, emplacement du logo, couleurs, événement…"></textarea></label>
+        <div class="f-row">
+          <label class="f">Nom et prénom<input type="text" name="Nom" autocomplete="name" required></label>
+          <label class="f">Société ou organisation<input type="text" name="Société" autocomplete="organization" required></label>
+        </div>
+        <div class="f-row">
+          <label class="f">E-mail<input type="email" name="email" autocomplete="email" required></label>
+          <label class="f">Téléphone <small>(facultatif)</small><input type="tel" name="Téléphone" autocomplete="tel"></label>
+        </div>
+        <label class="consent"><input type="checkbox" required><span>J’accepte que ces informations soient utilisées pour répondre à ma demande de devis. Le formulaire est transmis par le service FormSubmit.</span></label>
+        <button class="btn solid big" type="submit" id="fSend" data-burst>Envoyer ma demande</button>
+      </form>
+    </div>
+  </section>
 </main>
+
+<a class="m-cta" id="mCta" href="#projet" data-burst>Parlons de votre projet textile</a>
 
 <footer>
   <div class="wrap">
     <div>
       <img src="assets/logo-wearit.png" alt="Create Customize Wear IT by ac2m">
-      <p>Une marque ac2m, objets et textiles publicitaires durables</p>
+      <p>Le textile devient votre signature. Une marque soutenue par ac2m.</p>
       <p>140, rue Edouard Michelin, 54710 Fléville-devant-Nancy</p>
     </div>
-    <p><a href="https://ac2m-communication.fr" target="_blank" rel="noopener">ac2m-communication.fr</a><br>Tarifs sur devis selon quantités et marquages.</p>
+    <p><a href="mailto:contact@ac2mpub.fr">contact@ac2mpub.fr</a><br><a href="https://ac2m-communication.fr" target="_blank" rel="noopener">ac2m-communication.fr</a><br>Tarifs, quantités et délais sur devis.</p>
   </div>
 </footer>
 
@@ -361,8 +502,8 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="sr" tabindex="-1" aria-hidden="true">
-<script src="js/data.js?v=17"></script>
-<script src="js/broderie.js?v=17"></script>
-<script src="js/app.js?v=17"></script>
+<script src="js/data.js?v=18"></script>
+<script src="js/broderie.js?v=18"></script>
+<script src="js/app.js?v=18"></script>
 </body>
 </html>
