@@ -33,7 +33,7 @@ function garment(p, view, color, opt={}){
   const seam=`stroke="${shade(c,-.34)}" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="3 2.6" fill="none"`;
   const body = long?G.sweatBody:G.teeBody;
   const sl = long?G.longSleeve:G.shortSleeve, cuff = long?G.longCuff:G.shortBand;
-  let back='', front='', det='', clip='';
+  let back='', front='', det='', clip='', cords='';
   // capuche (arrière-plan)
   if(t==='hoodie'){
     if(view==='front'){
@@ -65,7 +65,7 @@ function garment(p, view, color, opt={}){
       det+=`<path d="${rim}" stroke="${c}" stroke-width="13" fill="none" stroke-linejoin="round"/><path d="${rim}" stroke="url(#gBody)" stroke-width="13" fill="none" opacity=".6"/><path d="${rim}" ${seam} transform="translate(0 0)"/>`;
       det+=`<path d="M300 202 L300 214" stroke="${shade(c,-.25)}" stroke-width="1.4"/>`;
       const cord=shade(c,lum(c)<.08?.35:-.2);
-      det+=`<path d="M283 182 C 282 214 281 240 278 272" stroke="${cord}" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M317 182 C 318 214 319 240 322 272" stroke="${cord}" stroke-width="4.5" stroke-linecap="round" fill="none"/><rect x="274.5" y="268" width="7" height="14" rx="2" fill="${shade(cord,-.3)}" transform="rotate(4 278 275)"/><rect x="318.5" y="268" width="7" height="14" rx="2" fill="${shade(cord,-.3)}" transform="rotate(-4 322 275)"/>`;
+      cords+=`<path d="M283 182 C 282 214 281 240 278 272" stroke="${cord}" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M317 182 C 318 214 319 240 322 272" stroke="${cord}" stroke-width="4.5" stroke-linecap="round" fill="none"/><rect x="274.5" y="268" width="7" height="14" rx="2" fill="${shade(cord,-.3)}" transform="rotate(4 278 275)"/><rect x="318.5" y="268" width="7" height="14" rx="2" fill="${shade(cord,-.3)}" transform="rotate(-4 322 275)"/>`;
       det+=`<path d="M196 440 C 250 434 350 434 404 440 C 414 482 426 532 438 576 L 162 576 C 174 532 186 482 196 440 Z" fill="${shade(c,-.03)}"/><path d="M196 440 C 250 434 350 434 404 440 C 414 482 426 532 438 576 L 162 576 C 174 532 186 482 196 440 Z" fill="url(#gBody)"/><path d="M196 440 C 250 434 350 434 404 440 C 414 482 426 532 438 576 L 162 576 C 174 532 186 482 196 440 Z" fill="url(#gVert)"/><path d="M196 440 C 250 434 350 434 404 440 C 414 482 426 532 438 576 L 162 576 C 174 532 186 482 196 440 Z" ${seam}/><path d="M196 440 C 188 482 176 530 162 576" stroke="${dk2}" stroke-opacity=".5" stroke-width="2.2" fill="none"/><path d="M404 440 C 412 482 424 530 438 576" stroke="${dk2}" stroke-opacity=".5" stroke-width="2.2" fill="none"/>`;
     } else if(t==='zip'){
       det+=`<path d="M232 142 C 250 128 350 128 368 142 L 366 172 C 346 184 254 184 234 172 Z" fill="${dk}"/><path d="M232 142 C 250 128 350 128 368 142 L 366 172 C 346 184 254 184 234 172 Z" fill="url(#pRib)"/>`;
@@ -93,7 +93,7 @@ function garment(p, view, color, opt={}){
     }
   }
   const shading=`<path d="${body}" fill="url(#gBody)"/><path d="${body}" fill="url(#gVert)"/>`;
-  return {back, front, shading, det, clip};
+  return {back, front, shading, det, clip, cords};
 }
 function photoOf(p,ci){const code=p.colors[ci][0];return p.photos&&(p.photos[code]||p.photos.default)}
 function cardVisual(p,ci){
@@ -727,6 +727,8 @@ function zoneOverlay(z,light,label){
     <text x="${x}" y="${y-fs*.55}" font-family="Montserrat, sans-serif" font-size="${fs}" font-weight="700" fill="${col}">${label}</text>
   </g>`;
 }
+// cordons de capuche détourés, posés au-dessus du marquage (assets/maquettes/<réf>-<code>-cordons.png)
+const CORDS={'asw007-103':1,'asw007-134':1,'asw002-159':1};
 function renderStage(instant){
   const p=state.p, c=garmentColor(), view=state.view;
   const g=garment(p,view,c);
@@ -746,7 +748,8 @@ function renderStage(instant){
   const svg=$('#stageSvg');
   const mk=mockupOf(p,state.color,view);
   if(mk){
-    svg.innerHTML=`<g class="flip" id="flip"><g filter="url(#fDrop)"><image href="${esc(mk)}" x="0" y="0" width="600" height="720" preserveAspectRatio="xMidYMid meet"/></g>${below}${above}${zone}${CALAGE?calageMarks():''}</g>`;
+    const cordUrl=view==='front'&&CORDS[`${p.sku.toLowerCase()}-${p.colors[state.color][0]}`]?`assets/maquettes/${p.sku.toLowerCase()}-${p.colors[state.color][0]}-cordons.png`:'';
+    svg.innerHTML=`<g class="flip" id="flip"><g filter="url(#fDrop)"><image href="${esc(mk)}" x="0" y="0" width="600" height="720" preserveAspectRatio="xMidYMid meet"/></g>${below}${above}${cordUrl?`<image href="${cordUrl}" x="0" y="0" width="600" height="720" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>`:''}${zone}${CALAGE?calageMarks():''}</g>`;
   } else
   svg.innerHTML=`<defs><clipPath id="gclip">${g.clip}</clipPath></defs>
   <g class="flip" id="flip">
@@ -761,6 +764,7 @@ function renderStage(instant){
     <g pointer-events="none">${g.det}</g>
     ${zone}
     ${above}
+    <g pointer-events="none">${g.cords}</g>
     ${CALAGE?calageMarks():''}
   </g>`;
   const pz=state.marks[state.pl];
