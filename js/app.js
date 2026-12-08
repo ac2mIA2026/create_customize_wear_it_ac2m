@@ -189,7 +189,7 @@ function zoneGeom(p,pl,tech){
   const ov=zonesOf(p)[pl]||{};
   const view=BACK_PL.includes(pl)?'back':'front', hem=long?590:620;
   const top = ov.top!==undefined?ov.top:{pg:214,pd:214,face:hoodie?214:206,dos:hoodie?190:178,col:hoodie?206:190,dd:hoodie?190:178,dg:hoodie?190:178,cap:44}[pl];
-  const cx= ov.cx!==undefined?ov.cx:{pg:374,pd:226,face:300,dos:300,col:300,bas:300,dbas:300,dd:405,dg:195,cap:300}[pl];
+  const cx= ov.cx!==undefined?ov.cx:{pg:374,pd:226,face:300,dos:300,col:300,bas:300,dbas:300,dd:405,dg:195,cap:268}[pl];
   if(ov.bottom!==undefined){const hh=Math.min(h,Math.floor((ov.bottom-(ov.minTop||170))/S));return {cx,cy:ov.bottom-hh*S/2,rot:0,wmm:w,hmm:hh,limited:hh<h,view}}
   if(ov.top!==undefined){const hh=ov.maxH?Math.min(h,Math.floor(ov.maxH/S)):h;return {cx,cy:ov.top+hh*S/2,rot:0,wmm:w,hmm:hh,limited:hh<h,view}}
   // bas devant / bas du dos : posés au-dessus de l'ourlet
@@ -938,7 +938,7 @@ function recapText(){
 }
 /* ---------- photos portées d'un produit (assets/porte/<réf>-<code>-1.jpg, -2, -3) ---------- */
 const GALLERY={
-  ASW007:{'103':{card:'assets/photos/asw007-103.jpg',inset:'assets/photos/asw007-103-b.jpg',list:[1,3,2,4,5,6,7]},'134':{card:'assets/porte/asw007-134-1.jpg',inset:'assets/porte/asw007-134-3.jpg',list:[1,2,3,4,5]}},
+  ASW007:{'103':{card:'assets/photos/asw007-103.jpg',inset:'assets/photos/asw007-103-b.jpg',list:[1,3,8,2,4,5,6,7]},'134':{card:'assets/porte/asw007-134-1.jpg',inset:'assets/porte/asw007-134-3.jpg',list:[1,2,3,4,5]}},
   ASW005:{'149':{card:'assets/photos/asw005-149.jpg',inset:'assets/photos/asw005-149-b.jpg',list:[4,5,1,2,3]}}
 };
 const MOCK_CI={ASW002:'159',ASW010:'134'};
