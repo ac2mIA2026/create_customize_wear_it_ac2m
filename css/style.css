@@ -870,3 +870,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .feas-box p b{color:var(--text)}
 .feas-act{display:flex;flex-direction:column;gap:10px;margin-top:20px}
 .feas-act .btn{width:100%}
+/* photos d'ambiance : traitées en arrière-plan, étalonnées aux couleurs de la marque */
+.uni .u-bg,.o-bg{filter:saturate(.75) brightness(.82) contrast(1.05)}
+.o-pan:hover .o-bg,.o-pan:focus-within .o-bg,.o-acc:not(:hover):not(:focus-within) .o-pan:nth-child(2) .o-bg{filter:saturate(.9) brightness(.9)}
+.o-pan::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(150deg,rgba(120,10,80,.38),rgba(40,10,60,.30) 55%,rgba(10,6,12,.2));mix-blend-mode:multiply;transition:opacity .8s}
+.o-pan:hover::before,.o-pan:focus-within::before{opacity:.55}
+.o-txt,.o-model{z-index:2}
+.uni .u-bg::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(120,10,80,.4),rgba(40,10,60,.35));mix-blend-mode:multiply}
