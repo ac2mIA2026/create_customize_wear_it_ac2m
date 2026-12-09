@@ -1214,18 +1214,19 @@ function initCursor(){
 /* ---------- bandeau éco : feuilles, titre magique, compteurs ---------- */
 /* ---------- lancement : univers, offres, devis ---------- */
 const UNIVERS=[
-  {name:'Signature',img:'signature',c:'#E5097F',desc:'Broderie, écussons, badges et applications textiles.',for:'Pour une finition élégante et durable.',t:['Broderie','Broderie contour','Broderie fil coupé','Broderie point spécial','Broderie quadri','Broderie découpe laser','Écusson brodé'],tryT:'Broderie',sel:'Signature : broderie, écussons'},
-  {name:'Impression',img:'impression',c:'#7FB7FF',desc:'Sérigraphie, transfert, impression numérique et autres procédés adaptés.',for:'Pour les visuels complexes, les logos et les grandes créations graphiques.',t:['Impression textile','Impression directe (DTG)','Transfert numérique','Flex','Flex spécial'],tryT:'Transfert numérique',sel:'Impression'},
-  {name:'Relief & matière',img:'relief',c:'#BED678',desc:'Effets en relief, toucher velours, matières et finitions en volume.',for:'Pour une dimension tactile et différenciante.',t:['Embossage','Embossage avec transfert','Impression haute fréquence','Doming textile','Flocage velours'],tryT:'Embossage',sel:'Relief et matière'},
-  {name:'Création',img:'creation',c:'#FFC56B',desc:'Combinaisons de techniques, superpositions et effets spéciaux.',for:'Pour les marques qui veulent sortir des standards.',t:['Holographique','Pailleté','Strass','Broderie sequins','Techniques combinées'],tryT:'Holographique',sel:'Création : techniques combinées'}
+  {name:'Broderie',img:'broderie',c:'#E5097F',desc:'Le logo est cousu fil à fil dans le textile.',for:'Un rendu premium, en léger relief, qui tient lavage après lavage.',t:['Logos et textes courts','Poitrine, manche, nuque','Variantes : 3D, contour, quadri, écusson brodé'],tryT:'Broderie',sel:'Broderie'},
+  {name:'Sérigraphie',img:'serigraphie',c:'#7FB7FF',desc:'L’encre est déposée à travers un écran, une couleur après l’autre.',for:'Des couleurs franches et couvrantes, avec une excellente tenue.',t:['Aplats et logos en quelques couleurs','Grands formats, face et dos','Séries'],tryT:'Impression textile',sel:'Sérigraphie'},
+  {name:'Impression numérique',img:'dtg',c:'#BED678',desc:'Le visuel est imprimé directement dans les fibres du vêtement (DTG).',for:'Couleurs illimitées, dégradés et photos, avec un toucher doux.',t:['Visuels détaillés et photos','Dégradés','Petites séries'],tryT:'Impression directe (DTG)',sel:'Impression numérique (DTG)'},
+  {name:'Transfert',img:'transfert',c:'#FFC56B',desc:'Le visuel est imprimé sur un film, puis pressé à chaud sur le textile.',for:'Un rendu net et précis, même sur les petits détails.',t:['Logos multicolores','Détails fins','Variantes : flex, flex spécial, transfert 3D'],tryT:'Transfert numérique',sel:'Transfert'},
+  {name:'Flocage velours',img:'flocage',c:'#C9A2FF',desc:'Des fibres floquées sont posées par transfert thermique.',for:'Un léger relief, un toucher velouté et des couleurs mates très profondes.',t:['Logos et typographies','Effet matière haut de gamme','Couleurs unies'],tryT:'Flocage velours',sel:'Flocage velours'}
 ];
 function renderUnivers(){
   const box=$('#univers'); if(!box)return;
-  box.innerHTML=UNIVERS.map((u,i)=>`<article class="uni reveal" style="--u:${u.c};--d:${i*.08}s;--img:url(../assets/ambiance/${u.img}.jpg)" tabindex="0">
+  box.innerHTML=UNIVERS.map((u,i)=>`<article class="uni reveal${u.ready?'':' no-img'}" style="--u:${u.c};--d:${i*.08}s;${u.ready?`--img:url(../assets/ambiance/${u.img}.jpg)`:''}" tabindex="0">
     <div class="u-bg" aria-hidden="true"></div>
     <h3 class="u-title"><span>${u.name}</span></h3>
     <div class="u-side"><p class="u-desc">${u.desc} <b>${u.for}</b></p>
-    <p class="u-list">${u.t.map(x=>esc(x)).join('<i>·</i>')}</p>
+    <p class="u-list"><em>Idéal pour</em> ${u.t.map(x=>esc(x)).join('<i>·</i>')}</p>
     <div class="u-go"><button class="btn small light" type="button" data-try="${u.tryT}" data-burst>Essayer</button><button class="u-link" type="button" data-univers="${u.sel}">Demander conseil</button></div></div></article>`).join('');
   box.addEventListener('pointermove',e=>{const a=e.target.closest('.uni');if(!a)return;const r=a.getBoundingClientRect();a.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');a.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')});
   box.addEventListener('click',e=>{
