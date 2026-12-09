@@ -1292,6 +1292,17 @@ function initBlimp(){
   hero.addEventListener('pointerleave',()=>{['--tx','--ty','--tr'].forEach(v=>svg.style.removeProperty(v))});
 }
 
+function initLook(){
+  const s=document.getElementById('look'); if(!s)return;
+  const figs=[...s.querySelectorAll('[data-depth]')], word=s.querySelector('.look-word');
+  if('IntersectionObserver' in window){new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){s.classList.add('in');o.disconnect()}}),{threshold:.2}).observe(s)} else s.classList.add('in');
+  const b=s.querySelector('[data-try-look]'); b&&b.addEventListener('click',()=>{const p=DATA.products.find(x=>x.sku==='ASW007')||DATA.products[0];openProduct(p.sku,{atelier:true})});
+  if(reduce)return; let tk=0;
+  const upd=()=>{tk=0;const r=s.getBoundingClientRect(),vh=innerHeight;if(r.bottom<0||r.top>vh)return;
+    const p=(r.top+r.height/2-vh/2)/vh; figs.forEach(f=>f.style.transform=`translate3d(0,${(p*+f.dataset.depth).toFixed(1)}px,0)`);
+    if(word)word.style.translate=`${(-p*60).toFixed(1)}px 0`;};
+  addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true}); upd();
+}
 function initEco(){
   const band=$('#eco'); if(!band) return;
   const title=$('#ecoTitle');
@@ -1350,6 +1361,6 @@ function initEco(){
 }
 
 /* ---------- démarrage ---------- */
-renderFilters(); renderGrid(); renderGauge(); renderTiles(); renderUnivers(); initProjet(); initEco(); initBlimp(); setTimeout(()=>DATA.products.forEach(p=>p.colors.forEach((c,ci)=>{autoPhoto(p,ci);autoMock(p,ci,'front')})),400); if($('#loupe'))initLoupe(); initLogo(); initCursor(); threadIntro(); bind(); initMotion(); observeReveal();
+renderFilters(); renderGrid(); renderGauge(); renderTiles(); renderUnivers(); initProjet(); initEco(); initLook(); initBlimp(); setTimeout(()=>DATA.products.forEach(p=>p.colors.forEach((c,ci)=>{autoPhoto(p,ci);autoMock(p,ci,'front')})),400); if($('#loupe'))initLoupe(); initLogo(); initCursor(); threadIntro(); bind(); initMotion(); observeReveal();
 artReady.then(()=>{const h=location.hash; if(h.startsWith('#produit-'))openProduct(h.slice(9))});
 })();
