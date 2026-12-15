@@ -1069,3 +1069,19 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 @media (max-width:760px){.sr-back{left:96%;height:74%}.srm .sr-stage{height:min(118vw,520px)}}
 
 .srm.sr-manual .sr-tabs button[aria-current="true"] i{animation:none;width:100%}
+
+/* v54 : duo plus grand, homme visible à côté */
+.srm .sr-stage{height:min(66vh,680px)}
+.srm .sr-main{height:118%;bottom:-12%;left:38%}
+.srm .sr-back{left:80%;height:104%;bottom:-8%;z-index:-1;
+  filter:brightness(.92) saturate(1) drop-shadow(0 30px 40px rgba(0,0,0,.5));transform:translate(-50%,0) translate(calc(var(--mx)*-14px),0)}
+.srm .sr-back.pre-r,.srm .sr-back.pre-l,.srm .sr-back.pre-fade{opacity:0;transform:translate(-30%,4%) scale(.94)}
+.srm .sr-back.out-l,.srm .sr-back.out-r,.srm .sr-back.fade{opacity:0;transform:translate(-70%,4%) scale(.94)}
+.srm .sr-halo{left:58%;width:96%}
+@media (max-width:1180px){.srm .sr-in{grid-template-columns:1fr 1.3fr}}
+@media (max-width:760px){.srm .sr-in{grid-template-columns:1fr}.srm .sr-main{left:36%;height:112%}.srm .sr-back{left:78%;height:96%}}
+@media (min-width:1181px){.srm .sr-in{grid-template-columns:minmax(300px,.8fr) minmax(420px,1.7fr) minmax(270px,.62fr)}}
+.srm .sr-name{font-size:clamp(50px,5.2vw,96px)}
+.srm .sr-cta{flex-wrap:nowrap}.srm .sr-cta .btn{padding:12px 18px;font-size:14px;white-space:nowrap}
+.srm .sr-p-h b{white-space:nowrap}
+@media (max-height:1000px) and (min-width:761px){.srm .sr-desc{display:none}.srm .sr-tag{margin-bottom:12px}}
