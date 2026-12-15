@@ -953,7 +953,7 @@ const GALLERY={
   ATS003:{'103':{card:'assets/photos/ats003-103.jpg',inset:'assets/photos/ats003-103-b.jpg',list:[1,2,3,4]},'134':{card:'assets/photos/ats003-134.jpg',inset:'assets/photos/ats003-134-b.jpg',list:[1,2,3,4]},'143':{card:'assets/photos/ats003-143.jpg',inset:'assets/photos/ats003-143-b.jpg',list:[1,2,3,4]},'149':{card:'assets/photos/ats003-149.jpg',inset:'assets/photos/ats003-149-b.jpg',list:[1,2,3,4]},'115':{card:'assets/photos/ats003-115.jpg',inset:'assets/photos/ats003-115-b.jpg',list:[1,2,3,4]},'111':{card:'assets/photos/ats003-111.jpg',inset:'assets/photos/ats003-111-b.jpg',list:[1,2,3,4]},'163':{card:'assets/photos/ats003-163.jpg',inset:'assets/photos/ats003-163-b.jpg',list:[1,2,3,4]},'116':{card:'assets/photos/ats003-116.jpg',inset:'assets/photos/ats003-116-b.jpg',list:[1,2,3,4]},'106':{card:'assets/photos/ats003-106.jpg',inset:'assets/photos/ats003-106-b.jpg',list:[1,2,3,4]}},
   ATS004:{'103':{card:'assets/photos/ats004-103.jpg',inset:'assets/photos/ats004-103-b.jpg',list:[1,2,3,4]},'143':{card:'assets/photos/ats004-143.jpg',inset:'assets/photos/ats004-143-b.jpg',list:[1,2,3,4]},'111':{card:'assets/photos/ats004-111.jpg',inset:'assets/photos/ats004-111-b.jpg',list:[1,2,3,4]},'163':{card:'assets/photos/ats004-163.jpg',inset:'assets/photos/ats004-163-b.jpg',list:[1,2,3,4]},'116':{card:'assets/photos/ats004-116.jpg',inset:'assets/photos/ats004-116-b.jpg',list:[1,2,3,4]},'106':{card:'assets/photos/ats004-106.jpg',inset:'assets/photos/ats004-106-b.jpg',list:[1,2,3,4]}},
   ASW007:{'103':{card:'assets/photos/asw007-103.jpg',inset:'assets/photos/asw007-103-b.jpg',list:[2,1,3,8,4,5,6,7]},'163':{card:'assets/photos/asw007-163.jpg',inset:'assets/photos/asw007-163-b.jpg',list:[1,2,3,4]},'134':{card:'assets/photos/asw007-134.jpg',inset:'assets/photos/asw007-134-b.jpg',list:[1,2,3,4]},'111':{card:'assets/photos/asw007-111.jpg',inset:'assets/photos/asw007-111-b.jpg',list:[1,2,3,4]},'115':{card:'assets/photos/asw007-115.jpg',inset:'assets/photos/asw007-115-b.jpg',list:[1,2,3,4]},'116':{card:'assets/photos/asw007-116.jpg',inset:'assets/photos/asw007-116-b.jpg',list:[1,2,3,4]},'149':{card:'assets/photos/asw007-149.jpg',inset:'assets/photos/asw007-149-b.jpg',list:[1,2,3,4]},'153':{card:'assets/photos/asw007-153.jpg',inset:'assets/photos/asw007-153-b.jpg',list:[1,2,3,4]},'143':{card:'assets/photos/asw007-143.jpg',inset:'assets/photos/asw007-143-b.jpg',list:[1,2,3,4]}},
-  ASW010:{'103':{card:'assets/photos/asw010-103.jpg',inset:'assets/photos/asw010-103-b.jpg',list:[1,2,3,4]},'134':{card:'assets/photos/asw010-134.jpg',inset:'assets/photos/asw010-134-b.jpg',list:[1,2,3,4,5,6,7,8,9]},'143':{card:'assets/photos/asw010-143.jpg',inset:'assets/photos/asw010-143-b.jpg',list:[1,2,3,4]},'115':{card:'assets/photos/asw010-115.jpg',inset:'assets/photos/asw010-115-b.jpg',list:[1,2,3,4]},'111':{card:'assets/photos/asw010-111.jpg',inset:'assets/photos/asw010-111-b.jpg',list:[1,2,3,4]},'153':{card:'assets/photos/asw010-153.jpg',inset:'assets/photos/asw010-153-b.jpg',list:[1,2,3,4]},'116':{card:'assets/photos/asw010-116.jpg',inset:'assets/photos/asw010-116-b.jpg',list:[1,2,3,4]}},
+  ASW010:{'103':{card:'assets/photos/asw010-103.jpg',inset:'assets/photos/asw010-103-b.jpg',list:[1,2,3,4]},'134':{card:'assets/photos/asw010-134.jpg',inset:'assets/photos/asw010-134-b.jpg',list:[2,3,4,5,6,7,8,9]},'143':{card:'assets/photos/asw010-143.jpg',inset:'assets/photos/asw010-143-b.jpg',list:[1,2,3,4]},'115':{card:'assets/photos/asw010-115.jpg',inset:'assets/photos/asw010-115-b.jpg',list:[1,2,3,4]},'111':{card:'assets/photos/asw010-111.jpg',inset:'assets/photos/asw010-111-b.jpg',list:[1,2,3,4]},'153':{card:'assets/photos/asw010-153.jpg',inset:'assets/photos/asw010-153-b.jpg',list:[1,2,3,4]},'116':{card:'assets/photos/asw010-116.jpg',inset:'assets/photos/asw010-116-b.jpg',list:[1,2,3,4]}},
   ASW006:{'134':{card:'assets/photos/asw006-134.jpg',inset:'assets/photos/asw006-134-b.jpg',list:[1,2,3,4]},'103':{card:'assets/photos/asw006-103.jpg',inset:'assets/photos/asw006-103-b.jpg',list:[1,2,3,4]},'143':{card:'assets/photos/asw006-143.jpg',inset:'assets/photos/asw006-143-b.jpg',list:[1,2,3,4]},'149':{card:'assets/photos/asw006-149.jpg',inset:'assets/photos/asw006-149-b.jpg',list:[1,2,3]},'115':{card:'assets/photos/asw006-115.jpg',inset:'assets/photos/asw006-115-b.jpg',list:[1,2,3,4,5]},'111':{card:'assets/photos/asw006-111.jpg',inset:'assets/photos/asw006-111-b.jpg',list:[1,2,3,4]},'163':{card:'assets/photos/asw006-163.jpg',inset:'assets/photos/asw006-163-b.jpg',list:[1,2,3,4]},'153':{card:'assets/photos/asw006-153.jpg',inset:'assets/photos/asw006-153-b.jpg',list:[1,2,3,4]},'116':{card:'assets/photos/asw006-116.jpg',inset:'assets/photos/asw006-116-b.jpg',list:[1,2,3,4]}},
   ASW005:{'149':{card:'assets/photos/asw005-149.jpg',inset:'assets/photos/asw005-149-b.jpg',list:[1,2,3,4,5]},'103':{card:'assets/photos/asw005-103.jpg',inset:'assets/photos/asw005-103-b.jpg',list:[1,2,3,4,5,6]},'134':{card:'assets/photos/asw005-134.jpg',inset:'assets/photos/asw005-134-b.jpg',list:[1,2,3,4,5]},'115':{card:'assets/photos/asw005-115.jpg',inset:'assets/photos/asw005-115-b.jpg',list:[1,2,3,4,5]},'163':{card:'assets/photos/asw005-163.jpg',inset:'assets/photos/asw005-163-b.jpg',list:[1,2,3,4,5]},'116':{card:'assets/photos/asw005-116.jpg',inset:'assets/photos/asw005-116-b.jpg',list:[1,2,3,4,5]}}
 };
@@ -1310,8 +1310,8 @@ function initShowroom(){
   const S=document.getElementById('showroom'); if(!S)return;
   const L='assets/look/';
   const DEF=[
-    {sku:'ASW007',ci:'103',main:L+'sr-tulum-f.webp',back:L+'sr-tulum-d.webp'},
-    {sku:'ASW010',ci:'134',main:L+'sr-eri-f.webp',back:L+'sr-eri-d.webp'},
+    {sku:'ASW007',ci:'103',main:L+'sr-tulum-f.webp',back:L+'sr-tulum-d.webp',vars:{'134':{main:L+'sr-tulum-f-134.webp',back:L+'sr-eri-d.webp'},'143':{main:L+'sr-tulum-f-143.webp',back:L+'sr-homme-d-143.webp'},'149':{main:L+'sr-tulum-f-149.webp',back:L+'sr-homme-d-149.webp'},'115':{main:L+'sr-tulum-f-115.webp',back:L+'sr-homme-d-115.webp'},'111':{main:L+'sr-tulum-f-111.webp',back:L+'sr-homme-d-111.webp'},'163':{main:L+'sr-tulum-f-163.webp',back:L+'sr-homme-d-163.webp'},'153':{main:L+'sr-tulum-f-153.webp',back:L+'sr-homme-d-153.webp'},'116':{main:L+'sr-tulum-f-116.webp',back:L+'sr-homme-d-116.webp'}}},
+    {sku:'ASW010',ci:'134',main:L+'sr-eri-f.webp',back:L+'sr-eri-d.webp',vars:{'103':{main:L+'sr-eri-f-103.webp',back:L+'sr-tulum-d.webp'},'143':{main:L+'sr-eri-f-143.webp',back:L+'sr-homme-d-143.webp'},'115':{main:L+'sr-eri-f-115.webp',back:L+'sr-homme-d-115.webp'},'111':{main:L+'sr-eri-f-111.webp',back:L+'sr-homme-d-111.webp'},'153':{main:L+'sr-eri-f-153.webp',back:L+'sr-homme-d-153.webp'},'116':{main:L+'sr-eri-f-116.webp',back:L+'sr-homme-d-116.webp'}}},
     {name:'Blanc',sub:'Sweat à capuche · Lookbook',hex:'#f2f0ee',main:L+'look-blanc.webp',tag:'Logo brodé côté cœur',desc:'Une broderie magenta nette et lumineuse sur un molleton blanc.',chips:['Broderie','Poitrine côté cœur','Molleton']},
     {name:'Camel',sub:'Sweat à capuche · Lookbook',hex:'#b08a5e',main:L+'look-beige.webp',tag:'Logo brodé côté cœur',desc:'Le magenta de votre logo ressort sur un camel chaud.',chips:['Broderie','Poitrine côté cœur','Molleton']}
   ];
@@ -1322,7 +1322,7 @@ function initShowroom(){
     const cols=p.colors.map((c,i)=>({ci:c[0],name:c[1],hex:c[2],i}));
     return Object.assign({p,cols,cur:Math.max(0,cols.findIndex(c=>c.ci===d.ci)),name:p.model,sub:p.sub},d)}).filter(Boolean);
   const q=s=>S.querySelector(s), bgs=[...S.querySelectorAll('.sr-bg')], word=q('.sr-word'), prod=q('.sr-prod'), flo=q('.sr-float');
-  let idx=0, front=0, tech='Broderie', pl='pg', timer=null, busy=false;
+  let idx=0, front=0, tech='Broderie', pl='pg', timer=null, busy=false, touched=false;
   const hx=h=>{h=h.replace('#','');return[0,2,4].map(i=>parseInt(h.substr(i,2),16))};
   const toHex=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
   const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
@@ -1373,10 +1373,12 @@ function initShowroom(){
   }
   function fig(src,cls,dir){const im=new Image();im.src=src;im.alt='';im.decoding='async';im.className=cls+' '+(dir>0?'pre-r':dir<0?'pre-l':'pre-fade');prod.appendChild(im);
     const go=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>im.classList.remove('pre-fade','pre-r','pre-l')));im.complete?go():im.onload=go;return im}
-  function setProd(dir){const s=slides[idx];
+  const imgOf=s=>{const ci=s.cols?s.cols[s.cur].ci:null,v=(s.vars&&ci&&s.vars[ci])||{};return{main:v.main||s.main,back:v.back!==undefined?v.back:s.back}};
+  let shown={};
+  function setProd(dir){const s=slides[idx],I=imgOf(s);shown=I;
     [...prod.children].forEach(o=>{o.classList.add(dir>0?'out-l':dir<0?'out-r':'fade');setTimeout(()=>o.remove(),800)});
-    if(s.back)fig(s.back,'sr-im sr-back',dir);
-    const m=fig(s.main,'sr-im sr-main',dir); m.alt=s.p?`${s.name} porté, coloris ${s.cols[s.cur].name}`:`Sweat à capuche ${s.name.toLowerCase()} porté, logo brodé`;
+    if(I.back)fig(I.back,'sr-im sr-back',dir);
+    const m=fig(I.main,'sr-im sr-main',dir); m.alt=s.p?`${s.name} porté, coloris ${s.cols[s.cur].name}`:`Sweat à capuche ${s.name.toLowerCase()} porté, logo brodé`;
   }
   function text(){const s=slides[idx],p=s.p;
     q('.sr-num').textContent=String(idx+1).padStart(2,'0'); q('.sr-sub').textContent=s.sub;
@@ -1397,14 +1399,17 @@ function initShowroom(){
     paintBg(t,dir>0?100:dir<0?0:62,55,dir===null);
     setProd(dir||0); dots(); opts(); text(); floaters(t); restart();
   }
-  function recolor(origin){const t=tone(hexOf(slides[idx]));paintBg(t,origin[0],origin[1],false);
+  function recolor(origin){const s=slides[idx],t=tone(hexOf(s));paintBg(t,origin[0],origin[1],false);
+    const I=imgOf(s); if(I.main!==shown.main||I.back!==shown.back)setProd(0);
     flo.querySelectorAll('.sr-fl').forEach((el,k)=>{if(k%2)el.innerHTML=U(LAYOUT[k][2](t.glow))});dots()}
   function restart(){clearTimeout(timer);const bar=q('.sr-tabs [aria-current="true"] i');
     if(bar){bar.style.animation='none';void bar.offsetWidth;bar.style.animation=''}
-    if(reduce||S.matches(':hover'))return;
+    S.classList.toggle('sr-manual',touched);
+    if(reduce||touched||S.matches(':hover'))return;
     timer=setTimeout(()=>show(idx+1,1),7000)}
   q('.sr-tabs').innerHTML=slides.map((s,i)=>`<li><button type="button" data-i="${i}"><span>${String(i+1).padStart(2,'0')}</span>${esc(s.name)}<i></i></button></li>`).join('');
   S.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!S.contains(b))return;
+    touched=true;clearTimeout(timer);
     if(b.closest('.sr-tabs')){const i=+b.dataset.i;if(i!==idx)show(i,i>idx?1:-1)}
     else if(b.hasAttribute('data-sr-next'))show(idx+1,1);
     else if(b.hasAttribute('data-sr-prev'))show(idx-1,-1);
@@ -1418,12 +1423,12 @@ function initShowroom(){
   });
   S.addEventListener('mouseenter',()=>clearTimeout(timer)); S.addEventListener('mouseleave',restart);
   let x0=null,y0=0; S.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,.sr-panel'))return;x0=e.clientX;y0=e.clientY});
-  S.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))show(idx+(dx<0?1:-1),dx<0?1:-1)});
+  S.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){touched=true;clearTimeout(timer)}if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))show(idx+(dx<0?1:-1),dx<0?1:-1)});
   S.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(idx+1,1);else if(e.key==='ArrowLeft')show(idx-1,-1)});
   if(!reduce){let tk=0;S.addEventListener('pointermove',e=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const R=S.getBoundingClientRect();
     S.style.setProperty('--mx',((e.clientX-R.left)/R.width-.5).toFixed(3));S.style.setProperty('--my',((e.clientY-R.top)/R.height-.5).toFixed(3))})})}
   if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)restart();else clearTimeout(timer)}),{threshold:.3}).observe(S);
-  slides.forEach(s=>{[s.main,s.back].filter(Boolean).forEach(u=>{const x=new Image();x.src=u})});
+  slides.forEach(s=>{[s.main,s.back,...Object.values(s.vars||{}).flatMap(v=>[v.main,v.back])].filter(Boolean).forEach(u=>{const x=new Image();x.src=u})});
   show(0,null);
 }
 function initLook(){

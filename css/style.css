@@ -1067,3 +1067,5 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .sr-shadow{display:none}
 .sr-p-g[hidden]{display:none}
 @media (max-width:760px){.sr-back{left:96%;height:74%}.srm .sr-stage{height:min(118vw,520px)}}
+
+.srm.sr-manual .sr-tabs button[aria-current="true"] i{animation:none;width:100%}
