@@ -1096,3 +1096,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
   .srm .sr-h1{margin-bottom:10px}.srm .sr-chips{margin-bottom:10px}.srm .sr-price{margin-bottom:12px}.srm .sr-nav{padding-bottom:12px}}
 @media (min-width:761px) and (max-height:820px){.srm .sr-chips{display:none}.srm .sr-stage{height:min(54vh,560px)}}
 @media (min-width:761px){.srm .sr-chips li:nth-child(n+2):not(:last-child){display:none}}
+
+/* v57 : capuche Ericeira fondue en haut */
+.srm .sr-im.topfade{-webkit-mask-image:linear-gradient(transparent 0,#000 11%,#000 78%,transparent 99%);mask-image:linear-gradient(transparent 0,#000 11%,#000 78%,transparent 99%)}
+.srm .sr-p-tech[hidden]{display:none}
