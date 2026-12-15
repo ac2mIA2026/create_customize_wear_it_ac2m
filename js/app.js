@@ -1361,8 +1361,8 @@ function initShowroom(){
     const s=slides[idx],p=s.p; pl=s.pl||'pg';
     const pz=p&&((p.placements&&p.placements[pl])||DATA.placements[pl]); const names=pz?new Set(pz.techs.map(t=>t[0])):null;
     const okT=TECHS.filter(x=>(!x[2]||(s.tv&&s.tv[x[2]]&&Object.keys(s.tv[x[2]]).length))&&(!names||names.has(x[0])));
-    if(!okT.find(x=>x[0]===tech))tech=okT[0]?okT[0][0]:''; q('.sr-p-tech').hidden=!okT.length;
-    q('[data-k="tech"]').innerHTML=okT.map(([k,l])=>`<button type="button" role="radio" aria-checked="${k===tech}" data-v="${esc(k)}">${l}</button>`).join('');
+    if(!okT.find(x=>x[0]===tech))tech=okT[0]?okT[0][0]:''; const tg=q('.sr-p-tech'); if(tg)tg.hidden=!okT.length;
+    if(q('[data-k="tech"]'))q('[data-k="tech"]').innerHTML=okT.map(([k,l])=>`<button type="button" role="radio" aria-checked="${k===tech}" data-v="${esc(k)}">${l}</button>`).join('');
     q('[data-sr-go]').innerHTML=p?'<span>Voir le rendu dans <b>AC2MAKE</b></span><i>→</i>':'<span>Choisir mon <b>modèle</b></span><i>→</i>';
   }
   function dots(){const s=slides[idx],g=q('.sr-dots').closest('.sr-p-g');
