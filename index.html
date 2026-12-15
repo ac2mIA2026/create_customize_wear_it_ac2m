@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=43">
+<link rel="stylesheet" href="css/style.css?v=47">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -211,7 +211,7 @@
 </header>
 
 <main id="top">
-  <div class="hero">
+  <div class="hero compact">
     <svg class="thread" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path id="threadPath" d="M-20 170 C 240 170 330 40 560 70 C 760 96 700 200 900 180 C 1040 166 1080 90 1200 80"/></svg>
     <div class="blimp-lane">
       <span class="blimp-sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -241,7 +241,7 @@
                 <path d="M0 112 H660" stroke="#000" stroke-opacity=".08" stroke-width="1"/>
                 <g stroke="#000" stroke-opacity=".07" stroke-width="1.2" fill="none"><path d="M120 34 V194"/><path d="M220 30 V194"/><path d="M420 30 V194"/><path d="M515 40 V190"/></g>
                 <!-- marquage -->
-                <image href="assets/logo-ac2m-blanc.png?v=43" x="74" y="60" width="184" height="91"/>
+                <image href="assets/logo-ac2m-blanc.png?v=47" x="74" y="60" width="184" height="91"/>
                 <path d="M284 64 V146" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
                 <text x="306" y="86" class="bl-t1">LANCE SA MARQUE</text>
                 <text x="303" y="138" class="bl-t2">TEXTILE</text>
@@ -307,10 +307,47 @@
     </div>
   </div>
 
+  <section class="srm" id="showroom" aria-roledescription="carrousel" aria-label="Showroom : nos sweats en vraies photos">
+    <div class="sr-bgs" aria-hidden="true"><div class="sr-bg"></div><div class="sr-bg"></div><div class="sr-grain"></div></div>
+    <div class="sr-word display" aria-hidden="true"></div>
+    <div class="sr-float" aria-hidden="true"></div>
+    <div class="sr-in wrap">
+      <div class="sr-copy" aria-live="polite">
+        <h1 class="sr-h1">Create, customize, <em>wear it.</em></h1>
+        <p class="sr-kick"><span class="sr-num">01</span><i></i><span class="sr-sub"></span></p>
+        <h2 class="sr-name display"></h2>
+        <p class="sr-tag"></p>
+        <p class="sr-desc"></p>
+        <ul class="sr-chips"></ul>
+        <p class="sr-price"><small>Tarif</small> sur devis</p>
+        <div class="sr-cta"><button class="btn solid" type="button" data-sr-fiche data-burst>Voir le modèle</button><a class="btn" href="#projet" data-burst>Parlons de votre projet</a></div>
+      </div>
+      <div class="sr-stage">
+        <div class="sr-halo"></div>
+        <div class="sr-prod"></div>
+        <div class="sr-shadow"></div>
+      </div>
+      <aside class="sr-panel" aria-label="Faites-le vôtre">
+        <p class="sr-p-h"><b>Faites-le vôtre</b><span class="sr-p-model"></span></p>
+        <div class="sr-p-g"><p class="sr-p-l">Coloris <span class="sr-p-cn"></span></p><div class="sr-dots" role="radiogroup" aria-label="Coloris"></div></div>
+        <div class="sr-p-g"><p class="sr-p-l">Technique</p><div class="sr-opts" data-k="tech" role="radiogroup" aria-label="Technique"></div></div>
+        <div class="sr-p-g"><p class="sr-p-l">Emplacement</p><div class="sr-opts" data-k="pl" role="radiogroup" aria-label="Emplacement"></div></div>
+        <button class="sr-go" type="button" data-sr-go data-burst><span>Voir le rendu dans <b>AC2MAKE</b></span><i>→</i></button>
+        <p class="sr-p-note">Placez votre logo et voyez le résultat en direct.</p>
+      </aside>
+    </div>
+    <div class="sr-nav wrap">
+      <button class="sr-arrow" type="button" data-sr-prev aria-label="Modèle précédent">←</button>
+      <ol class="sr-tabs"></ol>
+      <button class="sr-arrow" type="button" data-sr-next aria-label="Modèle suivant">→</button>
+      <span class="sr-hint">Glissez <i>↔</i></span>
+    </div>
+  </section>
+
   <div class="ticker" aria-label="Le textile devient votre signature, 40 techniques de personnalisation, coton bio et fibres recyclées">
     <div class="track" aria-hidden="true">
-      <span>Le textile devient votre signature</span><i></i><span>40 techniques de personnalisation</span><i></i><span>Coton bio et fibres recyclées</span><i></i><span>Broderie, impression, relief, création</span><i></i>
-      <span>Le textile devient votre signature</span><i></i><span>40 techniques de personnalisation</span><i></i><span>Coton bio et fibres recyclées</span><i></i><span>Broderie, impression, relief, création</span><i></i>
+      <span>Le textile devient votre signature</span><i></i><span>40 techniques de personnalisation</span><i></i><span>Coton bio et fibres recyclées</span><i></i><span>Broderie, sérigraphie, transfert, flocage</span><i></i>
+      <span>Le textile devient votre signature</span><i></i><span>40 techniques de personnalisation</span><i></i><span>Coton bio et fibres recyclées</span><i></i><span>Broderie, sérigraphie, transfert, flocage</span><i></i>
     </div>
   </div>
 
@@ -539,8 +576,8 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="sr" tabindex="-1" aria-hidden="true">
-<script src="js/data.js?v=43"></script>
-<script src="js/broderie.js?v=43"></script>
-<script src="js/app.js?v=43"></script>
+<script src="js/data.js?v=47"></script>
+<script src="js/broderie.js?v=47"></script>
+<script src="js/app.js?v=47"></script>
 </body>
 </html>

@@ -582,7 +582,8 @@ function openProduct(sku,opts={}){
   const p=DATA.products.find(x=>x.sku===sku); if(!p)return;
   state.p=p; state.color=opts.color!=null?opts.color:(p._photoCi!=null?p._photoCi:0); state.marks={}; state.view='front'; state.pl='face'; state.qty={}; state.showAll=false;
   state.justApplied=null;
-  if(opts.tech){const list=techList('face');const t=list.find(x=>x[0]===opts.tech&&x[2]!=='XL')||list.find(x=>x[0]===opts.tech);if(t){state.marks.face=newMark('face',p);state.marks.face.tech=t;state.justApplied='face';if(!ESSENTIAL.includes(t[0]))state.showAll=true}}
+  const P0=(opts.pl&&placesFor(p).includes(opts.pl))?opts.pl:'face'; if(P0!=='face'){state.pl=P0;if(BACK_PL.includes(P0))state.view='back'}
+  if(opts.tech){const list=techList(P0);const t=list.find(x=>x[0]===opts.tech&&x[2]!=='XL')||list.find(x=>x[0]===opts.tech);if(t){state.marks[P0]=newMark(P0,p);state.marks[P0].tech=t;state.justApplied=P0;if(!ESSENTIAL.includes(t[0]))state.showAll=true}}
   $('#pvCrumb').textContent=p.model;
   state.direct=!!(opts.tech||opts.atelier);
   const pv=$('#pv'); pv.classList.toggle('fiche-mode',!state.direct);
@@ -754,7 +755,7 @@ function zoneOverlay(z,light,label){
   </g>`;
 }
 // cordons de capuche détourés, posés au-dessus du marquage (assets/maquettes/<réf>-<code>-cordons.png)
-const CORDS={'asw007-103':1,'asw002-159':1};
+const CORDS={'asw007-103':1,'asw001-103':1,'asw001-129':1,'asw001-134':1,'asw001-164':1,'asw001-119':1,'asw001-123':1,'asw001-159':1,'asw001-131':1,'asw001-102':1,'asw002-103':1,'asw002-129':1,'asw002-134':1,'asw002-164':1,'asw002-119':1,'asw002-123':1,'asw002-159':1,'asw002-131':1,'asw002-102':1,'asw007-163':1,'asw007-134':1,'asw007-111':1,'asw007-115':1,'asw007-116':1,'asw007-149':1,'asw007-153':1,'asw007-143':1};
 function renderStage(instant){
   const p=state.p, c=garmentColor(), view=state.view;
   const g=garment(p,view,c);
@@ -939,7 +940,19 @@ function recapText(){
 }
 /* ---------- photos portées d'un produit (assets/porte/<réf>-<code>-1.jpg, -2, -3) ---------- */
 const GALLERY={
-  ASW007:{'103':{card:'assets/photos/asw007-103.jpg',inset:'assets/photos/asw007-103-b.jpg',list:[2,1,3,8,4,5,6,7]}},
+  ATS005:{'103':{card:'assets/photos/ats005-103.jpg',inset:'assets/photos/ats005-103-b.jpg',list:[1,2,3,4,5]},'174':{card:'assets/photos/ats005-174.jpg',inset:'assets/photos/ats005-174-b.jpg',list:[1,2,3,4,5]},'129':{card:'assets/photos/ats005-129.jpg',inset:'assets/photos/ats005-129-b.jpg',list:[1,2,3,4,5]},'134':{card:'assets/photos/ats005-134.jpg',inset:'assets/photos/ats005-134-b.jpg',list:[1,2,3,4,5]},'113':{card:'assets/photos/ats005-113.jpg',inset:'assets/photos/ats005-113-b.jpg',list:[1,2,3,4,5]},'125':{card:'assets/photos/ats005-125.jpg',inset:'assets/photos/ats005-125-b.jpg',list:[1,2,3,4,5]},'141':{card:'assets/photos/ats005-141.jpg',inset:'assets/photos/ats005-141-b.jpg',list:[1,2,3,4,5]},'142':{card:'assets/photos/ats005-142.jpg',inset:'assets/photos/ats005-142-b.jpg',list:[1,2,3,4,5]},'128':{card:'assets/photos/ats005-128.jpg',inset:'assets/photos/ats005-128-b.jpg',list:[1,2,3,4,5]},'108':{card:'assets/photos/ats005-108.jpg',inset:'assets/photos/ats005-108-b.jpg',list:[1,2,3,4,5]},'106':{card:'assets/photos/ats005-106.jpg',inset:'assets/photos/ats005-106-b.jpg',list:[1,2,3,4,5]}},
+  ASW008:{'103':{card:'assets/photos/asw008-103.jpg',inset:'assets/photos/asw008-103-b.jpg',list:[1,2,3,4,5]},'174':{card:'assets/photos/asw008-174.jpg',inset:'assets/photos/asw008-174-b.jpg',list:[1,2,3,4,5]},'129':{card:'assets/photos/asw008-129.jpg',inset:'assets/photos/asw008-129-b.jpg',list:[1,2,3,4,5]},'134':{card:'assets/photos/asw008-134.jpg',inset:'assets/photos/asw008-134-b.jpg',list:[1,2,3,4,5]},'113':{card:'assets/photos/asw008-113.jpg',inset:'assets/photos/asw008-113-b.jpg',list:[1,2,3,4,5]},'125':{card:'assets/photos/asw008-125.jpg',inset:'assets/photos/asw008-125-b.jpg',list:[1,2,3,4,5]},'141':{card:'assets/photos/asw008-141.jpg',inset:'assets/photos/asw008-141-b.jpg',list:[1,2,3,4,5]},'142':{card:'assets/photos/asw008-142.jpg',inset:'assets/photos/asw008-142-b.jpg',list:[1,2,3,4,5]},'128':{card:'assets/photos/asw008-128.jpg',inset:'assets/photos/asw008-128-b.jpg',list:[1,2,3,4,5]},'108':{card:'assets/photos/asw008-108.jpg',inset:'assets/photos/asw008-108-b.jpg',list:[1,2,3,4,5]}},
+  ASW001:{'103':{card:'assets/photos/asw001-103.jpg',inset:'assets/photos/asw001-103-b.jpg',list:[1,2,3,4]},'129':{card:'assets/photos/asw001-129.jpg',inset:'assets/photos/asw001-129-b.jpg',list:[1,2,3,4]},'134':{card:'assets/photos/asw001-134.jpg',inset:'assets/photos/asw001-134-b.jpg',list:[1,2,3,4]},'164':{card:'assets/photos/asw001-164.jpg',inset:'assets/photos/asw001-164-b.jpg',list:[1,2,3,4]},'119':{card:'assets/photos/asw001-119.jpg',inset:'assets/photos/asw001-119-b.jpg',list:[1,2,3,4]},'123':{card:'assets/photos/asw001-123.jpg',inset:'assets/photos/asw001-123-b.jpg',list:[1,2,3,4]},'159':{card:'assets/photos/asw001-159.jpg',inset:'assets/photos/asw001-159-b.jpg',list:[1,2,3,4]},'131':{card:'assets/photos/asw001-131.jpg',inset:'assets/photos/asw001-131-b.jpg',list:[1,2,3,4]},'102':{card:'assets/photos/asw001-102.jpg',inset:'assets/photos/asw001-102-b.jpg',list:[1,2,3,4]}},
+  ASW002:{'103':{card:'assets/photos/asw002-103.jpg',inset:'assets/photos/asw002-103-b.jpg',list:[1,2,3,4]},'129':{card:'assets/photos/asw002-129.jpg',inset:'assets/photos/asw002-129-b.jpg',list:[1,2,3,4]},'134':{card:'assets/photos/asw002-134.jpg',inset:'assets/photos/asw002-134-b.jpg',list:[1,2,3,4]},'164':{card:'assets/photos/asw002-164.jpg',inset:'assets/photos/asw002-164-b.jpg',list:[1,2,3,4]},'119':{card:'assets/photos/asw002-119.jpg',inset:'assets/photos/asw002-119-b.jpg',list:[1,2,3,4]},'123':{card:'assets/photos/asw002-123.jpg',inset:'assets/photos/asw002-123-b.jpg',list:[1,2,3,4]},'159':{card:'assets/photos/asw002-159.jpg',inset:'assets/photos/asw002-159-b.jpg',list:[1,2,3,4]},'131':{card:'assets/photos/asw002-131.jpg',inset:'assets/photos/asw002-131-b.jpg',list:[1,2,3,4]},'102':{card:'assets/photos/asw002-102.jpg',inset:'assets/photos/asw002-102-b.jpg',list:[1,2,3,4]}},
+  ASW003:{'103':{card:'assets/photos/asw003-103.jpg',inset:'assets/photos/asw003-103-b.jpg',list:[1,2,3,4,5]},'129':{card:'assets/photos/asw003-129.jpg',inset:'assets/photos/asw003-129-b.jpg',list:[1,2,3,4,5]},'134':{card:'assets/photos/asw003-134.jpg',inset:'assets/photos/asw003-134-b.jpg',list:[1,2,3,4,5]},'164':{card:'assets/photos/asw003-164.jpg',inset:'assets/photos/asw003-164-b.jpg',list:[1,2,3,4,5]},'119':{card:'assets/photos/asw003-119.jpg',inset:'assets/photos/asw003-119-b.jpg',list:[1,2,3,4,5]},'123':{card:'assets/photos/asw003-123.jpg',inset:'assets/photos/asw003-123-b.jpg',list:[1,2,3,4,5]},'159':{card:'assets/photos/asw003-159.jpg',inset:'assets/photos/asw003-159-b.jpg',list:[1,2,3,4,5]},'131':{card:'assets/photos/asw003-131.jpg',inset:'assets/photos/asw003-131-b.jpg',list:[1,2,3,4,5]},'102':{card:'assets/photos/asw003-102.jpg',inset:'assets/photos/asw003-102-b.jpg',list:[1,2,3,4,5]}},
+  ASW004:{'103':{card:'assets/photos/asw004-103.jpg',inset:'assets/photos/asw004-103-b.jpg',list:[1,2,3,4,5]},'129':{card:'assets/photos/asw004-129.jpg',inset:'assets/photos/asw004-129-b.jpg',list:[1,2,3,4,5]},'134':{card:'assets/photos/asw004-134.jpg',inset:'assets/photos/asw004-134-b.jpg',list:[1,2,3,4,5]},'164':{card:'assets/photos/asw004-164.jpg',inset:'assets/photos/asw004-164-b.jpg',list:[1,2,3,4,5]},'119':{card:'assets/photos/asw004-119.jpg',inset:'assets/photos/asw004-119-b.jpg',list:[1,2,3,4,5]},'123':{card:'assets/photos/asw004-123.jpg',inset:'assets/photos/asw004-123-b.jpg',list:[1,2,3,4,5]},'159':{card:'assets/photos/asw004-159.jpg',inset:'assets/photos/asw004-159-b.jpg',list:[1,2,3,4,5]},'131':{card:'assets/photos/asw004-131.jpg',inset:'assets/photos/asw004-131-b.jpg',list:[1,2,3,4,5]},'102':{card:'assets/photos/asw004-102.jpg',inset:'assets/photos/asw004-102-b.jpg',list:[1,2,3,4,5]}},
+  ASW009:{'103':{card:'assets/photos/asw009-103.jpg',inset:'assets/photos/asw009-103-b.jpg',list:[1,2,3,4,5]},'134':{card:'assets/photos/asw009-134.jpg',inset:'assets/photos/asw009-134-b.jpg',list:[1,2,3,4,5]},'143':{card:'assets/photos/asw009-143.jpg',inset:'assets/photos/asw009-143-b.jpg',list:[1,2,3,4,5]},'115':{card:'assets/photos/asw009-115.jpg',inset:'assets/photos/asw009-115-b.jpg',list:[1,2,3,4,5]},'111':{card:'assets/photos/asw009-111.jpg',inset:'assets/photos/asw009-111-b.jpg',list:[1,2,3,4,5]},'153':{card:'assets/photos/asw009-153.jpg',inset:'assets/photos/asw009-153-b.jpg',list:[1,2,3,4,5]},'116':{card:'assets/photos/asw009-116.jpg',inset:'assets/photos/asw009-116-b.jpg',list:[1,2,3,4,5]}},
+  ATS006:{'103':{card:'assets/photos/ats006-103.jpg',inset:'assets/photos/ats006-103-b.jpg',list:[1,2,3,4]},'134':{card:'assets/photos/ats006-134.jpg',inset:'assets/photos/ats006-134-b.jpg',list:[1,2,3,4]},'143':{card:'assets/photos/ats006-143.jpg',inset:'assets/photos/ats006-143-b.jpg',list:[1,2,3,4]},'149':{card:'assets/photos/ats006-149.jpg',inset:'assets/photos/ats006-149-b.jpg',list:[1,2,3,4]},'115':{card:'assets/photos/ats006-115.jpg',inset:'assets/photos/ats006-115-b.jpg',list:[1,2,3,4]},'111':{card:'assets/photos/ats006-111.jpg',inset:'assets/photos/ats006-111-b.jpg',list:[1,2,3,4]},'163':{card:'assets/photos/ats006-163.jpg',inset:'assets/photos/ats006-163-b.jpg',list:[1,2,3,4]},'116':{card:'assets/photos/ats006-116.jpg',inset:'assets/photos/ats006-116-b.jpg',list:[1,2,3,4]},'106':{card:'assets/photos/ats006-106.jpg',inset:'assets/photos/ats006-106-b.jpg',list:[1,2,3,4]}},
+  ATS001:{'103':{card:'assets/photos/ats001-103.jpg',inset:'assets/photos/ats001-103-b.jpg',list:[1,2,3,4]},'129':{card:'assets/photos/ats001-129.jpg',inset:'assets/photos/ats001-129-b.jpg',list:[1,2,3,4]},'134':{card:'assets/photos/ats001-134.jpg',inset:'assets/photos/ats001-134-b.jpg',list:[1,2,3,4]},'164':{card:'assets/photos/ats001-164.jpg',inset:'assets/photos/ats001-164-b.jpg',list:[1,2,3,4]},'119':{card:'assets/photos/ats001-119.jpg',inset:'assets/photos/ats001-119-b.jpg',list:[1,2,3,4]},'123':{card:'assets/photos/ats001-123.jpg',inset:'assets/photos/ats001-123-b.jpg',list:[1,2,3,4]},'159':{card:'assets/photos/ats001-159.jpg',inset:'assets/photos/ats001-159-b.jpg',list:[1,2,3,4]},'131':{card:'assets/photos/ats001-131.jpg',inset:'assets/photos/ats001-131-b.jpg',list:[1,2,3,4]},'102':{card:'assets/photos/ats001-102.jpg',inset:'assets/photos/ats001-102-b.jpg',list:[1,2,3,4]},'106':{card:'assets/photos/ats001-106.jpg',inset:'assets/photos/ats001-106-b.jpg',list:[1,2,3,4]}},
+  ATS002:{'103':{card:'assets/photos/ats002-103.jpg',inset:'assets/photos/ats002-103-b.jpg',list:[1,2,3,4,5]},'129':{card:'assets/photos/ats002-129.jpg',inset:'assets/photos/ats002-129-b.jpg',list:[1,2,3,4,5]},'134':{card:'assets/photos/ats002-134.jpg',inset:'assets/photos/ats002-134-b.jpg',list:[1,2,3,4,5]},'164':{card:'assets/photos/ats002-164.jpg',inset:'assets/photos/ats002-164-b.jpg',list:[1,2,3,4,5]},'119':{card:'assets/photos/ats002-119.jpg',inset:'assets/photos/ats002-119-b.jpg',list:[1,2,3,4,5]},'123':{card:'assets/photos/ats002-123.jpg',inset:'assets/photos/ats002-123-b.jpg',list:[1,2,3,4,5]},'159':{card:'assets/photos/ats002-159.jpg',inset:'assets/photos/ats002-159-b.jpg',list:[1,2,3,4,5]},'131':{card:'assets/photos/ats002-131.jpg',inset:'assets/photos/ats002-131-b.jpg',list:[1,2,3,4,5]},'102':{card:'assets/photos/ats002-102.jpg',inset:'assets/photos/ats002-102-b.jpg',list:[1,2,3,4,5]},'106':{card:'assets/photos/ats002-106.jpg',inset:'assets/photos/ats002-106-b.jpg',list:[1,2,3,4,5]}},
+  ATS003:{'103':{card:'assets/photos/ats003-103.jpg',inset:'assets/photos/ats003-103-b.jpg',list:[1,2,3,4]},'134':{card:'assets/photos/ats003-134.jpg',inset:'assets/photos/ats003-134-b.jpg',list:[1,2,3,4]},'143':{card:'assets/photos/ats003-143.jpg',inset:'assets/photos/ats003-143-b.jpg',list:[1,2,3,4]},'149':{card:'assets/photos/ats003-149.jpg',inset:'assets/photos/ats003-149-b.jpg',list:[1,2,3,4]},'115':{card:'assets/photos/ats003-115.jpg',inset:'assets/photos/ats003-115-b.jpg',list:[1,2,3,4]},'111':{card:'assets/photos/ats003-111.jpg',inset:'assets/photos/ats003-111-b.jpg',list:[1,2,3,4]},'163':{card:'assets/photos/ats003-163.jpg',inset:'assets/photos/ats003-163-b.jpg',list:[1,2,3,4]},'116':{card:'assets/photos/ats003-116.jpg',inset:'assets/photos/ats003-116-b.jpg',list:[1,2,3,4]},'106':{card:'assets/photos/ats003-106.jpg',inset:'assets/photos/ats003-106-b.jpg',list:[1,2,3,4]}},
+  ATS004:{'103':{card:'assets/photos/ats004-103.jpg',inset:'assets/photos/ats004-103-b.jpg',list:[1,2,3,4]},'143':{card:'assets/photos/ats004-143.jpg',inset:'assets/photos/ats004-143-b.jpg',list:[1,2,3,4]},'111':{card:'assets/photos/ats004-111.jpg',inset:'assets/photos/ats004-111-b.jpg',list:[1,2,3,4]},'163':{card:'assets/photos/ats004-163.jpg',inset:'assets/photos/ats004-163-b.jpg',list:[1,2,3,4]},'116':{card:'assets/photos/ats004-116.jpg',inset:'assets/photos/ats004-116-b.jpg',list:[1,2,3,4]},'106':{card:'assets/photos/ats004-106.jpg',inset:'assets/photos/ats004-106-b.jpg',list:[1,2,3,4]}},
+  ASW007:{'103':{card:'assets/photos/asw007-103.jpg',inset:'assets/photos/asw007-103-b.jpg',list:[2,1,3,8,4,5,6,7]},'163':{card:'assets/photos/asw007-163.jpg',inset:'assets/photos/asw007-163-b.jpg',list:[1,2,3,4]},'134':{card:'assets/photos/asw007-134.jpg',inset:'assets/photos/asw007-134-b.jpg',list:[1,2,3,4]},'111':{card:'assets/photos/asw007-111.jpg',inset:'assets/photos/asw007-111-b.jpg',list:[1,2,3,4]},'115':{card:'assets/photos/asw007-115.jpg',inset:'assets/photos/asw007-115-b.jpg',list:[1,2,3,4]},'116':{card:'assets/photos/asw007-116.jpg',inset:'assets/photos/asw007-116-b.jpg',list:[1,2,3,4]},'149':{card:'assets/photos/asw007-149.jpg',inset:'assets/photos/asw007-149-b.jpg',list:[1,2,3,4]},'153':{card:'assets/photos/asw007-153.jpg',inset:'assets/photos/asw007-153-b.jpg',list:[1,2,3,4]},'143':{card:'assets/photos/asw007-143.jpg',inset:'assets/photos/asw007-143-b.jpg',list:[1,2,3,4]}},
   ASW010:{'103':{card:'assets/photos/asw010-103.jpg',inset:'assets/photos/asw010-103-b.jpg',list:[1,2,3,4]},'134':{card:'assets/photos/asw010-134.jpg',inset:'assets/photos/asw010-134-b.jpg',list:[1,2,3,4,5,6,7,8,9]},'143':{card:'assets/photos/asw010-143.jpg',inset:'assets/photos/asw010-143-b.jpg',list:[1,2,3,4]},'115':{card:'assets/photos/asw010-115.jpg',inset:'assets/photos/asw010-115-b.jpg',list:[1,2,3,4]},'111':{card:'assets/photos/asw010-111.jpg',inset:'assets/photos/asw010-111-b.jpg',list:[1,2,3,4]},'153':{card:'assets/photos/asw010-153.jpg',inset:'assets/photos/asw010-153-b.jpg',list:[1,2,3,4]},'116':{card:'assets/photos/asw010-116.jpg',inset:'assets/photos/asw010-116-b.jpg',list:[1,2,3,4]}},
   ASW006:{'134':{card:'assets/photos/asw006-134.jpg',inset:'assets/photos/asw006-134-b.jpg',list:[1,2,3,4]},'103':{card:'assets/photos/asw006-103.jpg',inset:'assets/photos/asw006-103-b.jpg',list:[1,2,3,4]},'143':{card:'assets/photos/asw006-143.jpg',inset:'assets/photos/asw006-143-b.jpg',list:[1,2,3,4]},'149':{card:'assets/photos/asw006-149.jpg',inset:'assets/photos/asw006-149-b.jpg',list:[1,2,3]},'115':{card:'assets/photos/asw006-115.jpg',inset:'assets/photos/asw006-115-b.jpg',list:[1,2,3,4,5]},'111':{card:'assets/photos/asw006-111.jpg',inset:'assets/photos/asw006-111-b.jpg',list:[1,2,3,4]},'163':{card:'assets/photos/asw006-163.jpg',inset:'assets/photos/asw006-163-b.jpg',list:[1,2,3,4]},'153':{card:'assets/photos/asw006-153.jpg',inset:'assets/photos/asw006-153-b.jpg',list:[1,2,3,4]},'116':{card:'assets/photos/asw006-116.jpg',inset:'assets/photos/asw006-116-b.jpg',list:[1,2,3,4]}},
   ASW005:{'149':{card:'assets/photos/asw005-149.jpg',inset:'assets/photos/asw005-149-b.jpg',list:[1,2,3,4,5]},'103':{card:'assets/photos/asw005-103.jpg',inset:'assets/photos/asw005-103-b.jpg',list:[1,2,3,4,5,6]},'134':{card:'assets/photos/asw005-134.jpg',inset:'assets/photos/asw005-134-b.jpg',list:[1,2,3,4,5]},'115':{card:'assets/photos/asw005-115.jpg',inset:'assets/photos/asw005-115-b.jpg',list:[1,2,3,4,5]},'163':{card:'assets/photos/asw005-163.jpg',inset:'assets/photos/asw005-163-b.jpg',list:[1,2,3,4,5]},'116':{card:'assets/photos/asw005-116.jpg',inset:'assets/photos/asw005-116-b.jpg',list:[1,2,3,4,5]}}
@@ -1292,6 +1305,127 @@ function initBlimp(){
   hero.addEventListener('pointerleave',()=>{['--tx','--ty','--tr'].forEach(v=>svg.style.removeProperty(v))});
 }
 
+/* ---------- Showroom plein écran : vêtements portés (v45) ---------- */
+function initShowroom(){
+  const S=document.getElementById('showroom'); if(!S)return;
+  const L='assets/look/';
+  const DEF=[
+    {sku:'ASW007',ci:'103',main:L+'sr-tulum-f.webp',back:L+'sr-tulum-d.webp'},
+    {sku:'ASW010',ci:'134',main:L+'sr-eri-f.webp',back:L+'sr-eri-d.webp'},
+    {name:'Blanc',sub:'Sweat à capuche · Lookbook',hex:'#f2f0ee',main:L+'look-blanc.webp',tag:'Logo brodé côté cœur',desc:'Une broderie magenta nette et lumineuse sur un molleton blanc.',chips:['Broderie','Poitrine côté cœur','Molleton']},
+    {name:'Camel',sub:'Sweat à capuche · Lookbook',hex:'#b08a5e',main:L+'look-beige.webp',tag:'Logo brodé côté cœur',desc:'Le magenta de votre logo ressort sur un camel chaud.',chips:['Broderie','Poitrine côté cœur','Molleton']}
+  ];
+  const TECHS=[['Broderie','Broderie'],['Impression textile','Sérigraphie'],['Impression directe (DTG)','Numérique'],['Transfert numérique','Transfert'],['Flocage velours','Flocage']];
+  const PLS=[['pg','Cœur'],['face','Face'],['dos','Dos'],['md','Manche']];
+  const slides=DEF.map(d=>{if(!d.sku)return Object.assign({cols:null,cur:0},d);
+    const p=DATA.products.find(x=>x.sku===d.sku);if(!p)return null;
+    const cols=p.colors.map((c,i)=>({ci:c[0],name:c[1],hex:c[2],i}));
+    return Object.assign({p,cols,cur:Math.max(0,cols.findIndex(c=>c.ci===d.ci)),name:p.model,sub:p.sub},d)}).filter(Boolean);
+  const q=s=>S.querySelector(s), bgs=[...S.querySelectorAll('.sr-bg')], word=q('.sr-word'), prod=q('.sr-prod'), flo=q('.sr-float');
+  let idx=0, front=0, tech='Broderie', pl='pg', timer=null, busy=false;
+  const hx=h=>{h=h.replace('#','');return[0,2,4].map(i=>parseInt(h.substr(i,2),16))};
+  const toHex=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+  const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+  const lumi=a=>(a[0]*.299+a[1]*.587+a[2]*.114)/255;
+  function tone(hex){const c=hx(hex),L=lumi(c);
+    if(L<.06)return{a:'#3a0a26',b:'#0c0308',glow:'#E5097F',word:'rgba(229,9,127,.16)'};
+    const a=mix(c,[10,5,12],.38+L*.42), b=mix(c,[6,3,8],.86);
+    const glow=L>.7?toHex(mix([229,9,127],c,.55)):toHex(mix(c,[255,255,255],.22));
+    return{a:toHex(a),b:toHex(b),glow,word:L>.7?'rgba(255,255,255,.08)':`rgba(${mix(c,[255,255,255],.35).map(Math.round).join(',')},.13)`}}
+  const hexOf=s=>s.cols?s.cols[s.cur].hex:s.hex;
+  function paintBg(t,ox,oy,instant){
+    const back=bgs[front],next=bgs[1-front];
+    next.style.setProperty('--a',t.a);next.style.setProperty('--b',t.b);
+    S.style.setProperty('--glow',t.glow);S.style.setProperty('--wordc',t.word);
+    next.style.transition='none';next.style.zIndex=2;back.style.zIndex=1;
+    if(instant||reduce){next.style.clipPath='none';front=1-front;return}
+    next.style.clipPath=`circle(0% at ${ox}% ${oy}%)`;next.getBoundingClientRect();
+    next.style.transition='clip-path 1.05s cubic-bezier(.7,0,.2,1)';next.style.clipPath=`circle(150% at ${ox}% ${oy}%)`;
+    front=1-front;
+  }
+  const SPOOL=c=>`<svg viewBox="0 0 100 100"><defs><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#7a5636"/><stop offset=".5" stop-color="#d9b48a"/><stop offset="1" stop-color="#6b4a2c"/></linearGradient><linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="${c}" stop-opacity=".75"/><stop offset=".45" stop-color="${c}"/><stop offset=".6" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="${c}" stop-opacity=".7"/></linearGradient></defs><rect x="6" y="6" width="68" height="12" rx="6" fill="url(#sw)"/><rect x="14" y="18" width="52" height="64" fill="url(#st)"/>${Array.from({length:13},(_,i)=>`<path d="M14 ${21+i*4.8} H66" stroke="rgba(0,0,0,.18)" stroke-width="1"/>`).join('')}<rect x="6" y="82" width="68" height="12" rx="6" fill="url(#sw)"/><path d="M66 40 C 90 46, 84 80, 98 96" stroke="${c}" stroke-width="1.6" fill="none"/></svg>`;
+  const BUTTON=c=>`<svg viewBox="0 0 80 80"><defs><radialGradient id="bt" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".75"/></radialGradient></defs><circle cx="40" cy="40" r="36" fill="url(#bt)"/><circle cx="40" cy="40" r="27" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="2"/><g fill="rgba(0,0,0,.45)"><circle cx="32" cy="32" r="4.5"/><circle cx="48" cy="32" r="4.5"/><circle cx="32" cy="48" r="4.5"/><circle cx="48" cy="48" r="4.5"/></g></svg>`;
+  const NEEDLE=c=>`<svg viewBox="0 0 140 60"><defs><linearGradient id="nd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4f4f6"/><stop offset=".5" stop-color="#9aa0a8"/><stop offset="1" stop-color="#e6e7ea"/></linearGradient></defs><path d="M6 30 L112 26 Q122 26 124 30 Q122 34 112 34 Z" fill="url(#nd)"/><ellipse cx="114" cy="30" rx="6" ry="1.6" fill="#2a2a2e"/><path d="M114 30 C 130 10, 140 50, 120 56 S 70 40, 60 58" stroke="${c}" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`;
+  const PATCH=c=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="${c}"/><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3"/><circle cx="50" cy="50" r="39" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 3"/><text x="50" y="58" text-anchor="middle" font-family="Montserrat,Arial" font-weight="800" font-size="22" fill="#fff">ac2m</text><text x="50" y="35" text-anchor="middle" font-family="Montserrat,Arial" font-weight="700" font-size="7.5" letter-spacing="1.6" fill="#fff" opacity=".85">WEAR IT</text></svg>`;
+  let uq=0; const U=svg=>{const k='u'+(++uq)+'_';return svg.replace(/id="([^"]+)"/g,'id="'+k+'$1"').replace(/url\(#([^)]+)\)/g,'url(#'+k+'$1)')};
+  const LAYOUT=[[33,26,PATCH,80,.9,-14],[69,20,SPOOL,74,.55,10],[71,84,BUTTON,50,1.1,0],[44,14,BUTTON,28,.35,0],[46,80,NEEDLE,120,.75,-18],[97,40,SPOOL,46,1.3,-8],[4,94,BUTTON,34,.6,0]];
+  function floaters(t){
+    [...flo.children].forEach(o=>{o.classList.add('out');setTimeout(()=>o.remove(),700)});
+    const rot=idx*37;
+    LAYOUT.forEach(([x,y,fn,w,d,r],k)=>{const el=document.createElement('div');el.className='sr-fl';
+      const c=fn===PATCH?'#E5097F':(k%2?t.glow:'#E5097F');
+      el.innerHTML=U(fn(c));el.style.cssText=`left:${x}%;top:${y}%;width:${w}px;--d:${d};--r:${r+((rot*(k+1))%30-15)}deg;--fd:${5+k*.9}s;--dl:${.15+k*.07}s`;
+      flo.appendChild(el);requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')))});
+  }
+  function opts(){
+    const s=slides[idx],p=s.p,own=p?placesFor(p):PLS.map(x=>x[0]);
+    const okPl=PLS.filter(x=>own.includes(x[0])); if(!okPl.find(x=>x[0]===pl))pl=okPl[0]?okPl[0][0]:'face';
+    const names=new Set(((p&&p.placements&&p.placements[pl])||DATA.placements[pl]).techs.map(t=>t[0]));
+    const okT=TECHS.filter(x=>names.has(x[0])); if(!okT.find(x=>x[0]===tech))tech=okT[0]?okT[0][0]:'Broderie';
+    q('[data-k="pl"]').innerHTML=okPl.map(([k,l])=>`<button type="button" role="radio" aria-checked="${k===pl}" data-v="${k}">${l}</button>`).join('');
+    q('[data-k="tech"]').innerHTML=okT.map(([k,l])=>`<button type="button" role="radio" aria-checked="${k===tech}" data-v="${esc(k)}">${l}</button>`).join('');
+    q('[data-sr-go]').innerHTML=p?'<span>Voir le rendu dans <b>AC2MAKE</b></span><i>→</i>':'<span>Choisir mon <b>modèle</b></span><i>→</i>';
+  }
+  function dots(){const s=slides[idx],g=q('.sr-dots').closest('.sr-p-g');
+    if(!s.cols){g.hidden=true;return} g.hidden=false;
+    q('.sr-dots').innerHTML=s.cols.map((c,i)=>`<button type="button" role="radio" aria-checked="${i===s.cur}" aria-label="${esc(c.name)}" title="${esc(c.name)}" style="--c:${c.hex}" data-i="${i}"></button>`).join('');
+    q('.sr-p-cn').textContent=s.cols[s.cur].name;
+  }
+  function fig(src,cls,dir){const im=new Image();im.src=src;im.alt='';im.decoding='async';im.className=cls+' '+(dir>0?'pre-r':dir<0?'pre-l':'pre-fade');prod.appendChild(im);
+    const go=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>im.classList.remove('pre-fade','pre-r','pre-l')));im.complete?go():im.onload=go;return im}
+  function setProd(dir){const s=slides[idx];
+    [...prod.children].forEach(o=>{o.classList.add(dir>0?'out-l':dir<0?'out-r':'fade');setTimeout(()=>o.remove(),800)});
+    if(s.back)fig(s.back,'sr-im sr-back',dir);
+    const m=fig(s.main,'sr-im sr-main',dir); m.alt=s.p?`${s.name} porté, coloris ${s.cols[s.cur].name}`:`Sweat à capuche ${s.name.toLowerCase()} porté, logo brodé`;
+  }
+  function text(){const s=slides[idx],p=s.p;
+    q('.sr-num').textContent=String(idx+1).padStart(2,'0'); q('.sr-sub').textContent=s.sub;
+    q('.sr-name').textContent=s.name; q('.sr-p-model').textContent=s.name;
+    if(p){const f0=(p.feat&&p.feat[0])||'',s0=f0.split(',')[0];q('.sr-tag').textContent=s0.length<14?f0:s0;
+      q('.sr-desc').textContent=(p.feat||[]).slice(1,3).join('. ')+'.';
+      q('.sr-chips').innerHTML=[p.gsm?p.gsm+' g/m²':'',...String(p.comp).split(',').map(x=>x.trim()),p.sizes?('Tailles '+p.sizes):''].filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('');
+      q('[data-sr-fiche]').textContent='Voir le modèle';
+    } else {q('.sr-tag').textContent=s.tag;q('.sr-desc').textContent=s.desc;q('.sr-chips').innerHTML=s.chips.map(x=>`<li>${esc(x)}</li>`).join('');q('[data-sr-fiche]').textContent='Voir la collection'}
+    word.innerHTML=[...s.name.toUpperCase()].map((ch,i)=>`<span style="--i:${i}">${ch===' '?'&nbsp;':esc(ch)}</span>`).join('');
+    S.querySelectorAll('.sr-tabs button').forEach((b,i)=>b.setAttribute('aria-current',i===idx?'true':'false'));
+    const cp=q('.sr-copy'); cp.classList.remove('swap'); void cp.offsetWidth; cp.classList.add('swap');
+    word.classList.remove('swap'); void word.offsetWidth; word.classList.add('swap');
+  }
+  function show(i,dir){
+    if(busy)return; busy=true; setTimeout(()=>busy=false,750);
+    idx=(i+slides.length)%slides.length; const t=tone(hexOf(slides[idx]));
+    paintBg(t,dir>0?100:dir<0?0:62,55,dir===null);
+    setProd(dir||0); dots(); opts(); text(); floaters(t); restart();
+  }
+  function recolor(origin){const t=tone(hexOf(slides[idx]));paintBg(t,origin[0],origin[1],false);
+    flo.querySelectorAll('.sr-fl').forEach((el,k)=>{if(k%2)el.innerHTML=U(LAYOUT[k][2](t.glow))});dots()}
+  function restart(){clearTimeout(timer);const bar=q('.sr-tabs [aria-current="true"] i');
+    if(bar){bar.style.animation='none';void bar.offsetWidth;bar.style.animation=''}
+    if(reduce||S.matches(':hover'))return;
+    timer=setTimeout(()=>show(idx+1,1),7000)}
+  q('.sr-tabs').innerHTML=slides.map((s,i)=>`<li><button type="button" data-i="${i}"><span>${String(i+1).padStart(2,'0')}</span>${esc(s.name)}<i></i></button></li>`).join('');
+  S.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!S.contains(b))return;
+    if(b.closest('.sr-tabs')){const i=+b.dataset.i;if(i!==idx)show(i,i>idx?1:-1)}
+    else if(b.hasAttribute('data-sr-next'))show(idx+1,1);
+    else if(b.hasAttribute('data-sr-prev'))show(idx-1,-1);
+    else if(b.closest('.sr-dots')){const s=slides[idx],i=+b.dataset.i;if(i===s.cur)return;s.cur=i;
+      const r=b.getBoundingClientRect(),R=S.getBoundingClientRect();recolor([(r.left+r.width/2-R.left)/R.width*100,(r.top+r.height/2-R.top)/R.height*100])}
+    else if(b.closest('[data-k="tech"]')){tech=b.dataset.v;opts()}
+    else if(b.closest('[data-k="pl"]')){pl=b.dataset.v;opts()}
+    else if(b.hasAttribute('data-sr-go')||b.hasAttribute('data-sr-fiche')){const s=slides[idx];
+      if(!s.p){document.getElementById('collection').scrollIntoView({behavior:reduce?'auto':'smooth'});return}
+      const c=s.cols[s.cur]; openProduct(s.p.sku,b.hasAttribute('data-sr-go')?{color:c.i,tech,pl}:{color:c.i})}
+  });
+  S.addEventListener('mouseenter',()=>clearTimeout(timer)); S.addEventListener('mouseleave',restart);
+  let x0=null,y0=0; S.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,.sr-panel'))return;x0=e.clientX;y0=e.clientY});
+  S.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))show(idx+(dx<0?1:-1),dx<0?1:-1)});
+  S.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(idx+1,1);else if(e.key==='ArrowLeft')show(idx-1,-1)});
+  if(!reduce){let tk=0;S.addEventListener('pointermove',e=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const R=S.getBoundingClientRect();
+    S.style.setProperty('--mx',((e.clientX-R.left)/R.width-.5).toFixed(3));S.style.setProperty('--my',((e.clientY-R.top)/R.height-.5).toFixed(3))})})}
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)restart();else clearTimeout(timer)}),{threshold:.3}).observe(S);
+  slides.forEach(s=>{[s.main,s.back].filter(Boolean).forEach(u=>{const x=new Image();x.src=u})});
+  show(0,null);
+}
 function initLook(){
   const s=document.getElementById('look'); if(!s)return;
   const figs=[...s.querySelectorAll('[data-depth]')], word=s.querySelector('.look-word');
@@ -1361,6 +1495,6 @@ function initEco(){
 }
 
 /* ---------- démarrage ---------- */
-renderFilters(); renderGrid(); renderGauge(); renderTiles(); renderUnivers(); initProjet(); initEco(); initLook(); initBlimp(); setTimeout(()=>DATA.products.forEach(p=>p.colors.forEach((c,ci)=>{autoPhoto(p,ci);autoMock(p,ci,'front')})),400); if($('#loupe'))initLoupe(); initLogo(); initCursor(); threadIntro(); bind(); initMotion(); observeReveal();
+renderFilters(); renderGrid(); renderGauge(); renderTiles(); renderUnivers(); initProjet(); initEco(); initLook(); initShowroom(); initBlimp(); setTimeout(()=>DATA.products.forEach(p=>p.colors.forEach((c,ci)=>{autoPhoto(p,ci);autoMock(p,ci,'front')})),400); if($('#loupe'))initLoupe(); initLogo(); initCursor(); threadIntro(); bind(); initMotion(); observeReveal();
 artReady.then(()=>{const h=location.hash; if(h.startsWith('#produit-'))openProduct(h.slice(9))});
 })();
